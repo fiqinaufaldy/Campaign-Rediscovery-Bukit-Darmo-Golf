@@ -1,17 +1,16 @@
-# Google Sheets PIN bridge
+# Google Sheets bridge
 
-## Configure the team PIN
-1. Open the `Access` tab in the campaign spreadsheet.
-2. Enter a private six-digit number in cell B2 (next to `team_pin`).
-3. Restrict sheet sharing to the people who should know this PIN.
+## PIN
+The Admin PIN is `window.BDG_TEAM_PIN` in `access-config.js`. It is checked in the browser only.
+The old `Access` tab is no longer used and can be deleted.
+
+Note: anyone who can open the website files can read the PIN and the bridge URL, and anyone with the URL can read and overwrite the campaign data. Use this only for local or trusted team use.
 
 ## Bind the bridge to the spreadsheet
 1. In the spreadsheet, choose Extensions → Apps Script.
 2. Replace the editor contents with `Code.gs` from this folder.
-3. Save the project.
-4. Choose Deploy → New deployment → Web app.
-5. Set Execute as to your account. Set access to Anyone so the local website can post login requests; the script checks the PIN and requires a temporary token for data reads and writes.
-6. Deploy, complete Google's authorization prompts, and copy the Web app URL.
-7. Put that URL in `access-config.js` as the value of `window.BDG_SHEETS_BRIDGE_URL`.
+3. Save, pick `setupSheets` in the function dropdown, and click Run once.
+4. Choose Deploy → New deployment → Web app (Execute as: your account, access: Anyone).
+5. Put the Web app URL in `access-config.js` as `window.BDG_SHEETS_BRIDGE_URL`.
 
-Do not share the deployment URL together with the PIN. Redeploy a new version after changing `Code.gs`.
+After changing `Code.gs`: Deploy → Manage deployments → Edit → Version: New version (keeps the same URL).

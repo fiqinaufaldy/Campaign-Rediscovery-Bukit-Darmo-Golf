@@ -336,7 +336,7 @@ for (const finaleBrief of finaleSeedBriefs) {
 }
 let milestones = loadJSON(STORAGE_KEYS.milestones, SEED_MILESTONES);
 localStorage.removeItem('bdg-v17-assets');
-let accessToken = null;
+let sheetReady = false; // true setelah data spreadsheet berhasil dibaca
 let remoteSaveTimer = null;
 
 const state = {
@@ -353,10 +353,10 @@ function saveAll() {
   localStorage.setItem(STORAGE_KEYS.themes, JSON.stringify(themes));
   localStorage.setItem(STORAGE_KEYS.briefs, JSON.stringify(briefs));
   localStorage.setItem(STORAGE_KEYS.milestones, JSON.stringify(milestones));
-  if (accessToken && window.BDG_SHEETS_BRIDGE_URL) {
+  if (sheetReady) {
     clearTimeout(remoteSaveTimer);
     remoteSaveTimer = setTimeout(() => {
-      bridgeRequest('save', { token: accessToken, data: { themes, briefs, milestones } })
+      bridgeRequest('save', { data: { themes, briefs, milestones } })
         .then((result) => { if (!result.ok) throw new Error(result.error || 'Could not save to Sheets.'); })
         .catch((error) => showToast(error.message || 'Google Sheets save failed.'));
     }, 350);
@@ -394,7 +394,10 @@ function bridgeRequest(action, payload) {
       form.remove(); iframe.remove(); fn(value);
     };
     const onMessage = (event) => {
-      if (event.source !== iframe.contentWindow || event.data?.source !== 'bdg-sheets-bridge' || event.data?.nonce !== nonce) return;
+      // Apps Script membalas dari iframe bersarang di *.googleusercontent.com,
+      // jadi event.source bukan iframe.contentWindow.
+      if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(event.origin)) return;
+      if (event.data?.source !== 'bdg-sheets-bridge' || event.data?.nonce !== nonce) return;
       finish(resolve, event.data);
     };
     const timeout = setTimeout(() => finish(reject, new Error('Google Sheets did not respond. Check the bridge URL and deployment.')), 15000);
@@ -402,6 +405,27 @@ function bridgeRequest(action, payload) {
     document.body.append(iframe, form);
     form.submit();
   });
+}
+
+function applyRemoteData(data) {
+  // Spreadsheet masih kosong: pertahankan data lokal lalu unggah sebagai isi awal.
+  if (!data?.themes?.length) {
+    saveAll();
+    return;
+  }
+  themes = data.themes;
+  briefs = data.briefs;
+  milestones = data.milestones;
+}
+
+function loadFromSheet() {
+  return bridgeRequest('read', {}).then((result) => {
+    if (!result.ok) throw new Error(result.error || 'Could not read Sheets.');
+    sheetReady = true;
+    applyRemoteData(result.data);
+    updateNotifIndicator();
+    render();
+  }).catch((error) => showToast(error.message || 'Google Sheets load failed.'));
 }
 
 function closeAccessGate(role) {
@@ -450,50 +474,34 @@ function initAccessGate() {
   $('#adminButton').addEventListener('click', () => showAdminPanel(true));
   $('#backButton').addEventListener('click', () => showAdminPanel(false));
   $('#guestButton').addEventListener('click', () => {
-    sessionStorage.removeItem('bdg-access-token');
-    accessToken = null;
+    sessionStorage.removeItem('bdg-unlocked');
+    sheetReady = false;
     closeAccessGate('guest');
   });
   $('#accessForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     if (unlock.disabled) return;
     const pin = digits.map((input) => input.value).join('');
-    unlock.disabled = true;
-    unlock.textContent = 'Checking PIN…';
-    error.textContent = '';
-    try {
-      const result = await bridgeRequest('login', { pin });
-      if (!result.ok || !result.token) throw new Error(result.error || 'PIN was not accepted.');
-      accessToken = result.token;
-      sessionStorage.setItem('bdg-access-token', accessToken);
-      themes = result.data.themes;
-      briefs = result.data.briefs;
-      milestones = result.data.milestones;
-      updateNotifIndicator();
-      render();
-      closeAccessGate('team');
-    } catch (loginError) {
-      error.textContent = loginError.message || 'Could not verify the PIN.';
+    if (pin !== String(window.BDG_TEAM_PIN)) {
+      error.textContent = 'That PIN did not match. Try again.';
       digits.forEach((input) => { input.value = ''; });
       digits[0].focus();
-    } finally {
-      unlock.textContent = 'Unlock Dashboard';
       updateUnlock();
+      return;
     }
+    unlock.disabled = true;
+    unlock.textContent = 'Loading data…';
+    error.textContent = '';
+    sessionStorage.setItem('bdg-unlocked', '1');
+    await loadFromSheet();
+    closeAccessGate('team');
+    unlock.textContent = 'Unlock Dashboard';
+    updateUnlock();
   });
 
-  const savedToken = sessionStorage.getItem('bdg-access-token');
-  if (savedToken) {
-    bridgeRequest('read', { token: savedToken }).then((result) => {
-      if (!result.ok) throw new Error(result.error || 'Session expired.');
-      accessToken = savedToken;
-      themes = result.data.themes;
-      briefs = result.data.briefs;
-      milestones = result.data.milestones;
-      updateNotifIndicator();
-      render();
-      closeAccessGate('team');
-    }).catch(() => sessionStorage.removeItem('bdg-access-token'));
+  if (sessionStorage.getItem('bdg-unlocked')) {
+    closeAccessGate('team');
+    loadFromSheet();
   }
 }
 

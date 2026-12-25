@@ -1,27 +1,33 @@
-/** BDG campaign bridge for a PIN-gated local dashboard. */
+/** BDG campaign bridge: baca/simpan data. PIN dicek di website (access-config.js). */
 const TAB_COLUMNS = {
   Themes: ['id','name','accentWord','restWord','period','periodFull','startMonth','spanMonths','desc','tagline','quote','photo','overview','flowIntro','recommendations','conclusion'],
   Briefs: ['id','themeId','order','title','cat','duration','status','startMonth','spanMonths','storyFocus','summary','concept','hook','key','objective','ost','cta','focus','visual','safety','photo'],
   Milestones: ['id','label','done'],
 };
 
+/** Jalankan sekali dari editor Apps Script untuk membuat tab yang dibutuhkan. */
+function setupSheets() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  Object.keys(TAB_COLUMNS).forEach(name => {
+    const sheet = book.getSheetByName(name) || book.insertSheet(name);
+    if (sheet.getLastRow() === 0) {
+      sheet.getRange(1, 1, 1, TAB_COLUMNS[name].length).setValues([TAB_COLUMNS[name]]);
+    }
+  });
+}
+
 function doPost(e) {
   const p = (e && e.parameter) || {};
   const nonce = String(p.nonce || '');
-  let payload = {};
-  try { payload = JSON.parse(p.payload || '{}'); }
-  catch (_) { return reply_({ ok: false, error: 'Invalid request.' }, nonce); }
+  try { return handle_(p, nonce); }
+  catch (error) { return reply_({ ok: false, error: 'Server: ' + error.message }, nonce); }
+}
 
-  if (p.action === 'login') return login_(String(payload.pin || ''), nonce);
-
-  const token = String(payload.token || '');
-  if (!token || !CacheService.getScriptCache().get('session:' + token)) {
-    return reply_({ ok: false, error: 'Session expired. Please enter your PIN again.' }, nonce);
-  }
+function handle_(p, nonce) {
   if (p.action === 'read') return reply_({ ok: true, data: readBundle_() }, nonce);
   if (p.action === 'save') {
-    const data = payload.data || {};
-    if (!Array.isArray(data.themes) || !Array.isArray(data.briefs) || !Array.isArray(data.milestones)) {
+    const data = JSON.parse(p.payload || '{}').data || {};
+    if (!Array.isArray(data.themes) || !data.themes.length || !Array.isArray(data.briefs) || !Array.isArray(data.milestones)) {
       return reply_({ ok: false, error: 'Campaign data is incomplete.' }, nonce);
     }
     const lock = LockService.getDocumentLock();
@@ -34,32 +40,6 @@ function doPost(e) {
     return reply_({ ok: true, savedAt: new Date().toISOString() }, nonce);
   }
   return reply_({ ok: false, error: 'Unknown action.' }, nonce);
-}
-
-function login_(pin, nonce) {
-  const cache = CacheService.getScriptCache();
-  const failures = Number(cache.get('pin-failures') || 0);
-  if (failures >= 8) return reply_({ ok: false, error: 'Too many attempts. Try again in five minutes.' }, nonce);
-  if (!/^\d{6}$/.test(pin) || pin !== getTeamPin_()) {
-    cache.put('pin-failures', String(failures + 1), 300);
-    return reply_({ ok: false, error: 'That PIN did not match. Try again.' }, nonce);
-  }
-  cache.remove('pin-failures');
-  const token = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
-  cache.put('session:' + token, 'authorized', 14400);
-  return reply_({ ok: true, token, data: readBundle_() }, nonce);
-}
-
-function getTeamPin_() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Access');
-  if (!sheet) throw new Error('Access tab is missing.');
-  const rows = sheet.getDataRange().getDisplayValues();
-  const header = rows[0] || [];
-  const keyCol = header.indexOf('key');
-  const valueCol = header.indexOf('value');
-  if (keyCol < 0 || valueCol < 0) throw new Error('Access tab needs key and value columns.');
-  const row = rows.slice(1).find(r => String(r[keyCol]).trim() === 'team_pin');
-  return row ? String(row[valueCol]).trim() : '';
 }
 
 function readBundle_() {
@@ -101,6 +81,6 @@ function writeTab_(name, items) {
 
 function reply_(object, nonce) {
   const message = JSON.stringify({ source: 'bdg-sheets-bridge', nonce, ...object }).replace(/</g, '\\u003c');
-  const html = '<!doctype html><meta charset="utf-8"><script>parent.postMessage(' + message + ', "*");</script>';
+  const html = '<!doctype html><meta charset="utf-8"><script>window.top.postMessage(' + message + ', "*");</script>';
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
