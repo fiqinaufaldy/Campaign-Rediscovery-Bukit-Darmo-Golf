@@ -556,6 +556,8 @@ function closeNotif() {
 }
 
 function updateChrome() {
+  const mobileBack = document.getElementById('mobileBack');
+  if (mobileBack) mobileBack.hidden = state.route === 'home';
   const t = themes.find((x) => x.id === state.themeId) || themes[0];
   const b = briefs.find((x) => x.id === state.briefId);
 
@@ -696,7 +698,7 @@ function viewTheme() {
   if (!['rain', 'morning', 'perfect', 'green', 'more'].includes(t.id)) {
     return `
       <div class="detailbar">
-        <a class="back-link" href="#campaigns" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
+        <a class="back-link" href="/campaigns" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
         <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
       </div>
       <section class="campaign-empty-panel glass">
@@ -715,7 +717,7 @@ function viewTheme() {
 
   return `
     <div class="detailbar">
-      <a class="back-link" href="#campaigns" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
+      <a class="back-link" href="/campaigns" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
       <div class="detail-actions">
         <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
         <button class="btn secondary sm" type="button" id="editThemeBtn">${icon('edit')} Edit Theme</button>
@@ -837,7 +839,7 @@ function viewBrief() {
 
   return `
     <div class="detailbar">
-      <a class="back-link" href="#theme" id="backToTheme">${icon('chevron-l')} Back to ${esc(t.name)}</a>
+      <a class="back-link" href="/theme?theme=${encodeURIComponent(t.id)}" id="backToTheme">${icon('chevron-l')} Back to ${esc(t.name)}</a>
       <div class="detail-actions">
         ${siblings.length > 1 ? `
           <button class="btn secondary sm" type="button" id="prevBriefBtn">‹ Prev</button>
@@ -1040,14 +1042,41 @@ function viewAbout() {
 
 /* ======================== RENDER & ROUTING ======================== */
 
-function go(route, pushHash = true) {
-  state.route = route;
-  if (pushHash) {
-    history.replaceState(null, '', `#${route}`);
-  }
+function pageRoutes() { return ['home', 'campaigns', 'theme', 'brief', 'plan', 'about']; }
+function routeUrl(route) {
+  const url = new URL(location.href);
+  url.hash = '';
+  url.search = '';
+  if (url.protocol === 'file:') url.searchParams.set('view', route);
+  else url.pathname = route === 'home' ? '/' : '/' + route;
+  if (route === 'theme' || route === 'brief') url.searchParams.set('theme', state.themeId);
+  if (route === 'brief') url.searchParams.set('brief', state.briefId);
+  return url.href;
+}
+function restoreRouteLocation() {
+  const url = new URL(location.href);
+  const legacy = url.hash.slice(1);
+  const candidate = pageRoutes().includes(legacy) ? legacy :
+    (url.protocol === 'file:' ? url.searchParams.get('view') : url.pathname.split('/').filter(Boolean)[0]);
+  state.route = pageRoutes().includes(candidate) ? candidate : 'home';
+  const theme = themes.find(t => t.id === url.searchParams.get('theme'));
+  const brief = briefs.find(b => b.id === url.searchParams.get('brief'));
+  if (theme) state.themeId = theme.id;
+  if (brief && state.route === 'brief') { state.briefId = brief.id; state.themeId = brief.themeId; }
+  if (pageRoutes().includes(legacy)) history.replaceState(null, '', routeUrl(state.route));
+}
+function go(route, pushPage = true) {
+  state.route = pageRoutes().includes(route) ? route : 'home';
+  if (pushPage) history.pushState(null, '', routeUrl(state.route));
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+window.addEventListener('popstate', () => {
+  restoreRouteLocation();
+  render();
+  window.scrollTo(0, 0);
+});
 
 function render() {
   updateChrome();
@@ -1197,6 +1226,7 @@ function stepBrief(dir) {
   const list = getThemeBriefs(b.themeId);
   const idx = list.findIndex((x) => x.id === b.id);
   state.briefId = list[(idx + dir + list.length) % list.length].id;
+  history.replaceState(null, '', routeUrl('brief'));
   render();
 }
 
@@ -1597,13 +1627,16 @@ function initGlobal() {
   }
 
   // Hash-based initial route
-  const initial = location.hash.replace('#', '');
-  if (['home', 'campaigns', 'theme', 'brief', 'plan', 'about'].includes(initial)) {
-    state.route = initial;
-  }
+  restoreRouteLocation();
 
   updateNotifIndicator();
   render();
 }
 
 initGlobal();
+
+// Mobile navigation follows the campaign hierarchy.
+document.getElementById('mobileBack')?.addEventListener('click', () => {
+  const parent = { brief: 'theme', theme: 'campaigns', campaigns: 'home', plan: 'home', about: 'home' };
+  go(parent[state.route] || 'home');
+});

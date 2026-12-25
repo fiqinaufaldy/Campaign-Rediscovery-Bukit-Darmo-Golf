@@ -96,10 +96,13 @@
 
   <div class="layout">
     <aside class="sidebar glass" aria-label="Main navigation">
-      <a class="brand" href="#home" data-route="home" aria-label="Bukit Darmo Golf Surabaya Home">
+      <a class="brand" href="/" data-route="home" aria-label="Bukit Darmo Golf Surabaya Home">
         <img src="assets/logo-bdg.webp" alt="Bukit Darmo Golf Surabaya" class="brand-logo">
       </a>
       <div class="sidebar-rule"></div>
+      <button id="mobileBack" class="mobile-back" type="button" aria-label="Back" title="Back" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
       <nav class="nav-list">
         <button class="nav-link active" type="button" data-route="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
         <button class="nav-link" type="button" data-route="campaigns"><svg><use href="#i-brief"/></svg><span>Campaign Brief</span></button>

@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/campaigns",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/theme",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brief",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/plan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    }
+  ]
+}
