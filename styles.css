@@ -2267,19 +2267,31 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   .gantt-row { transition: none; }
 }
 
-
-/* Keep the course photograph visible without the green wash above the content. */
-.backdrop {
-  background-color: #17201f;
-  background-image: url("assets/finale-theme.png");
+/* Plan & Timeline: flat rows, with dividers instead of gray boxes. */
+.plan-grid .gantt-header,
+.plan-grid .gantt-row,
+.plan-grid .milestone-item,
+.plan-grid .milestone-item.done {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
-.backdrop-shade {
-  background: linear-gradient(180deg, rgba(12, 19, 20, .18) 0%,
-    rgba(12, 19, 20, .36) 36%, rgba(5, 15, 14, .72) 100%);
-  backdrop-filter: none;
+.plan-grid .gantt-header {
+  border-bottom: 1px solid rgba(234,213,157,.32);
 }
-.topbar {
-  background: rgba(19, 27, 28, .72);
-  border-bottom-color: rgba(235, 240, 235, .14);
+.plan-grid .gantt-row,
+.plan-grid .milestone-item {
+  border-bottom: 1px solid rgba(215,232,220,.15);
 }
-
+.plan-grid .gantt-row:hover,
+.plan-grid .milestone-item:hover {
+  background: transparent;
+  border-bottom-color: rgba(234,213,157,.55);
+}
+.plan-grid .gantt-row:hover .gantt-label strong { color: #ead59d; }
+.plan-grid .mini-btn {
+  background: transparent;
+  border-color: transparent;
+}
+.plan-grid .mini-btn:hover { border-color: rgba(234,213,157,.4); }
