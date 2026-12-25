@@ -2267,3 +2267,19 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   .gantt-row { transition: none; }
 }
 
+
+/* Keep the course photograph visible without the green wash above the content. */
+.backdrop {
+  background-color: #17201f;
+  background-image: url("assets/finale-theme.png");
+}
+.backdrop-shade {
+  background: linear-gradient(180deg, rgba(12, 19, 20, .18) 0%,
+    rgba(12, 19, 20, .36) 36%, rgba(5, 15, 14, .72) 100%);
+  backdrop-filter: none;
+}
+.topbar {
+  background: rgba(19, 27, 28, .72);
+  border-bottom-color: rgba(235, 240, 235, .14);
+}
+
