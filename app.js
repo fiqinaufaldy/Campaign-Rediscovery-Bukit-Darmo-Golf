@@ -1,0 +1,1620 @@
+/* =========================================================
+   Bukit Darmo Golf — Creative Brief & Plan
+   Interactive Single-Page Workspace (localStorage v3)
+   ========================================================= */
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+const STORAGE_KEYS = {
+  themes: 'bdg-v17-themes',
+  briefs: 'bdg-v17-briefs',
+  milestones: 'bdg-v17-milestones',
+};
+ 
+const PHOTO_PRESETS = {
+  golfExperience: 'assets/golf-experience-cover.png',
+  golfBrief1: 'assets/golf-brief-01.png', golfBrief2: 'assets/golf-brief-02.png', golfBrief3: 'assets/golf-brief-03.png', golfBrief4: 'assets/golf-brief-04.png', golfBrief5: 'assets/golf-brief-05.png',
+  rangeTheme: 'assets/driving-range-cover.png', golfExperience: 'assets/golf-experience-cover.png',
+  golfBrief1: 'assets/golf-brief-01.png', golfBrief2: 'assets/golf-brief-02.png', golfBrief3: 'assets/golf-brief-03.png', golfBrief4: 'assets/golf-brief-04.png', golfBrief5: 'assets/golf-brief-05.png',
+  rainStory: 'assets/rain-story-cover.png',
+  differentTheme: 'assets/things-that-make-us-different.png',
+  finaleTheme: 'assets/finale-theme.png',
+  finaleBrief1: 'assets/finale-brief-01.png',
+  finaleBrief2: 'assets/finale-brief-02.png',
+  finaleBrief3: 'assets/finale-brief-03.png',
+  finaleBrief4: 'assets/finale-brief-04.png',
+  finaleBrief5: 'assets/finale-brief-05.png',
+  moreBrief1: 'assets/more-brief-01.png',
+  moreBrief2: 'assets/more-brief-02.png',
+  moreBrief3: 'assets/more-brief-03.png',
+  moreBrief4: 'assets/more-brief-04.png',
+  moreBrief5: 'assets/more-brief-05.png',
+  range1: 'assets/range-01.png', range2: 'assets/range-02.png', range3: 'assets/range-03.png', range4: 'assets/range-04.png', range5: 'assets/range-05.png',
+  rainBrief1: 'assets/rain-brief-01.png', rainBrief2: 'assets/rain-brief-02.png', rainBrief3: 'assets/rain-brief-03.png', rainBrief4: 'assets/rain-brief-04.png', rainBrief5: 'assets/rain-brief-05.png',
+};
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+
+const SEED_BRIEFS = [
+  {
+    id: 'b1',
+    themeId: 'rain',
+    order: 1,
+    title: 'Back to the Course',
+    cat: 'Golf Experience / Cinematic',
+    duration: '30–60 SEC',
+    status: 'Ready',
+    startMonth: 1,
+    spanMonths: 2,
+    storyFocus: 'The return to play after Operations clearance.',
+    summary: 'Follow the transition from rain to the golfing experience again: golfers pause if the warning alarm sounds, then return only after Golf Operations inspects and clears the course.',
+    concept: 'The Game Continues After the Rain',
+    hook: 'The rain has stopped. Are you ready to play?',
+    key: 'The rain has passed, and a different golfing experience begins.',
+    objective: 'Show golfers returning to the course after rainfall only when Golf Operations confirms it is safe to play.',
+    ost: 'After the Rain, The Game Goes On.',
+    cta: "It's Time to Get Back in the Game.",
+    focus: [
+      ['The Rain Has Passed', 'Show the change from rain to clearer weather and the course ready for inspection.'],
+      ['Back on the Fairway', 'Golfers arrive, prepare equipment, and get ready to play.'],
+      ['The Game Begins Again', 'Show driving, approach shots, and putting after official clearance.'],
+      ['Enjoy Every Moment', 'Golfers enjoy the round together; finish on a wide course view.'],
+    ],
+    visual: [
+      'Move from a calm rainy opening into a more energetic return to golf.',
+      'Prioritize real playing activity; support it with wet fairways and fresh greenery.',
+      'Combine tracking, close-up, and wide cinematic shots with natural ambience and uplifting music.',
+    ],
+    safety: [
+      'Stop all exposed-area play and filming immediately if the weather warning alarm activates.',
+      'Record any safety pause only from shelter. Resume golf footage only after Operations inspects and officially clears the course.',
+    ],
+    photo: 'rainBrief1',
+  },
+  {
+    id: 'b2',
+    themeId: 'rain',
+    order: 2,
+    title: 'While the Rain Falls',
+    cat: 'Cinematic / Golf Experience',
+    duration: '20–30 SEC',
+    status: 'Ready',
+    startMonth: 1,
+    spanMonths: 2,
+    storyFocus: 'The experience of golf in light rain.',
+    summary: 'Follow golfers walking, playing, and enjoying the course during light rain, with the golfers and their experience at the center of the story.',
+    concept: 'The Game Continues After the Rain',
+    hook: 'Would you still play golf in the rain?',
+    key: 'A little rain can bring a different atmosphere to the game and create a memorable golfing experience.',
+    objective: 'Show a different side of golf at BDG during light rain, when conditions are confirmed safe for play.',
+    ost: 'Some moments are better enjoyed, even in the rain.',
+    cta: 'Would you play golf while the rain falls?',
+    focus: [
+      ['The Walk in the Rain', 'Golfers walking along the fairway with umbrellas in light rain.'],
+      ['The Swing Goes On', 'Golfers preparing and taking shots against the overcast sky.'],
+      ['Every Shot Still Matters', 'Close-ups of golf balls, putting, club movement, and raindrops on grass.'],
+      ['Enjoy the Moment', 'Golfers sharing the round, walking together, or pausing in their carts.'],
+    ],
+    visual: [
+      'Film actual light rain or drizzle; keep golfers as the focus.',
+      'Combine wide, tracking, and close-up shots.',
+      'Use natural rain and course ambience with cinematic green tones.',
+      'Keep moments authentic and pacing relaxed.',
+    ],
+    safety: [
+      'Proceed only with Golf Operations approval.',
+      'Do not film or play during thunderstorms, lightning, strong winds, hazardous standing water, or unsafe conditions.',
+    ],
+    photo: 'rainBrief2',
+  },
+  {
+    id: 'b3', themeId: 'rain', order: 3, title: "Don't Let the Rain Ruin Your Game",
+    cat: 'Educational / Golf Tips', duration: '60–90 SEC', status: 'Ready', startMonth: 1, spanMonths: 2,
+    storyFocus: 'Practical tips for golf in wet conditions.',
+    summary: 'Share simple ways to prepare equipment and adjust play in wet conditions, with tips checked by a golf professional.',
+    concept: 'Tips and Strategies for Playing Golf in Wet Conditions', hook: "Don't let a little rain ruin your game!",
+    key: 'Rain changes the game, but preparation helps golfers adapt.', objective: 'Educate golfers on preparing for and adapting to wet playing conditions.',
+    ost: 'Rain Changes the Game. Adapt Your Play.', cta: "Don't let the rain stop you from enjoying the game. Stay prepared!",
+    focus: [['Adjust Your Distance', 'Adapt club choice and expectations for wet conditions.'], ['Keep Your Grip Dry', 'Show towels and rain gloves.'], ['Watch Your Footing', 'Demonstrate balance on wet surfaces.'], ['Prepare Your Essentials', 'Umbrellas, towels, and waterproof covers.']],
+    visual: ['Use practical demonstrations and concise text overlays.', 'Show close-ups of equipment and playing technique.', 'Keep the pacing clear and engaging.'],
+    safety: ['Have a golf professional verify all playing tips.', 'Demonstrate only in safe conditions; never imply hazardous-weather play is safe.'], photo: 'rainBrief3',
+  },
+  {
+    id: 'b4',
+    themeId: 'rain',
+    order: 3,
+    title: 'The Hands Behind the Course',
+    cat: 'Storytelling / Human Interest',
+    duration: '20–30 SEC',
+    status: 'Ready',
+    startMonth: 1,
+    spanMonths: 2,
+    storyFocus: 'The people who care for the course.',
+    summary: 'A behind-the-scenes look at the maintenance team and the daily inspections and care that help keep the course in good condition, especially during and after rainfall.',
+    concept: 'The People Who Keep the Course Ready',
+    hook: 'What happens after the rain stops?',
+    key: 'A well-maintained golf course takes more than beautiful landscapes. It takes a dedicated team working behind the scenes.',
+    objective: 'Introduce the maintenance team and highlight their role in maintaining the quality and condition of Bukit Darmo Golf.',
+    ost: 'The Work Behind Every Great Golf Course.',
+    cta: 'Discover the people behind Bukit Darmo Golf.',
+    focus: [
+      ['The Team Heads Out', 'The maintenance team prepares equipment and heads out to inspect the course.'],
+      ['Checking the Course', 'Team members check wet turf, standing water, and drainage channels.'],
+      ['A Team Member Explains', 'A short interview about their work, routine, or challenges after rainfall.'],
+      ['Back to Work', 'Show real maintenance activities, teamwork, and a closing course view.'],
+    ],
+    visual: [
+      'Mix wide, medium, and detail shots of genuine work.',
+      'Include a short interview for a personal touch.',
+      'Use documentary storytelling with cinematic visuals.',
+    ],
+    safety: [
+      'Show only maintenance activities the team actually performs.',
+      'Confirm all technical explanations with Operations before publication.',
+    ],
+    photo: 'rainBrief4',
+  },
+  {
+    id: 'b5',
+    themeId: 'rain',
+    order: 4,
+    title: 'What Happens Beneath the Green?',
+    cat: 'Educational / Documentary',
+    duration: '30–45 SEC',
+    status: 'Ready',
+    startMonth: 1,
+    spanMonths: 2,
+    storyFocus: 'The drainage system beneath the course.',
+    summary: 'An educational look at the course drainage system, using actual infrastructure and a clear explanation of how it helps manage rainwater.',
+    concept: "The Technology You Don't See",
+    hook: 'Have you ever wondered where the rainwater goes?',
+    key: 'A system beneath the green helps manage water across the course during the rainy season.',
+    objective: 'Explain the golf course drainage system and how water management supports course conditions in the rainy season.',
+    ost: 'The Technology You Don’t See.',
+    cta: 'Discover the drainage system behind Bukit Darmo Golf.',
+    focus: [
+      ['Rain on the Green', 'Open with the course surface during or after rainfall.'],
+      ['Where the Water Goes', 'Show actual drainage channels, access points, and outlets.'],
+      ['Follow the Flow', 'Capture water movement or use a simple, accurate illustration.'],
+      ['The System Explained', 'Feature an Operations or maintenance team explanation with supporting visuals.'],
+    ],
+    visual: [
+      'Combine actual infrastructure footage with a simple technical illustration.',
+      'Keep the drainage system central; use clear documentary narration.',
+      'Mix wide shots, close-ups, and verified explanatory visuals.',
+    ],
+    safety: [
+      'Operations must verify all system information before filming and publication.',
+      'Illustrations must accurately represent the actual BDG infrastructure.',
+      'Do not make unverified claims about drainage capacity or recovery time.',
+    ],
+    photo: 'rainBrief5',
+  },
+  { id:'r201', themeId:'morning', order:1, title:'A Fresh Look for Your Next Practice', cat:'Facility Renovation / Facility Showcase', duration:'30–60 SEC', status:'Ready', startMonth:2, spanMonths:1, storyFocus:'Show the driving range renovations.', summary:'Introduce the renovated walls, grass areas, Sultan carpet, and other improvements, with before-and-after footage if available.', concept:'Discover the New Look of Our Driving Range', hook:"Take a look at what's new at our driving range.", key:"Discover what's new at the Bukit Darmo Golf Driving Range.", objective:'Show viewers what has changed across the facility.', ost:"Discover What's New at Our Driving Range.", cta:'Come and Experience the New Look at Bukit Darmo Golf.', focus:[['Before the Renovation','Use archived footage if available.'],["What's Been Improved?",'Show the walls, grass areas, Sultan carpet, and other upgrades.'],['A Closer Look at the Details','Capture finishes, textures, and materials.'],['The New Driving Range','Wide view with golfers practicing.']], visual:['Use matching angles for before-and-after if footage exists.','Otherwise show details then a polished wide reveal.'], safety:['Confirm renovation scope and material names with Operations.','Film only with range approval and avoid disrupting visitors.'], photo:'range1' },
+  { id:'r202', themeId:'morning', order:2, title:'Your Next Golf Hangout', cat:'Golf Lifestyle / Social Experience', duration:'30–60 SEC', status:'Ready', startMonth:2, spanMonths:1, storyFocus:'Friends enjoying golf together.', summary:'Present the driving range as a welcoming social destination where friends practice, cheer each other on, and spend time together.', concept:'Golf as a New Social Culture', hook:'Looking for a different way to hang out with your friends?', key:"Golf is more than a game. It's a new way to spend time together.", objective:'Introduce the range as an enjoyable group activity.', ost:"Not Just a Game, It's a New Way to Hang Out.", cta:'Make Your Next Hangout a Golf Day at Bukit Darmo Golf.', focus:[['The Hangout Begins','Friends arrive and get ready.'],["Let's Take a Swing",'Take turns hitting; show different skill levels.'],['The Fun Between Swings','Capture laughter, encouragement, and celebrations.'],['More Than Just Golf','Close on friendship and shared moments.']], visual:['Keep it casual, energetic, and candid.','Mix group wides with interaction close-ups and dynamic cuts.'], safety:['Coordinate participants and filming with Golf Operations.'], photo:'range2' },
+  { id:'r203', themeId:'morning', order:3, title:'Every Golfer Starts Somewhere', cat:'Golf Introduction / Beginner Experience', duration:'30–60 SEC', status:'Ready', startMonth:2, spanMonths:1, storyFocus:'A beginner’s first driving range session.', summary:'Follow a first-timer learning equipment basics, trying a first swing, and discovering the fun of golf.', concept:'Your First Step into Golf', hook:'Never played golf before? Everyone starts somewhere.', key:'Golf is for everyone, and every golfer begins with a first swing.', objective:'Encourage newcomers to try golf in a welcoming setting.', ost:'Every Golfer Starts Somewhere.', cta:'Start Your Golf Journey at Bukit Darmo Golf.', focus:[['First Look','Meet the beginner at the range.'],['Getting Set','Introduce equipment and a simple setup.'],['The First Swing','Capture the first attempt and instructor guidance.'],['A Small Win','End with progress and enjoyment.']], visual:['Use friendly step-by-step storytelling and genuine reactions.','Keep instruction clear and beginner-friendly.'], safety:['Have an instructor guide and verify golf basics.','Follow driving-range safety rules.'], photo:'range3' },
+  { id:'r204', themeId:'morning', order:4, title:'Make Every Swing Count', cat:'Golf Education / Practice Tips', duration:'45–60 SEC', status:'Ready', startMonth:3, spanMonths:1, storyFocus:'Practice with a clear purpose.', summary:'Practical range tips: warm up, choose a target, and focus on consistency rather than distance.', concept:'Simple Tips for Better Golf Practice', hook:'Are you making the most of your driving range practice?', key:'Practice with a purpose, not just more swings.', objective:'Help golfers make range practice more effective.', ost:'Practice with a Purpose.', cta:'Make Every Swing Count at Bukit Darmo Golf.', focus:[['Warm Up','Begin with an easy warm-up.'],['Choose a Target','Pick a clear target before each shot.'],['Focus on Consistency','Prioritize repeatable contact over distance.'],['Review the Session','Close with a simple practice takeaway.']], visual:['Demonstrate each tip clearly with concise labels.','Keep framing and pacing instructional.'], safety:['Arrange an instructor to demonstrate and verify advice.'], photo:'range4' },
+  { id:'r205', themeId:'morning', order:5, title:'Every Golf Group Has One', cat:'Golf Entertainment / Relatable Comedy', duration:'25–45 SEC', status:'Ready', startMonth:3, spanMonths:1, storyFocus:'Four recognizable golfer personalities.', summary:'A playful group sketch featuring The Perfectionist, The Power Hitter, The Coach, and The Chill One.', concept:'Different Personalities at the Driving Range', hook:'Every golf group has these four personalities. Which one are you?', key:'Every golf group has its own personalities. Which one are you?', objective:'Create relatable entertainment that invites audience interaction.', ost:'Every Golf Group Has One.', cta:'Tag Your Golf Buddies. Which One Are They?', focus:[['The Perfectionist','Keeps adjusting and repeating swings.'],['The Power Hitter','Cares most about distance.'],['The Coach','Always has swing advice.'],['The Chill One','Enjoys the hangout without worrying about score.'],['The Whole Group','Bring the characters together for a funny finish.']], visual:['Use playful labels, quick cuts, and friendly reactions.','Keep humor light and respectful.'], safety:['Coordinate four participants, permissions, and range safety with Operations.'], photo:'range5' },
+  { id:'g301', themeId:'perfect', order:1, title:'Friendly Rivalry, Real Bragging Rights', cat:'Golfer Circle / Golf Lifestyle / Entertainment', duration:'30–60 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'A friendly competition between golf buddies.', summary:'Follow a golf circle as friendly banter turns into a scorecard rivalry, ending with shared laughs.', concept:'A Friendly Competition Among Golfing Friends', hook:'Your golf buddies are your friends... until the scorecard comes out.', key:'Friends on the course; rivals on the leaderboard.', objective:'Show the social connection and fun competition of playing together.', ost:'Friends on the Course. Rivals on the Leaderboard.', cta:'Bring Your Golf Circle to Bukit Darmo Golf.', focus:[['The Circle Comes Together','Friends arrive and warm up.'],['The Competition Begins','A friendly challenge gets underway.'],['Friendly Rivalry, Real Reactions','Capture banter and reactions.'],['The Final Score, The Last Laugh','Reveal the result and end together.']], visual:['Keep the rivalry playful, social, and authentic.','Balance golf action with reactions and group moments.'], safety:['Coordinate participants and filming with Golf Operations.'], photo:'golfBrief1' },
+  { id:'g302', themeId:'perfect', order:2, title:'2 BA Golfers vs 1 Pro', cat:'Golf Challenge / Competitive Entertainment', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Two BA golfers challenge one professional.', summary:'A team-versus-pro golf challenge with clear rules, key shots, and a final winner.', concept:'Can Two BA Golfers Beat One Professional?', hook:'Can two BA golfers beat one professional golfer?', key:'Teamwork and professional skill go head to head.', objective:'Create an engaging golf challenge with a clear outcome.', ost:'2 BA Golfers vs 1 Pro. Who Wins?', cta:'Who Would You Put Your Money On?', focus:[['Meet the Competitors','Introduce both sides and the rules.'],['The Challenge Begins','Show the opening shots.'],['Teamwork vs. Professional Skill','Build the matchup through key shots.'],['The Final Hole','Capture the deciding moment.'],['Who Takes the Win?','Reveal the result and reactions.']], visual:['Explain challenge rules early.','Mix action, reactions, and scoreboard updates.'], safety:['Confirm participants, rules, and safe play with Golf Operations.'], photo:'golfBrief2' },
+  { id:'g303', themeId:'perfect', order:3, title:'Guess the Yardage', cat:'Golf Challenge / Golf Knowledge / Entertainment', duration:'30–45 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Estimate distance, then reveal the actual yardage.', summary:'Players guess a golf distance before measuring and finding out who came closest.', concept:'How Well Can You Estimate the Distance?', hook:'How good are you at guessing distances?', key:'A good estimate takes observation and golf knowledge.', objective:'Make golf knowledge fun and invite viewers to guess along.', ost:'Guess the Yardage.', cta:"What's Your Guess? Comment Below!", focus:[['The Challenge Begins','Set up the target and rules.'],['Make Your Guess','Each golfer calls a distance.'],["What's the Actual Distance?",'Reveal the measured yardage.'],['Who Got It Closest?','Compare guesses and celebrate.']], visual:['Keep the target and distance reveal easy to follow.','Use quick reactions and clear on-screen numbers.'], safety:['Verify measured distance and follow range/course rules.'], photo:'golfBrief3' },
+  { id:'g304', themeId:'perfect', order:4, title:'Risk It or Play It Safe?', cat:'Golf Challenge / Course Strategy / Competitive Entertainment', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Compare a bold route with a safer strategy.', summary:'Two players take different strategies on one hole, then compare the outcomes.', concept:'The Risk vs. Reward Challenge', hook:'Would you risk it or play it safe?', key:'Every shot has a decision: risk or reward.', objective:'Show how course strategy changes a golf challenge.', ost:'Risk It or Play It Safe?', cta:'Would You Take the Risk or Play It Safe?', focus:[['Two Strategies, One Hole','Introduce the options.'],['The Decision — Risk or Safe?','Players commit to a route.'],['The Outcome of Each Shot','Show both attempts.'],['The Final Result','Compare scores and reactions.']], visual:['Explain each strategy before the shot.','Intercut decisions, shots, and outcomes.'], safety:['Confirm challenge setup and safe play with Golf Operations.'], photo:'golfBrief4' },
+  { id:'g305', themeId:'perfect', order:5, title:'Mystery Club Challenge', cat:'Golf Challenge / Entertainment / Skill Competition', duration:'45–60 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Use one randomly selected club for an unexpected challenge.', summary:'Three golfers use the same approved mystery club, target, and number of attempts.', concept:"You Don't Get to Choose Your Club", hook:"What if you had to play with a club you didn't choose?", key:'Adaptability makes the challenge.', objective:'Test golfer adaptability through an entertaining challenge.', ost:'NO CHOICE. JUST ONE CLUB.', cta:'What Club Would You Choose?', focus:[['The Mystery Club Selection','Reveal the selected club.'],['No Choice. Just Play.','Explain the shared club and rules.'],['The First Attempt','Capture each golfer’s first shot.'],['One More Chance','Show the second attempt.'],['Who Handles the Mystery Club Best?','Reveal the winner.']], visual:['Build suspense around the club reveal.','Keep rules and target clear on screen.'], safety:['Have Golf Operations approve the club, target, and rules.'], photo:'golfBrief5' },
+  { id:'f401', themeId:'green', order:1, title:'More Than What You See', cat:'Golf Experience / Customer Journey / Brand Showcase', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:1, storyFocus:'The complete experience on and off the course.', summary:'Follow the guest journey from arrival and registration to preparation, the course, the clubhouse, and dining.', concept:'The Complete Golf Experience at Bukit Darmo Golf', hook:'Think a golf experience starts and ends on the course?', key:'Bukit Darmo Golf offers more than what you see on the course.', objective:'Show the full guest experience at BDG.', ost:'MORE THAN WHAT YOU SEE.', cta:'Experience More at Bukit Darmo Golf.', focus:[['The Arrival & Registration','Welcome and check-in.'],['Getting Ready for the Game','Prepare for the round.'],['The Golf Course Experience','Show play and course moments.'],['After the Round','Capture the post-round pause.'],['The Dining Experience','Close on food and company.']], visual:['Follow a natural guest journey with polished, cinematic coverage.'], safety:['Coordinate access with club teams and guests.'], photo:'course' },
+  { id:'f402', themeId:'green', order:2, title:'Why We Keep Coming Back', cat:'Golf Experience / Educational Storytelling / Entertainment', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:1, storyFocus:'The rewarding loop of challenge and progress.', summary:'Explore the small wins, new challenges, and progress that keep golfers coming back.', concept:'Understanding the Endless Attraction of Golf', hook:'Why do we keep coming back to a game we can never fully master?', key:'There is always a new challenge and another reason to play.', objective:'Show why golfers enjoy returning to the game.', ost:'WHY WE KEEP COMING BACK.', cta:"There's Always Another Reason to Play.", focus:[['The Satisfaction of a Good Shot','Celebrate a satisfying shot.'],['A Game You Can Never Fully Master','Show the next challenge.'],['The Joy of Progress','Capture practice and improvement.'],['More Than Just the Game','End with a shared moment.']], visual:['Use playful game-style progress callouts.'], safety:['Keep claims about performance grounded in the filmed story.'], photo:'ball' },
+  { id:'f403', themeId:'green', order:3, title:"It's Never Just a Game", cat:'Golf Lifestyle / Emotional Storytelling / Human Interest', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:1, storyFocus:'Connections, challenges, and growth through golf.', summary:'A human story about the friendships, personal challenges, and moments around the game.', concept:'Discover What Golf Means Beyond the Game', hook:"It's never just about hitting a ball. It's everything that happens along the way.", key:'Golf brings connection and growth beyond the score.', objective:'Show the emotional and social meaning golf can hold.', ost:"IT'S NEVER JUST A GAME.", cta:'Experience Everything Beyond the Game at Bukit Darmo Golf.', focus:[['The Connections','Show genuine time together.'],['The Challenges','Capture effort and setbacks.'],['The Personal Growth','Show learning and progress.'],['The Moments Beyond the Game','End on a meaningful shared moment.']], visual:['Use intimate documentary moments and natural sound.'], safety:['Get participant consent for personal stories.'], photo:'cart' },
+  { id:'f404', themeId:'green', order:4, title:'What Brings You Back?', cat:'Golfer Testimonial / Brand Storytelling / Customer Experience', duration:'45–60 SEC', status:'Ready', startMonth:6, spanMonths:1, storyFocus:'Why golfers choose BDG again.', summary:'Golfer voices share what makes them return, supported by relevant course and club visuals.', concept:'The Reasons Golfers Choose to Return to Bukit Darmo Golf', hook:'What makes golfers keep choosing Bukit Darmo Golf?', key:'Every golfer has a reason to return.', objective:'Build an authentic brand story through golfer perspectives.', ost:'WHAT BRINGS YOU BACK?', cta:"What's Your Reason to Return?", focus:[['Meet the Golfers','Introduce a few different golfers.'],['Their Reasons to Return','Capture short, honest answers.'],['Show What They Talk About','Pair answers with relevant visuals.'],['Different Golfers, Different Reasons','Close on a range of perspectives.']], visual:['Use concise interviews and natural b-roll.'], safety:['Get consent and avoid scripting testimonials as factual claims.'], photo:'maintenance' },
+  { id:'m401', themeId:'more', order:1, title:'Little Wonders of Bukit Darmo Golf', cat:'Nature / Wildlife / Cinematic Storytelling', duration:'45–60 SEC', status:'Ready', startMonth:3, spanMonths:1, storyFocus:'Nature and wildlife around the course.', summary:'A cinematic look at course greenery, squirrels, birds, water, and the small wildlife moments around BDG.', concept:'Discover the Nature & Wildlife Around the Golf Course', hook:'Ever noticed who else enjoys spending time at Bukit Darmo Golf?', key:'There is a natural side of BDG golfers may not always notice.', objective:'Show the nature and wildlife around the golf course.', ost:'LITTLE WONDERS OF BUKIT DARMO GOLF.', cta:'Discover the Natural Side of Bukit Darmo Golf.', focus:[['A Greener Side of the Course','Show the landscape and greenery.'],['The Happiest Squirrels','Capture squirrels naturally and respectfully.'],['Meet Our Feathered Friends','Show birds around the course.'],['Life Beneath the Water','Feature aquatic life if observed.'],['Little Wonders Everywhere','Close on small details of nature.']], visual:['Use patient wildlife observation and cinematic close-ups.'], safety:['Do not disturb or feed wildlife; confirm any species identification.'], photo:'moreBrief1' },
+  { id:'m402', themeId:'more', order:2, title:'Well Connected, More to Experience', cat:'Location USP / Accessibility / Urban Lifestyle / Destination Showcase', duration:'60–75 SEC', status:'Ready', startMonth:3, spanMonths:1, storyFocus:'BDG as an accessible urban golf destination.', summary:'Show the location, nearby destinations, golf and mall connection, and the feeling of an urban escape.', concept:'An Urban Golf Destination in West Surabaya', hook:"Looking for a golf destination that's easy to reach and offers more beyond the game?", key:'Well connected, with more to experience.', objective:'Highlight BDG location and destination value.', ost:'WELL CONNECTED, MORE TO EXPERIENCE.', cta:'Discover More at Bukit Darmo Golf.', focus:[['Strategic Location & Accessibility','Establish location and convenient access.'],['Golf & Mall Integration','Show the connection to nearby amenities.'],['Strategic Surroundings','Feature relevant nearby destinations.'],['The Urban Escape','Reveal a calm course within the city.']], visual:['Use location context and smooth transitions from city to course.'], safety:['Verify location and travel claims before publishing.'], photo:'moreBrief2' },
+  { id:'m403', themeId:'more', order:3, title:'More to the Course', cat:'Golf Course Showcase / Golf Experience / Educational', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Course character, facilities, and playing experience.', summary:'Explore the playing surface, distinct holes, facilities, and the challenge of a complete round.', concept:'Discover the Course, Facilities, and Playing Experience', hook:'Think you already know everything about Bukit Darmo Golf?', key:'18 holes. Countless playing experiences.', objective:'Show the course and facilities through an informative golf experience.', ost:'MORE TO THE COURSE. 18 Holes. Countless Playing Experiences.', cta:'Discover the Course at Bukit Darmo Golf.', focus:[['The Playing Surface','Show turf and course details.'],['Every Hole Has Its Own Character','Feature varied holes.'],['The Facilities Beyond the Course','Show supporting facilities.'],['The Golfing Challenge','Capture play and strategy.'],['The Complete Playing Experience','Close on the full round experience.']], visual:['Mix course establishing shots with play and facility details.'], safety:['Confirm facility details and coordinate filming with Operations.'], photo:'moreBrief3' },
+  { id:'m404', themeId:'more', order:4, title:'Picture-Perfect Moments', cat:'Visual & Lifestyle / Photography / Golf Lifestyle', duration:'30–60 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Photogenic locations and moments at BDG.', summary:'Guide viewers through scenic views, signature photo spots, golf style, and memorable moments worth sharing.', concept:'Discover the Most Photogenic Spots at Bukit Darmo Golf', hook:'Looking for your next picture-perfect spot?', key:'Capture your own moments at BDG.', objective:'Show photogenic places and lifestyle moments at the course.', ost:'PICTURE-PERFECT MOMENTS.', cta:'Capture Your Moments at Bukit Darmo Golf.', focus:[['The Scenic Fairway Views','Find wide scenic frames.'],['The Signature Photo Spots','Show recognizable photo locations.'],['Golf Lifestyle & Fashion','Capture people and golf style.'],['The Perfect Angle','Demonstrate a strong composition.'],['Moments Worth Sharing','Close on a candid moment.']], visual:['Mix polished compositions with genuine lifestyle moments.'], safety:['Confirm access and consent for identifiable guests.'], photo:'moreBrief4' },
+  { id:'m405', themeId:'more', order:5, title:'Your Golf Event Starts Here', cat:'Golf Gathering / Event Venue Showcase / Promotional', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:1, storyFocus:'BDG for gatherings, tournaments, and events.', summary:'Show how a golf gathering can bring people together for a shared experience at Bukit Darmo Golf.', concept:'Bukit Darmo Golf as a Destination for Golf Gatherings and Events', hook:'Planning a golf gathering or tournament? Bring it to Bukit Darmo Golf!', key:'Gobar. Tournaments. Corporate events. More.', objective:'Present BDG as a destination for golf gatherings and events.', ost:'YOUR GOLF EVENT STARTS HERE. GOBAR. TOURNAMENTS. CORPORATE EVENTS. MORE.', cta:'Plan Your Next Golf Event at Bukit Darmo Golf.', focus:[['Bring Your Golf Group Together','Show friends arriving as a group.'],['Host Your Own Golf Tournament','Capture event play.'],['Create Your Own Golf Experience','Show event details and activities.'],['More Than Just a Golf Event','Feature social moments.'],['Your Next Event Starts Here','Close with venue and CTA.']], visual:['Show event flow from arrival through shared moments.'], safety:['Confirm event offerings, availability, and details with the club.'], photo:'moreBrief5' },
+];
+
+const FINALE_BRIEF_UPDATES = [
+  { id:'f401', themeId:'green', order:1, title:'More Than What You See', cat:'Golf Experience / Customer Journey / Brand Showcase', duration:'45–60 SEC', status:'Ready', startMonth:6, spanMonths:1, storyFocus:'The full golfer journey, from arrival to dining after the round.', summary:'Follow one golfer from clubhouse registration and preparation through warm-up, the course, and a relaxed post-round meal. Show how the day at BDG continues beyond the 18 holes.', concept:'The Complete Golf Experience at Bukit Darmo Golf', hook:'Think a golf experience starts and ends on the course?', key:"There's more to experience beyond the 18 holes.", objective:'Show the complete golfer journey and position BDG as a destination with experiences before, during, and after the game.', ost:'MORE THAN WHAT YOU SEE.', cta:'Experience More at Bukit Darmo Golf.', focus:[['Arrival & Registration','Establish the clubhouse, golfer arrival, reception check-in, and interaction with staff.'],['Getting Ready','Show equipment preparation, changing or locker facilities if available, then a warm-up at the range or putting green.'],['The Golf Course Experience','Follow cart preparation, tee-off, fairway and approach shots, putting, scenic views, and playing-partner moments.'],['After the Round','Capture the final course moment and transition back to the clubhouse.'],['The Dining Experience','Show restaurant atmosphere, selected food and drinks, and relaxed conversation to close the journey.']], visual:['Use a premium cinematic lifestyle style with a clear arrival-to-dining journey.','Connect locations with smooth tracking, match cuts, and selective slow motion on equipment, swings, ball impact, and food details.','Mix wide establishing shots with medium lifestyle scenes and close detail; keep natural clubhouse, course, cart, and dining ambience.'], safety:['Confirm reception, locker, warm-up, course, cart, and dining access with the relevant teams before filming.','Coordinate registration and restaurant scenes with staff; verify all featured facilities and services are currently available.','Keep continuity across the day, obtain participant consent, and follow Golf Operations instructions.'], photo:'course' },
+  { id:'f402', themeId:'green', order:2, title:'Why We Keep Coming Back', cat:'Golf Experience / Educational Storytelling / Entertainment', duration:'45–60 SEC', status:'Ready', startMonth:6, spanMonths:1, storyFocus:'The satisfying shots, new challenges, progress, and shared experience that bring golfers back.', summary:'A presenter explores four reasons golf keeps drawing people in: the satisfaction of a good shot, a game that keeps challenging you, visible progress, and experiences beyond the game.', concept:'Understanding the Endless Attraction of Golf', hook:'Why do we keep coming back to a game we can never fully master?', key:"There's always another shot, another challenge, and another reason to come back.", objective:'Make golf storytelling accessible and engaging while showing the satisfaction, challenge, and personal progress behind the game.', ost:'WHY WE KEEP COMING BACK.', cta:"There's Always Another Reason to Play.", focus:[['The Satisfaction of a Good Shot','Presenter introduces the feeling; show setup, swing, result, reaction, and a satisfying moment in slow motion. Graphic: “ACHIEVEMENT UNLOCKED: PERFECT SHOT”.'],['A Game You Can Never Fully Master','Show a difficult lie, challenging putt, mistake, or strategic decision. Graphic: “NEW LEVEL. NEW CHALLENGE.”'],['The Joy of Progress','Show practice and small improvements. Use a simple progress bar or level-up graphic: “LEVEL UP: KEEP IMPROVING.”'],['More Than Just the Game','Show scenery, friends, and relaxed moments; let the graphics fade back into cinematic footage.']], visual:['Use a real presenter with direct-to-camera lines, authentic golf footage, and a consistent pixel-art graphic set.','Use achievement pop-ups, progress bars, challenge indicators, freeze frames, and a few restrained retro sound cues as supporting details.','Build through the four points, then reduce game graphics for a cinematic ending; balance upbeat music with golf ambience.'], safety:['Prepare and record the presenter conversationally; capture clean dialogue separately if needed.','Prepare matching pixel-art assets before filming and keep them secondary to the real golf story.','Capture successful and missed shots, practice, putting, reactions, and scenic B-roll; obtain participant consent and follow Golf Operations guidance.'], photo:'ball' },
+  { id:'f403', themeId:'green', order:3, title:"It's Never Just a Game", cat:'Golf Lifestyle / Emotional Storytelling / Human Interest', duration:'45–60 SEC', status:'Ready', startMonth:6, spanMonths:1, storyFocus:'Friendships, personal challenges, growth, and meaningful moments around golf.', summary:'Show how golf creates connection, asks for patience, helps people improve, and gives them meaningful time beyond the scorecard.', concept:'Discover What Golf Means Beyond the Game', hook:"It's never just about hitting a ball. It's everything that happens along the way.", key:"Golf is more than a game. It's everything that comes with it.", objective:'Build an emotional connection with audiences by showing the social, personal, and lifestyle value people find in golf.', ost:"IT'S NEVER JUST A GAME.", cta:'Experience Everything Beyond the Game at Bukit Darmo Golf.', focus:[['The Connections','Show golfers arriving together, greeting partners, talking, laughing, and sharing the round.'],['The Challenges','Capture a difficult shot, missed putt, or decision that calls for patience and focus.'],['The Personal Growth','Show practice, concentration, improvement, and a genuine small win.'],['The Moments Beyond the Game','Close on scenery, conversation, and a relaxed group moment beyond the scorecard.']], visual:['Use intimate, cinematic documentary coverage and genuine interactions rather than staged reactions.','Move from social connection through challenge and progress toward a warm, reflective finish.','Use natural course ambience and restrained music; combine wide course views with close human details.'], safety:['Arrange golfers with natural chemistry and varied playing backgrounds.','Coordinate course, putting-green, and range access; avoid directing exaggerated reactions.','Get consent from all participants and follow Golf Operations instructions.'], photo:'cart' },
+  { id:'f404', themeId:'green', order:4, title:'What Brings You Back?', cat:'Golfer Testimonial / Brand Storytelling / Customer Experience', duration:'45–60 SEC', status:'Ready', startMonth:6, spanMonths:1, storyFocus:'Real golfers share specific reasons they return to Bukit Darmo Golf.', summary:'Gather honest, short testimonials from golfers with different backgrounds, then pair each answer with footage of the course, facilities, location, atmosphere, or community they mention.', concept:'The Reasons Golfers Choose to Return to Bukit Darmo Golf', hook:'What makes golfers keep choosing Bukit Darmo Golf?', key:'Every golfer has a reason to come back. What’s yours?', objective:'Strengthen BDG positioning with credible first-hand experiences and learn which aspects golfers value.', ost:'WHAT BRINGS YOU BACK?', cta:"What's Your Reason to Return?", focus:[['Meet the Golfers','Introduce four or five regular golfers arriving and getting ready.'],['Their Reasons to Return','Ask about course condition, facilities, location, atmosphere, people, community, and overall experience; each person shares one or two genuine reasons.'],['Show What They Talk About','Pair each answer with relevant course or facility footage and real interactions.'],['Different Golfers, Different Reasons','Bring together concise perspectives, then end with golfers enjoying time at BDG.']], visual:['Use an authentic, modern testimonial style with medium close-ups and visually appealing interview locations.','Keep answers concise, natural, and specific; support each with matching B-roll and subtle lower-thirds where helpful.','Use clean cuts, natural interview audio, and cinematic music kept below the voices.'], safety:['Prepare four to five regular golfers with different backgrounds and use prompts rather than scripted answers.','Verify any claims about course conditions, facilities, or services; do not present unsupported claims as fact.','Obtain consent and coordinate interview locations and timing with Golf Operations.'], photo:'maintenance' },
+  { id:'f405', themeId:'green', order:5, title:'This Is Bukit Darmo Golf', cat:'Brand Film / Cinematic Showcase / Campaign Finale', duration:'60–90 SEC', status:'Ready', startMonth:6, spanMonths:1, storyFocus:'Unite the campaign’s strongest images and stories into one final brand film.', summary:'Celebrate the complete identity of BDG with the course, facilities, team, golf, and connections, using selected campaign footage to show a destination where countless stories come together.', concept:'A Celebration of Everything That Makes Bukit Darmo Golf', hook:'Every golf course has a story. This is ours.', key:'More than a golf course. A place where countless stories come together.', objective:'Close the Rediscover Bukit Darmo Golf 2027 campaign with a memorable brand film that brings its stories and strengths together.', ost:'THIS IS BUKIT DARMO GOLF.', cta:'Rediscover Bukit Darmo Golf.', focus:[['The Place — The Beauty of BDG','Open on aerials, fairways, greens, facilities, and surrounding views to establish place and atmosphere.'],['The People — The Team Behind the Experience','Show maintenance and operational preparation, including people and work introduced in earlier campaign content.'],['The Game — The Experience of Playing Golf','Bring together tee shots, approaches, putting, practice, competition, improvement, and memorable play.'],['The Connections — Stories Beyond the Game','Show conversation, laughter, shared time, and emotional connection between golfers.'],['The Identity — This Is Bukit Darmo Golf','Build a final sequence from the strongest campaign moments; end with BDG branding and “18 HOLES, COUNTLESS STORIES.”']], visual:['Use a premium cinematic brand-film style: atmospheric opening, then people and activity, building into an emotional final sequence.','Combine aerials, wide course views, close details, gameplay, behind-the-scenes footage, and selected clips from earlier campaign themes.','Use match cuts, smooth transitions, selective slow motion, consistent grading, natural golf ambience, and a soundtrack that builds; keep on-screen text minimal.'], safety:['Collect and clear footage from all campaign themes; add new aerial or course coverage only where needed.','Review selected clips to avoid repeated shots and keep the final logo and tagline clear.','Verify featured details with the relevant teams, obtain participant permissions, and follow Golf Operations safety guidance.'], photo:'finaleTheme' },
+];
+
+const FINALE_BRIEF_PHOTOS = { f401: 'finaleBrief3', f402: 'finaleBrief2', f403: 'finaleBrief4', f404: 'finaleBrief1', f405: 'finaleBrief5' };
+for (const updatedBrief of FINALE_BRIEF_UPDATES) {
+  updatedBrief.photo = FINALE_BRIEF_PHOTOS[updatedBrief.id] || updatedBrief.photo;
+  const existingIndex = SEED_BRIEFS.findIndex((brief) => brief.id === updatedBrief.id);
+  if (existingIndex >= 0) SEED_BRIEFS[existingIndex] = updatedBrief;
+  else SEED_BRIEFS.push(updatedBrief);
+}
+
+const SEED_THEMES = [
+  {
+    id: 'rain',
+    name: 'The Rain Story',
+    accentWord: 'The Rain',
+    restWord: 'Story',
+    period: 'JAN – FEB',
+    periodFull: 'January – February 2027',
+    startMonth: 1,
+    spanMonths: 2,
+    desc: 'The golfing experience during the rainy season.',
+    tagline: 'A New Perspective. A Better Golf Experience.',
+    quote: 'Rain is part of nature. How we manage it makes the difference.',
+    photo: 'rainStory',
+    overview: [
+      'The Rain Story is a content series under the main campaign Rediscover Bukit Darmo Golf 2027, highlighting different aspects of Bukit Darmo Golf during the rainy season.',
+      'Five short films explore the return to play, golf in light rain, practical tips, the people who care for the course, and the drainage system beneath the green.',
+    ],
+    flowIntro: 'The following publishing order is recommended to create a connected storytelling experience, gradually introducing different perspectives of Bukit Darmo Golf.',
+    recommendations: [
+      'Capture the after-rain course soon after rainfall, once Operations confirms safe access.',
+      'Film the in-rain experience only during approved light rain and safe playing conditions.',
+      'Show genuine maintenance work and confirm the details with the team before publication.',
+      'Use actual drainage infrastructure; have Operations verify any explanation or illustration.',
+      'Keep campaign branding consistent across all four videos.',
+    ],
+    conclusion: [
+      'The Rain Story reveals five sides of Bukit Darmo Golf in rainy season: the return to play, the experience, useful tips, the people, and the system beneath the course.',
+      'Together, these stories give golfers a fresh perspective on the place and care behind every round.',
+    ],
+  },
+  {
+    id: 'morning',
+    name: 'Driving Range Experience',
+    accentWord: 'Driving Range',
+    restWord: 'Experience',
+    period: 'FEB – MAR',
+    periodFull: 'February – March 2027',
+    startMonth: 2,
+    spanMonths: 2,
+    desc: 'Practice, learn, socialize, and enjoy golf at BDG.',
+    tagline: 'A New Perspective. A Better Golf Experience.',
+    quote: 'A New Perspective. A Better Golf Experience.',
+    photo: 'rangeTheme',
+    overview: ['The Driving Range Experience presents BDG as a place to practice, learn, socialize, and enjoy golf.', 'Five short videos explore the renovated facility, a golf hangout with friends, first-time golf, practical practice tips, and familiar golf-group personalities.'],
+    flowIntro: 'A connected sequence from the refreshed facility to the people and moments that make practice enjoyable.',
+    recommendations: ['Confirm renovation details and before footage with Operations.', 'Coordinate group and beginner shoots with range staff; avoid disrupting visitors.', 'Verify practice tips with an instructor and follow range safety rules.', 'Keep brand identity and storytelling consistent across all five videos.'],
+    conclusion: ['The driving range is more than a place to hit golf balls: it is where people learn, improve, and spend time together.'],
+  },
+  {
+    id: 'perfect',
+    name: 'Golf Experience', accentWord: 'Golf', restWord: 'Experience',
+    period: 'APR', periodFull: 'April 2027', startMonth: 4, spanMonths: 1,
+    desc: 'One game. Countless connections.', tagline: 'One Game. Countless Connections.', quote: 'One Game. Countless Connections.', photo: 'golfExperience',
+    overview: ['Golf Experience celebrates the people, friendly competition, and shared moments that make a round memorable.'], flowIntro: 'Six social and competitive stories bring golfers together.', recommendations: ['Keep competition friendly.', 'Explain challenges clearly.', 'Coordinate access and safe play with Golf Operations.'], conclusion: ['Golf is one game with countless ways to connect.'],
+  },
+  {
+    id: 'more', name: 'The Things That Make Us Different', accentWord: 'The Things That', restWord: 'Make Us Different',
+    period: 'MAR – MAY', periodFull: 'March – May 2027', startMonth: 3, spanMonths: 3,
+    desc: 'Nature, location, course, moments, and events that make BDG different.', tagline: 'Discover What Makes Us Different.', quote: '18 Holes. Many Ways to Experience BDG.', photo: 'differentTheme',
+    overview: ['The Things That Make Us Different explores the nature, location, course, lifestyle moments, and events that give Bukit Darmo Golf its character.'], flowIntro: 'Five stories reveal different reasons to discover BDG.', recommendations: ['Verify location, course, and event details with relevant teams.', 'Capture wildlife without disturbing it.', 'Coordinate guest access and filming consent.'], conclusion: ['Discover what makes Bukit Darmo Golf different.'],
+  },
+  {
+    id: 'green',
+    name: 'The Finale',
+    accentWord: 'The Finale',
+    restWord: '',
+    period: 'MAY – JUN',
+    periodFull: 'May – June 2027',
+    startMonth: 5,
+    spanMonths: 2,
+    desc: 'A celebration of every experience. A story behind every return.',
+    tagline: 'A Celebration of Every Experience. A Story Behind Every Return.',
+    quote: '18 Holes, Countless Stories. Every Experience Brings Us Back.',
+    photo: 'finaleTheme',
+    overview: ['The Finale is the closing series of Rediscover Bukit Darmo Golf 2027, bringing together the experiences, stories, and brand values that define BDG.', 'Five videos move from the complete golfer journey to golf’s lasting appeal, its human connections, real reasons golfers return, and a final brand film.'], flowIntro: 'Publishing order for June 2027: move from one golfer’s personal journey toward the overall identity of Bukit Darmo Golf.', recommendations: ['Keep the golfer journey continuous from registration through post-round dining.', 'Use a presenter and consistent pixel-art assets for Why We Keep Coming Back.', 'Prioritize authentic moments for It’s Never Just a Game and unscripted golfer testimonials for What Brings You Back?', 'Collect and clear footage from all campaign themes for the final brand film; add new coverage where needed.', 'Verify facility details and access, obtain participant consent, and coordinate all shoots with Golf Operations.'], conclusion: ['The Finale gathers the experiences, emotions, and stories that make Bukit Darmo Golf a destination worth rediscovering.', '18 Holes, Countless Stories. Every Experience Has a Story to Tell.'],
+  },
+];
+
+const SEED_MILESTONES = [
+  { id: 'm1', label: 'Golf Ops Safety Review', done: true },
+  { id: 'm2', label: 'Rain Shoot Window', done: false },
+  { id: 'm3', label: 'Drainage Interview', done: false },
+  { id: 'm4', label: 'Maintenance Crew Coordination', done: false },
+  { id: 'm5', label: 'Final Brand Identity Check', done: false },
+];
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : structuredClone(fallback);
+  } catch {
+    return structuredClone(fallback);
+  }
+}
+
+let themes = loadJSON(STORAGE_KEYS.themes, SEED_THEMES);
+themes = themes.map((theme) => theme.id === 'green' ? { ...theme, ...SEED_THEMES.find((seedTheme) => seedTheme.id === 'green') } : theme.id === 'more' ? { ...theme, photo: 'differentTheme' } : theme);
+let briefs = loadJSON(STORAGE_KEYS.briefs, SEED_BRIEFS);
+briefs = briefs.map((brief) => /^m40[1-5]$/.test(brief.id) ? { ...brief, photo: `moreBrief${brief.id.slice(-1)}` } : brief);
+const finaleSeedBriefs = SEED_BRIEFS.filter((brief) => brief.themeId === 'green');
+const finaleBriefById = new Map(finaleSeedBriefs.map((brief) => [brief.id, brief]));
+briefs = briefs.map((brief) => finaleBriefById.get(brief.id) || brief);
+for (const finaleBrief of finaleSeedBriefs) {
+  if (!briefs.some((brief) => brief.id === finaleBrief.id)) briefs.push(finaleBrief);
+}
+let milestones = loadJSON(STORAGE_KEYS.milestones, SEED_MILESTONES);
+localStorage.removeItem('bdg-v17-assets');
+let accessToken = null;
+let remoteSaveTimer = null;
+
+const state = {
+  route: 'home',
+  themeId: 'rain',
+  briefId: 'b1',
+  planFilter: 'all',
+  editingThemeId: null,
+  editingBriefId: null,
+  dragBriefId: null,
+};
+
+function saveAll() {
+  localStorage.setItem(STORAGE_KEYS.themes, JSON.stringify(themes));
+  localStorage.setItem(STORAGE_KEYS.briefs, JSON.stringify(briefs));
+  localStorage.setItem(STORAGE_KEYS.milestones, JSON.stringify(milestones));
+  if (accessToken && window.BDG_SHEETS_BRIDGE_URL) {
+    clearTimeout(remoteSaveTimer);
+    remoteSaveTimer = setTimeout(() => {
+      bridgeRequest('save', { token: accessToken, data: { themes, briefs, milestones } })
+        .then((result) => { if (!result.ok) throw new Error(result.error || 'Could not save to Sheets.'); })
+        .catch((error) => showToast(error.message || 'Google Sheets save failed.'));
+    }, 350);
+  }
+  updateNotifIndicator();
+}
+
+function bridgeRequest(action, payload) {
+  const endpoint = String(window.BDG_SHEETS_BRIDGE_URL || '').trim();
+  if (!endpoint) return Promise.reject(new Error('Team PIN access is not connected to Google Sheets yet.'));
+  return new Promise((resolve, reject) => {
+    const nonce = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const iframe = document.createElement('iframe');
+    const frameName = `bdg-bridge-${nonce}`;
+    iframe.name = frameName;
+    iframe.title = 'Secure campaign data request';
+    iframe.hidden = true;
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = endpoint;
+    form.target = frameName;
+    form.hidden = true;
+    const fields = { action, nonce, payload: JSON.stringify(payload) };
+    Object.entries(fields).forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden'; input.name = name; input.value = value;
+      form.append(input);
+    });
+    let settled = false;
+    const finish = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      window.removeEventListener('message', onMessage);
+      form.remove(); iframe.remove(); fn(value);
+    };
+    const onMessage = (event) => {
+      if (event.source !== iframe.contentWindow || event.data?.source !== 'bdg-sheets-bridge' || event.data?.nonce !== nonce) return;
+      finish(resolve, event.data);
+    };
+    const timeout = setTimeout(() => finish(reject, new Error('Google Sheets did not respond. Check the bridge URL and deployment.')), 15000);
+    window.addEventListener('message', onMessage);
+    document.body.append(iframe, form);
+    form.submit();
+  });
+}
+
+function closeAccessGate(role) {
+  document.body.dataset.access = role;
+  const gate = $('#accessGate');
+  gate.classList.add('is-unlocked');
+  setTimeout(() => { gate.hidden = true; gate.classList.remove('is-unlocked'); }, 360);
+}
+
+function initAccessGate() {
+  const gate = $('#accessGate');
+  if (!gate) return;
+  const digits = $$('.pin-digit', gate);
+  const unlock = $('#unlockButton');
+  const error = $('#accessError');
+  const updateUnlock = () => { unlock.disabled = digits.some((input) => !/^\d$/.test(input.value)); };
+  digits.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/\D/g, '').slice(-1);
+      error.textContent = '';
+      updateUnlock();
+      if (input.value && index < digits.length - 1) digits[index + 1].focus();
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Backspace' && !input.value && index > 0) digits[index - 1].focus();
+      if (event.key === 'ArrowLeft' && index > 0) digits[index - 1].focus();
+      if (event.key === 'ArrowRight' && index < digits.length - 1) digits[index + 1].focus();
+    });
+    input.addEventListener('paste', (event) => {
+      const pasted = event.clipboardData?.getData('text')?.replace(/\D/g, '').slice(0, 6);
+      if (!pasted) return;
+      event.preventDefault();
+      pasted.split('').forEach((char, i) => { if (digits[i]) digits[i].value = char; });
+      digits[Math.min(pasted.length, 5)].focus();
+      updateUnlock();
+    });
+  });
+  const showAdminPanel = (show) => {
+    $('#roleChoice').hidden = show;
+    $('#adminPanel').hidden = !show;
+    error.textContent = '';
+    digits.forEach((input) => { input.value = ''; });
+    updateUnlock();
+    (show ? digits[0] : $('#adminButton')).focus();
+  };
+  $('#adminButton').addEventListener('click', () => showAdminPanel(true));
+  $('#backButton').addEventListener('click', () => showAdminPanel(false));
+  $('#guestButton').addEventListener('click', () => {
+    sessionStorage.removeItem('bdg-access-token');
+    accessToken = null;
+    closeAccessGate('guest');
+  });
+  $('#accessForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (unlock.disabled) return;
+    const pin = digits.map((input) => input.value).join('');
+    unlock.disabled = true;
+    unlock.textContent = 'Checking PIN…';
+    error.textContent = '';
+    try {
+      const result = await bridgeRequest('login', { pin });
+      if (!result.ok || !result.token) throw new Error(result.error || 'PIN was not accepted.');
+      accessToken = result.token;
+      sessionStorage.setItem('bdg-access-token', accessToken);
+      themes = result.data.themes;
+      briefs = result.data.briefs;
+      milestones = result.data.milestones;
+      updateNotifIndicator();
+      render();
+      closeAccessGate('team');
+    } catch (loginError) {
+      error.textContent = loginError.message || 'Could not verify the PIN.';
+      digits.forEach((input) => { input.value = ''; });
+      digits[0].focus();
+    } finally {
+      unlock.textContent = 'Unlock Dashboard';
+      updateUnlock();
+    }
+  });
+
+  const savedToken = sessionStorage.getItem('bdg-access-token');
+  if (savedToken) {
+    bridgeRequest('read', { token: savedToken }).then((result) => {
+      if (!result.ok) throw new Error(result.error || 'Session expired.');
+      accessToken = savedToken;
+      themes = result.data.themes;
+      briefs = result.data.briefs;
+      milestones = result.data.milestones;
+      updateNotifIndicator();
+      render();
+      closeAccessGate('team');
+    }).catch(() => sessionStorage.removeItem('bdg-access-token'));
+  }
+}
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[c]));
+
+const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const photoImg = (key) => `<img class="photo-image photo-${esc(key)}" src="${esc(PHOTO_PRESETS[key] || PHOTO_PRESETS.rainStory)}" alt="Bukit Darmo Golf" loading="lazy">`;
+const pad2 = (n) => String(n).padStart(2, '0');
+const clampMonth = (n) => Math.max(1, Math.min(6, Number(n) || 1));
+
+function getThemeBriefs(id) {
+  return briefs.filter((b) => b.themeId === id).sort((a, b) => a.order - b.order);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+function updateNotifIndicator() {
+  const pending = milestones.filter((m) => !m.done).length;
+  const dot = $('#notifDot');
+  if (dot) dot.hidden = pending === 0;
+}
+
+function renderNotifPopover() {
+  const pop = $('#notifPopover');
+  const pending = milestones.filter((m) => !m.done);
+  pop.innerHTML = `
+    <h4>Ops &amp; Campaign Checks (${pending.length} pending)</h4>
+    ${milestones.slice(0, 4).map((m) => `
+      <div class="notif-item">
+        <span class="notif-badge ${m.done ? 'done' : ''}"></span>
+        <span>${esc(m.label)}</span>
+      </div>
+    `).join('') || '<p class="notif-empty">All campaign milestones cleared.</p>'}
+    <button class="btn gold sm" type="button" id="notifGoPlan" style="width:100%">Open Plan &amp; Timeline</button>
+  `;
+  $('#notifGoPlan')?.addEventListener('click', () => {
+    closeNotif();
+    go('plan');
+  });
+}
+
+function closeNotif() {
+  const pop = $('#notifPopover');
+  const btn = $('#notifBtn');
+  if (pop) pop.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function updateChrome() {
+  const t = themes.find((x) => x.id === state.themeId) || themes[0];
+  const b = briefs.find((x) => x.id === state.briefId);
+
+  const crumbMap = {
+    home: 'HOME / 2027',
+    campaigns: 'CAMPAIGN BRIEF / 2027',
+    theme: `CAMPAIGN BRIEF / ${(t?.name || 'THEME').toUpperCase()}`,
+    brief: `CAMPAIGN BRIEF / ${(t?.name || 'THEME').toUpperCase()} / ${(b?.title || 'BRIEF').toUpperCase()}`,
+    plan: 'PLAN & TIMELINE / 2027',
+    about: 'CREATIVE DESIGN / 2027',
+  };
+  $('#crumb').textContent = crumbMap[state.route] || 'CREATIVE BRIEF & PLAN';
+
+  $$('.nav-link[data-route]').forEach((btn) => {
+    const r = btn.dataset.route;
+    const isCampaignGroup = r === 'campaigns' && (state.route === 'campaigns' || state.route === 'theme' || state.route === 'brief');
+    btn.classList.toggle('active', r === state.route || isCampaignGroup);
+  });
+}
+
+/* ======================== VIEWS ======================== */
+
+function viewHome() {
+  const spotlight = themes.slice(0, 5);
+  return `
+    <section class="hero-home">
+      <div>
+        <div class="hero-welcome">WELCOME TO</div>
+        <h1 class="hero-title">Bukit Darmo Golf</h1>
+        <p class="hero-sub">Your central dashboard for campaigns, club events, and creative marketing.</p>
+      </div>
+      <div class="info-strip glass">
+        <div class="info-cell">
+          <div class="info-icon">${icon('calendar')}</div>
+          <div>
+            <strong>Active Campaign</strong>
+            <span>Rediscover Bukit Darmo Golf</span>
+            <small>January – June 2027</small>
+          </div>
+        </div>
+        <div class="info-cell">
+          <div class="info-icon">${icon('target')}</div>
+          <div>
+            <strong>Club Dashboard</strong>
+            <span>Manage campaigns, brand assets, and creative plans.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head">
+        <div class="panel-title">
+          ${icon('layers')}
+          <span>Current Campaign Spotlight</span>
+          <span class="panel-meta">› Rediscover Bukit Darmo Golf &nbsp;|&nbsp; Jan – Jun 2027</span>
+        </div>
+        <button class="btn gold" type="button" data-route="campaigns">${icon('plus')} Select Theme</button>
+      </div>
+      <div class="spotlight-grid">
+        ${spotlight.map((t, i) => `
+          <article class="theme-card ${i === 0 ? 'selected' : ''}" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
+            <div class="photo ${!['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? 'theme-photo-empty' : ''}">${['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? photoImg(t.id === 'rain' ? 'rainStory' : t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'green' ? 'finaleTheme' : 'differentTheme') : ''}
+              <span class="month-pill">${esc(t.period)}</span>
+            </div>
+            <div class="theme-copy">
+              <h3>${esc(t.name)}</h3>
+            <p>${esc(t.desc || '')}</p>
+            </div>
+            <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
+          </article>
+        `).join('')}
+        <button class="add-tile" type="button" data-route="campaigns">
+          <span class="plus-circle">＋</span>
+          <b>Quick Links</b>
+          <small>Explore Campaign →</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="home-bottom">
+      <div class="panel glass">
+        <div class="panel-head">
+          <div class="panel-title">${icon('calendar')} Dashboard Overview</div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn" type="button" data-route="campaigns">${icon('brief')} <span>6-Month Creative Plan</span></button>
+          <button class="quick-btn" type="button" data-route="plan">${icon('calendar')} <span>Plan &amp; Timeline</span></button>
+        </div>
+      </div>
+      <div class="panel glass">
+        <div class="panel-head">
+          <div class="panel-title">${icon('doc')} Active Campaign Summary</div>
+        </div>
+        <p class="summary-copy">Rediscover Bukit Darmo Golf brings together six months of stories about the course, golf experience, people, and community.</p>
+      </div>
+    </section>
+  `;
+}
+
+function viewCampaigns() {
+  return `
+    <section class="page-head">
+      <div>
+        <div class="eyebrow">CAMPAIGN BRIEF</div>
+        <h1 class="hero-title"><em>Select a</em><br>Campaign Theme</h1>
+        <p class="hero-sub">Choose a theme to view its content briefs and creative direction.</p>
+      </div>
+      <button class="btn gold" type="button" id="addThemeBtn">${icon('plus')} Add Theme</button>
+    </section>
+
+    <section class="panel glass">
+      <div class="theme-select-grid">
+        ${themes.map((t) => `
+          <article class="theme-card ${t.id === state.themeId ? 'selected' : ''}" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
+            <div class="photo ${!['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? 'theme-photo-empty' : ''}">${['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? photoImg(t.id === 'rain' ? 'rainStory' : t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'green' ? 'finaleTheme' : 'differentTheme') : ''}
+              <span class="month-pill">${esc(t.period)}</span>
+            </div>
+            <div class="theme-copy">
+              <h3>${esc(t.name)}</h3>
+            <p>${esc(t.desc || '')}</p>
+            </div>
+            <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
+          </article>
+        `).join('')}
+        <button class="add-tile" type="button" id="addThemeTile">
+          <span class="plus-circle">＋</span>
+          <b>Add New Theme</b>
+          <small>Plan the next creative theme.</small>
+        </button>
+      </div>
+    </section>
+  `;
+}
+
+function viewTheme() {
+  const t = themes.find((x) => x.id === state.themeId) || themes[0];
+  if (!['rain', 'morning', 'perfect', 'green', 'more'].includes(t.id)) {
+    return `
+      <div class="detailbar">
+        <a class="back-link" href="#campaigns" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
+        <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
+      </div>
+      <section class="campaign-empty-panel glass">
+        <div class="eyebrow gold">REDISCOVER BUKIT DARMO GOLF · 2027</div>
+        <h1>${esc(t.name)}</h1>
+        <p>${esc(t.desc || '')}</p>
+      </section>
+    `;
+  }
+  const list = getThemeBriefs(t.id);
+  const accent = t.accentWord || t.name;
+  const rest = t.restWord || '';
+  const overviewParas = Array.isArray(t.overview) ? t.overview : [t.desc];
+  const recs = Array.isArray(t.recommendations) ? t.recommendations : [];
+  const conclusionParas = Array.isArray(t.conclusion) ? t.conclusion : [];
+
+  return `
+    <div class="detailbar">
+      <a class="back-link" href="#campaigns" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
+      <div class="detail-actions">
+        <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
+        <button class="btn secondary sm" type="button" id="editThemeBtn">${icon('edit')} Edit Theme</button>
+        <button class="btn gold sm" type="button" id="addBriefBtn">${icon('plus')} Add Brief</button>
+      </div>
+    </div>
+
+    <section class="rain-hero glass">
+      <div>
+        <div class="eyebrow gold">CAMPAIGN SUMMARY &amp; EXECUTION PLAN</div>
+        <h1><em>${esc(accent)}</em>${rest ? ` ${esc(rest)}` : ''}</h1>
+        <p class="rain-tagline">${esc(t.tagline || t.desc)}</p>
+        ${t.quote ? `<div class="quote-box">“${esc(t.quote)}”</div>` : ''}
+      </div>
+      <div class="photo hero-cover">${photoImg(t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'more' ? 'differentTheme' : t.id === 'green' ? 'finaleTheme' : 'rainStory')}
+        <span class="count-pill">${list.length} Content</span>
+      </div>
+    </section>
+
+    <section class="overview-flow-grid">
+      <div class="panel glass overview-card">
+        <h2 class="section-heading">CAMPAIGN OVERVIEW</h2>
+        ${overviewParas.map((p) => `<p>${esc(p)}</p>`).join('')}
+        ${t.quote ? `
+          <div class="main-message-box">
+            <span>Main Campaign Message</span>
+            <p>“${esc(t.quote)}”</p>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="panel glass">
+        <h2 class="section-heading">CONTENT FLOW &amp; PUBLISHING ORDER</h2>
+        <div class="flow-sub">Campaign Period: ${esc(t.periodFull || t.period)}</div>
+        ${t.flowIntro ? `<p class="flow-intro">${esc(t.flowIntro)}</p>` : ''}
+        ${list.length ? `
+          <div class="flow-table-wrap">
+            <table class="flow-table">
+              <thead>
+                <tr>
+                  <th style="width:68px">Order</th>
+                  <th>Content</th>
+                  <th>Story Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((b) => `
+                  <tr data-open-brief="${esc(b.id)}">
+                    <td><span class="order-chip">${pad2(b.order)}</span></td>
+                    <td class="title-cell">${esc(b.title)}</td>
+                    <td>${esc(b.storyFocus || b.concept || b.summary)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : `
+          <div class="empty-state">
+            <p>No content briefs scheduled for this theme yet.</p>
+            <button class="btn gold sm" type="button" id="emptyAddBrief">${icon('plus')} Add First Brief</button>
+          </div>
+        `}
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head" style="margin-bottom:14px">
+        <h2 class="section-heading" style="margin:0">CONTENT LINE-UP</h2>
+        <span class="panel-meta">${list.length ? 'Click a card to open full brief' : 'Ready for new content briefs'}</span>
+      </div>
+      ${list.length ? `
+        <div class="brief-grid">
+          ${list.map((b) => `
+            <article class="brief-card" data-open-brief="${esc(b.id)}" tabindex="0" role="button">
+              <div class="photo">${photoImg(b.photo)}
+                <span class="month-pill">${pad2(b.order)}</span>
+              </div>
+              <div class="brief-body">
+                <div class="brief-cat">${esc(b.cat)}</div>
+                <h3>${esc(b.title)}</h3>
+                <p>${esc(b.summary || b.concept)}</p>
+              </div>
+              <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
+            </article>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="empty-state">
+          <p>Start building out videos and creative concepts for <strong>${esc(t.name)}</strong>.</p>
+          <button class="btn secondary sm" type="button" id="emptyAddBrief2">${icon('plus')} Create Content Brief</button>
+        </div>
+      `}
+    </section>
+
+    <section class="rec-conclusion-grid">
+      <div class="panel glass">
+        <h2 class="section-heading">PRODUCTION RECOMMENDATIONS</h2>
+        ${recs.length ? `
+          <ul class="gold-list">
+            ${recs.map((r) => `<li>${esc(r)}</li>`).join('')}
+          </ul>
+        ` : `<p class="summary-copy">No production notes recorded yet.</p>`}
+      </div>
+      <div class="panel glass conclusion-card">
+        <h2 class="section-heading">CAMPAIGN CONCLUSION</h2>
+        ${conclusionParas.map((p) => `<p>${esc(p)}</p>`).join('')}
+        ${t.quote ? `<div class="quote-box">“${esc(t.quote)}”</div>` : ''}
+      </div>
+    </section>
+  `;
+}
+
+function viewBrief() {
+  const b = briefs.find((x) => x.id === state.briefId) || briefs[0];
+  if (!b) return viewTheme();
+  const t = themes.find((x) => x.id === b.themeId) || themes[0];
+  const siblings = getThemeBriefs(t.id);
+  const statusClass = b.status === 'Ready' ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
+
+  return `
+    <div class="detailbar">
+      <a class="back-link" href="#theme" id="backToTheme">${icon('chevron-l')} Back to ${esc(t.name)}</a>
+      <div class="detail-actions">
+        ${siblings.length > 1 ? `
+          <button class="btn secondary sm" type="button" id="prevBriefBtn">‹ Prev</button>
+          <button class="btn secondary sm" type="button" id="nextBriefBtn">Next ›</button>
+        ` : ''}
+        <button class="btn danger sm" type="button" id="deleteBriefBtn">${icon('trash')} Delete</button>
+        <button class="btn gold sm" type="button" id="editBriefBtn">${icon('edit')} Edit Brief</button>
+      </div>
+    </div>
+
+    <section class="content-hero glass">
+      <div>
+        <div class="pills">
+          <span class="pill gold">ORDER ${pad2(b.order)}</span>
+          <span class="pill">${esc(b.cat)}</span>
+          <span class="pill">${esc(b.duration)}</span>
+          <span class="pill ${statusClass}">${esc(b.status || 'Draft')}</span>
+        </div>
+        <h1>${esc(b.title)}</h1>
+        <div class="concept">Concept: ${esc(b.concept || '—')}</div>
+      </div>
+      <div class="photo content-photo">${photoImg(b.photo)}</div>
+    </section>
+
+    <section class="brief-info-grid">
+      <div class="panel glass brief-panel">
+        <h2 class="section-heading">CONTENT SUMMARY</h2>
+        <p class="field-copy" style="margin:0">${esc(b.summary || b.concept)}</p>
+      </div>
+      <div class="panel glass brief-panel">
+        <h2 class="section-heading">OBJECTIVE</h2>
+        <p class="field-copy" style="margin:0">${esc(b.objective)}</p>
+      </div>
+      <div class="panel glass brief-panel ost-block">
+        <h2 class="section-heading">ON-SCREEN TEXT &amp; CTA</h2>
+        <div class="field-label">On-Screen Text</div>
+        <p>“${esc(b.ost)}”</p>
+        <div class="field-label">Closing CTA</div>
+        <p>“${esc(b.cta)}”</p>
+      </div>
+    </section>
+
+    <section class="brief-middle-grid">
+      <div class="panel glass brief-panel">
+        <h2 class="section-heading">HOOK &amp; KEY MESSAGE</h2>
+        <div class="hook-grid">
+          <div><div class="field-label">Hook</div><div class="field-copy">“${esc(b.hook)}”</div></div>
+          <div><div class="field-label">Key Message</div><div class="field-copy">“${esc(b.key)}”</div></div>
+        </div>
+      </div>
+      <div class="panel glass brief-panel">
+        <h2 class="section-heading">VISUAL &amp; EDITING DIRECTION</h2>
+        ${b.visual?.length ? `<ul class="gold-list">${b.visual.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
+      </div>
+    </section>
+
+    <section class="brief-bottom-grid">
+      <div class="panel glass brief-panel">
+        <h2 class="section-heading">FOCUS SHOTS</h2>
+        ${b.focus?.length ? `<div class="focus-grid">${b.focus.map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
+      </div>
+      <div class="panel glass brief-panel">
+        <h2 class="section-heading">PRODUCTION &amp; SAFETY NOTES</h2>
+        ${b.safety?.length ? `<ul class="gold-list">${b.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
+      </div>
+    </section>
+  `;
+}
+
+function viewPlan() {
+  const rainBriefs = getThemeBriefs('rain');
+  const otherThemes = themes.filter((t) => t.id !== 'rain');
+
+  const filteredBriefs = state.planFilter === 'draft'
+    ? briefs.filter((b) => (b.status || 'Draft') === 'Draft').sort((a, b) => a.order - b.order)
+    : state.planFilter === 'rain'
+      ? rainBriefs
+      : briefs.slice().sort((a, b) => a.order - b.order);
+
+  return `
+    <section class="page-head">
+      <div>
+        <div class="hero-welcome">WELCOME TO</div>
+        <h1 class="hero-title"><em>Plan &amp;</em> Timeline</h1>
+        <p class="hero-sub">Flexible publishing sequence &amp; production milestones</p>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="pill-tabs glass" role="tablist" aria-label="Filter timeline">
+        <button class="pill-tab ${state.planFilter === 'all' ? 'active' : ''}" type="button" data-plan-filter="all">All</button>
+        <button class="pill-tab ${state.planFilter === 'rain' ? 'active' : ''}" type="button" data-plan-filter="rain">The Rain Story</button>
+        <button class="pill-tab ${state.planFilter === 'draft' ? 'active' : ''}" type="button" data-plan-filter="draft">Draft</button>
+      </div>
+      <button class="btn gold" type="button" id="scheduleBtn">${icon('plus')} Schedule</button>
+    </div>
+
+    <section class="plan-grid">
+      <div class="panel glass">
+        <div class="gantt-track-wrap">
+          <div class="gantt-inner">
+            <div class="gantt-header">
+              <div class="col-name">Sequence (drag or use ↑↓)</div>
+              ${MONTHS.map((m) => `<div>${m}</div>`).join('')}
+            </div>
+
+            <div class="gantt-rows" id="ganttRows">
+              ${filteredBriefs.map((b, idx) => {
+                const start = clampMonth(b.startMonth);
+                const span = Math.max(1, Math.min(7 - start, Number(b.spanMonths) || 1));
+                const colStart = start + 1;
+                const barCls = b.status === 'Ready' ? 'ready' : b.status === 'In Progress' ? 'progress' : '';
+                return `
+                  <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}">
+                    <div class="gantt-item">
+                      <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
+                      <div class="gantt-label" data-open-brief="${esc(b.id)}">
+                        <strong>${pad2(b.order)} ${esc(b.title)}</strong>
+                        <small>${esc(b.status || 'Draft')} · ${esc(b.duration)}</small>
+                      </div>
+                      <div class="reorder-btns">
+                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="-1" title="Move up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 ? 'disabled' : ''}>↓</button>
+                      </div>
+                    </div>
+                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span};" data-edit-sched="${esc(b.id)}" title="Click to adjust month or status">
+                      <div class="gantt-bar ${barCls}">${esc(b.status || 'Draft')}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('') || `<div class="empty-state"><p>No items match this filter.</p></div>`}
+
+              ${state.planFilter === 'all' && otherThemes.length ? otherThemes.map((t) => {
+                const start = clampMonth(t.startMonth);
+                const span = Math.max(1, Math.min(7 - start, Number(t.spanMonths) || 1));
+                return `
+                  <div class="gantt-row" style="opacity:.92">
+                    <div class="gantt-item">
+                      <span class="order-chip" style="font-size:9px;min-width:34px">${esc(t.period)}</span>
+                      <div class="gantt-label" data-open-theme="${esc(t.id)}">
+                        <strong>${esc(t.name)}</strong>
+                        <small>Campaign theme</small>
+                      </div>
+                    </div>
+                    <div class="gantt-bar-wrap" style="grid-column: ${start + 1} / span ${span};" data-open-theme="${esc(t.id)}">
+                      <div class="gantt-bar theme-bar">Theme</div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel glass">
+        <div class="milestone-head">${icon('flag')} Milestones &amp; Ops Check</div>
+        <div class="milestone-list">
+          ${milestones.map((m) => `
+            <div class="milestone-item ${m.done ? 'done' : ''}">
+              <button class="check-circle" type="button" data-toggle-ms="${esc(m.id)}" aria-label="Toggle ${esc(m.label)}">${icon('check')}</button>
+              <span>${esc(m.label)}</span>
+              <button class="mini-btn" type="button" data-del-ms="${esc(m.id)}" title="Remove milestone">×</button>
+            </div>
+          `).join('')}
+        </div>
+        <form class="milestone-add" id="msForm">
+          <input id="msInput" placeholder="Add ops milestone…" required>
+          <button class="btn gold sm" type="submit">Add</button>
+        </form>
+      </aside>
+    </section>
+  `;
+}
+
+function viewAbout() {
+  const doneMs = milestones.filter((m) => m.done).length;
+  return `
+    <section class="page-head">
+      <div>
+        <div class="eyebrow">BUKIT DARMO GOLF</div>
+        <h1 class="hero-title"><em>Creative</em> Design</h1>
+        <p class="hero-sub">Central creative workspace for the Rediscover Bukit Darmo Golf 2027 campaign.</p>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="panel glass stat-card"><div class="val">${themes.length}</div><div class="lbl">Campaign Themes</div></div>
+      <div class="panel glass stat-card"><div class="val">${briefs.length}</div><div class="lbl">Content Briefs</div></div>
+      <div class="panel glass stat-card"><div class="val">${doneMs}/${milestones.length}</div><div class="lbl">Milestones Cleared</div></div>
+    </section>
+
+    <section class="panel glass">
+      <h2 class="section-heading">QUICK ACCESS</h2>
+      <div class="quick-grid">
+        <button class="quick-btn" type="button" data-open-theme="rain">${icon('brief')} <span>Open The Rain Story</span></button>
+        <button class="quick-btn" type="button" data-route="campaigns">${icon('layers')} <span>Browse All Themes</span></button>
+        <button class="quick-btn" type="button" data-route="plan">${icon('calendar')} <span>Adjust Publishing Order</span></button>
+      </div>
+    </section>
+    <section class="panel glass workspace-backup-panel">
+      <h2 class="section-heading">WORKSPACE DATA &amp; BACKUP</h2>
+      <p class="summary-copy" style="margin-bottom:14px">Edits are saved automatically in your browser’s localStorage. Export a JSON snapshot to back up or share with your team.</p>
+      <div class="data-actions">
+        <button class="btn gold sm" type="button" id="exportJsonBtn">${icon('download')} Export JSON Backup</button>
+        <label class="btn secondary sm" style="cursor:pointer">
+          ${icon('upload')} Import JSON
+          <input type="file" id="importJsonInput" accept="application/json" hidden>
+        </label>
+        <button class="btn danger sm" type="button" id="resetDataBtn">${icon('refresh')} Reset Demo Data</button>
+      </div>
+    </section>
+  `;
+}
+
+/* ======================== RENDER & ROUTING ======================== */
+
+function go(route, pushHash = true) {
+  state.route = route;
+  if (pushHash) {
+    history.replaceState(null, '', `#${route}`);
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function render() {
+  updateChrome();
+  const v = $('#view');
+  const views = {
+    home: viewHome,
+    campaigns: viewCampaigns,
+    theme: viewTheme,
+    brief: viewBrief,
+    plan: viewPlan,
+    about: viewAbout,
+  };
+  v.innerHTML = (views[state.route] || viewHome)();
+  wireView();
+}
+
+/* ======================== MODAL HELPERS ======================== */
+
+function openThemeModal(editId = null) {
+  state.editingThemeId = editId;
+  const form = $('#themeForm');
+  form.reset();
+  if (editId) {
+    const t = themes.find((x) => x.id === editId);
+    if (!t) return;
+    $('#themeModalTitle').textContent = 'Edit Theme';
+    $('#themeName').value = t.name;
+    $('#themePeriod').value = t.period || '';
+    $('#themePeriodFull').value = t.periodFull || '';
+    $('#themeStartMonth').value = clampMonth(t.startMonth);
+    $('#themeSpanMonths').value = t.spanMonths || 1;
+    $('#themePhoto').value = t.photo || 'course';
+    $('#themeDesc').value = t.desc || '';
+    $('#themeTagline').value = t.tagline || '';
+    $('#themeQuote').value = t.quote || '';
+    $('#themeOverview').value = (t.overview || []).join('\n');
+  } else {
+    $('#themeModalTitle').textContent = 'Add Theme';
+    $('#themeStartMonth').value = 1;
+    $('#themeSpanMonths').value = 1;
+  }
+  $('#themeModal').showModal();
+}
+
+function openBriefModal(editId = null) {
+  state.editingBriefId = editId;
+  const form = $('#briefForm');
+  form.reset();
+  if (editId) {
+    const b = briefs.find((x) => x.id === editId);
+    if (!b) return;
+    $('#briefModalTitle').textContent = 'Edit Brief';
+    $('#briefName').value = b.title;
+    $('#briefCategory').value = b.cat || '';
+    $('#briefDuration').value = b.duration || '';
+    $('#briefOrder').value = b.order || 1;
+    $('#briefStatus').value = b.status || 'Draft';
+    $('#briefStartMonth').value = clampMonth(b.startMonth);
+    $('#briefSpanMonths').value = b.spanMonths || 1;
+    $('#briefPhoto').value = b.photo || 'course';
+    $('#briefConcept').value = b.concept || '';
+    $('#briefStoryFocus').value = b.storyFocus || '';
+    $('#briefSummary').value = b.summary || '';
+    $('#briefHook').value = b.hook || '';
+    $('#briefKey').value = b.key || '';
+    $('#briefObjective').value = b.objective || '';
+    $('#briefOst').value = b.ost || '';
+    $('#briefCta').value = b.cta || '';
+    $('#briefFocus').value = (b.focus || []).map((f) => `${f[0]} | ${f[1]}`).join('\n');
+    $('#briefVisual').value = (b.visual || []).join('\n');
+    $('#briefSafety').value = (b.safety || []).join('\n');
+  } else {
+    const list = getThemeBriefs(state.themeId);
+    $('#briefModalTitle').textContent = 'Add Brief';
+    $('#briefOrder').value = list.length + 1;
+    $('#briefStatus').value = 'Draft';
+    $('#briefStartMonth').value = clampMonth((themes.find((t) => t.id === state.themeId)?.startMonth) || 1);
+    $('#briefSpanMonths').value = 1;
+  }
+  $('#briefModal').showModal();
+}
+
+function openScheduleModal(briefId = null) {
+  const select = $('#schedBriefSelect');
+  select.innerHTML = briefs.slice().sort((a, b) => a.order - b.order)
+    .map((b) => `<option value="${esc(b.id)}">${pad2(b.order)} — ${esc(b.title)}</option>`).join('');
+  if (briefId) select.value = briefId;
+  const current = briefs.find((x) => x.id === select.value);
+  if (current) {
+    $('#schedStart').value = clampMonth(current.startMonth);
+    $('#schedSpan').value = current.spanMonths || 1;
+    $('#schedStatus').value = current.status || 'Draft';
+  }
+  $('#scheduleModal').showModal();
+}
+
+function openSearchModal() {
+  const modal = $('#searchModal');
+  $('#searchInput').value = '';
+  renderSearchResults('');
+  modal.showModal();
+  setTimeout(() => $('#searchInput').focus(), 20);
+}
+
+function renderSearchResults(rawQuery) {
+  const q = rawQuery.trim().toLowerCase();
+  const box = $('#searchResults');
+  const hits = [];
+
+  themes.forEach((t) => {
+    const hay = `${t.name} ${t.period} ${t.desc} ${t.tagline}`.toLowerCase();
+    if (!q || hay.includes(q)) {
+      hits.push({ kind: 'Theme', title: t.name, sub: `${t.periodFull || t.period} · ${t.desc}`, action: () => { state.themeId = t.id; go('theme'); } });
+    }
+  });
+  briefs.forEach((b) => {
+    const hay = `${b.title} ${b.cat} ${b.concept} ${b.summary} ${b.hook}`.toLowerCase();
+    if (!q || hay.includes(q)) {
+      hits.push({ kind: 'Brief', title: `${pad2(b.order)} ${b.title}`, sub: `${b.cat} · ${b.duration}`, action: () => { state.themeId = b.themeId; state.briefId = b.id; go('brief'); } });
+    }
+  });
+  if (!hits.length) {
+    box.innerHTML = `<div class="empty-state" style="padding:20px"><p style="margin:0">No matches for “${esc(rawQuery)}”.</p></div>`;
+    return;
+  }
+
+  box.innerHTML = hits.slice(0, 12).map((h, i) => `
+    <button class="search-hit" type="button" data-hit="${i}">
+      <div><b>${esc(h.title)}</b><small>${esc(h.sub)}</small></div>
+      <span class="pill">${esc(h.kind)}</span>
+    </button>
+  `).join('');
+
+  $$('[data-hit]', box).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $('#searchModal').close();
+      hits[Number(btn.dataset.hit)].action();
+    });
+  });
+}
+
+/* ======================== EVENT WIRING ======================== */
+
+function stepBrief(dir) {
+  const b = briefs.find((x) => x.id === state.briefId);
+  if (!b) return;
+  const list = getThemeBriefs(b.themeId);
+  const idx = list.findIndex((x) => x.id === b.id);
+  state.briefId = list[(idx + dir + list.length) % list.length].id;
+  render();
+}
+
+function moveBriefOrder(id, dir) {
+  const target = briefs.find((b) => b.id === id);
+  if (!target) return;
+  const list = getThemeBriefs(target.themeId);
+  const idx = list.findIndex((b) => b.id === id);
+  const swapIdx = idx + dir;
+  if (swapIdx < 0 || swapIdx >= list.length) return;
+  const temp = list[idx];
+  list[idx] = list[swapIdx];
+  list[swapIdx] = temp;
+  list.forEach((item, i) => { item.order = i + 1; });
+  saveAll();
+  render();
+  showToast(`Order updated: ${pad2(target.order)} ${target.title}`);
+}
+
+function wireView() {
+  $$('[data-route]', $('#view')).forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      go(el.dataset.route);
+    });
+  });
+
+  $$('[data-open-theme]', $('#view')).forEach((el) => {
+    const open = () => { state.themeId = el.dataset.openTheme; go('theme'); };
+    el.addEventListener('click', open);
+    if (el.getAttribute('role') === 'button') {
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    }
+  });
+
+  $$('[data-open-brief]', $('#view')).forEach((el) => {
+    const open = () => {
+      const b = briefs.find((x) => x.id === el.dataset.openBrief);
+      if (b) { state.themeId = b.themeId; state.briefId = b.id; go('brief'); }
+    };
+    el.addEventListener('click', open);
+    if (el.getAttribute('role') === 'button') {
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    }
+  });
+
+  // Theme / Campaign actions
+  $('#addThemeBtn')?.addEventListener('click', () => openThemeModal(null));
+  $('#addThemeTile')?.addEventListener('click', () => openThemeModal(null));
+  $('#editThemeBtn')?.addEventListener('click', () => openThemeModal(state.themeId));
+  $('#addBriefBtn')?.addEventListener('click', () => openBriefModal(null));
+  $('#emptyAddBrief')?.addEventListener('click', () => openBriefModal(null));
+  $('#emptyAddBrief2')?.addEventListener('click', () => openBriefModal(null));
+
+  // Brief detail actions
+  $('#backToTheme')?.addEventListener('click', (e) => { e.preventDefault(); go('theme'); });
+  $('#prevBriefBtn')?.addEventListener('click', () => stepBrief(-1));
+  $('#nextBriefBtn')?.addEventListener('click', () => stepBrief(1));
+  $('#editBriefBtn')?.addEventListener('click', () => openBriefModal(state.briefId));
+  $('#deleteBriefBtn')?.addEventListener('click', () => {
+    const b = briefs.find((x) => x.id === state.briefId);
+    if (!b) return;
+    if (confirm(`Delete brief "${b.title}"?`)) {
+      briefs = briefs.filter((x) => x.id !== b.id);
+      const remaining = getThemeBriefs(b.themeId);
+      remaining.forEach((item, i) => { item.order = i + 1; });
+      saveAll();
+      state.briefId = remaining[0]?.id || '';
+      go('theme');
+      showToast('Content brief deleted.');
+    }
+  });
+
+  // Plan & Timeline actions
+  $$('[data-plan-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.planFilter = btn.dataset.planFilter;
+      render();
+    });
+  });
+  $('#scheduleBtn')?.addEventListener('click', () => openScheduleModal());
+  $$('[data-edit-sched]').forEach((bar) => {
+    bar.addEventListener('click', () => {
+      if (document.body.dataset.access === 'guest') return;
+      openScheduleModal(bar.dataset.editSched);
+    });
+  });
+  $$('[data-move]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      moveBriefOrder(btn.dataset.move, Number(btn.dataset.dir));
+    });
+  });
+
+  // Drag-and-drop Gantt reordering
+  $$('.gantt-row[draggable="true"]').forEach((row) => {
+    row.addEventListener('dragstart', (e) => {
+      state.dragBriefId = row.dataset.briefRow;
+      row.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    row.addEventListener('dragend', () => {
+      row.classList.remove('dragging');
+      $$('.gantt-row').forEach((r) => r.classList.remove('drag-over'));
+      state.dragBriefId = null;
+    });
+    row.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (state.dragBriefId && state.dragBriefId !== row.dataset.briefRow) {
+        row.classList.add('drag-over');
+      }
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+    row.addEventListener('drop', (e) => {
+      e.preventDefault();
+      row.classList.remove('drag-over');
+      const fromId = state.dragBriefId;
+      const toId = row.dataset.briefRow;
+      if (!fromId || !toId || fromId === toId) return;
+      const fromB = briefs.find((b) => b.id === fromId);
+      const toB = briefs.find((b) => b.id === toId);
+      if (!fromB || !toB || fromB.themeId !== toB.themeId) return;
+      const list = getThemeBriefs(fromB.themeId);
+      const fromIdx = list.findIndex((x) => x.id === fromId);
+      const toIdx = list.findIndex((x) => x.id === toId);
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+      list.forEach((item, i) => { item.order = i + 1; });
+      saveAll();
+      render();
+      showToast(`Publishing order updated.`);
+    });
+  });
+
+  // Milestones
+  $$('[data-toggle-ms]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = milestones.find((x) => x.id === btn.dataset.toggleMs);
+      if (m) { m.done = !m.done; saveAll(); render(); }
+    });
+  });
+  $$('[data-del-ms]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      milestones = milestones.filter((x) => x.id !== btn.dataset.delMs);
+      saveAll();
+      render();
+    });
+  });
+  $('#msForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('#msInput');
+    const label = input.value.trim();
+    if (!label) return;
+    milestones.push({ id: 'm' + Date.now(), label, done: false });
+    saveAll();
+    render();
+    showToast('Milestone added.');
+  });
+
+  // Workspace data and backup actions
+  $$('[data-copy-hex]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.dataset.copyHex;
+      try {
+        await navigator.clipboard.writeText(hex);
+        showToast(`Copied ${hex} to clipboard.`);
+      } catch {
+        showToast(`Color token: ${hex}`);
+      }
+    });
+  });
+
+  $('#exportJsonBtn')?.addEventListener('click', () => {
+    const payload = JSON.stringify({ themes, briefs, milestones }, null, 2);
+    const blob = new Blob([payload], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'bdg-creative-brief-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Workspace JSON exported.');
+  });
+
+  $('#importJsonInput')?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (Array.isArray(parsed.themes) && Array.isArray(parsed.briefs)) {
+          themes = parsed.themes;
+          briefs = parsed.briefs;
+          if (Array.isArray(parsed.milestones)) milestones = parsed.milestones;
+          saveAll();
+          render();
+          showToast('Workspace backup restored.');
+        } else {
+          showToast('Invalid backup file format.');
+        }
+      } catch {
+        showToast('Could not parse JSON backup.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  $('#resetDataBtn')?.addEventListener('click', () => {
+    if (!confirm('Reset all themes, content briefs, and milestones to default data?')) return;
+    themes = structuredClone(SEED_THEMES);
+    briefs = structuredClone(SEED_BRIEFS);
+    milestones = structuredClone(SEED_MILESTONES);
+    state.themeId = 'rain';
+    state.briefId = 'b2';
+    saveAll();
+    render();
+    showToast('Demo data restored.');
+  });
+}
+
+/* ======================== GLOBAL EVENTS ======================== */
+
+function initGlobal() {
+  initAccessGate();
+  // Sidebar navigation
+  $$('.sidebar [data-route]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      go(el.dataset.route);
+    });
+  });
+
+  // Topbar controls
+  $('#searchBtn').addEventListener('click', openSearchModal);
+  $('#closeSearch').addEventListener('click', () => $('#searchModal').close());
+  $('#searchInput').addEventListener('input', (e) => renderSearchResults(e.target.value));
+  $('#avatarBtn').addEventListener('click', () => go('about'));
+
+  $('#notifBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const pop = $('#notifPopover');
+    const isHidden = pop.hidden;
+    if (isHidden) {
+      renderNotifPopover();
+      pop.hidden = false;
+      e.currentTarget.setAttribute('aria-expanded', 'true');
+    } else {
+      closeNotif();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.notif-wrap')) closeNotif();
+  });
+
+  // Generic modal close buttons
+  $$('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dlg = document.getElementById(btn.dataset.close);
+      dlg?.close();
+    });
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearchModal();
+    }
+    if (e.key === 'Escape') {
+      closeNotif();
+    }
+  });
+
+  // Theme Form Submit
+  $('#themeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#themeName').value.trim();
+    if (!name) return;
+    const words = name.split(' ');
+    const data = {
+      name,
+      accentWord: words.length > 2 ? words.slice(0, 2).join(' ') : words[0],
+      restWord: words.length > 2 ? words.slice(2).join(' ') : words.slice(1).join(' '),
+      period: $('#themePeriod').value.trim() || '2027',
+      periodFull: $('#themePeriodFull').value.trim() || $('#themePeriod').value.trim() || '2027',
+      startMonth: clampMonth($('#themeStartMonth').value),
+      spanMonths: Math.max(1, Math.min(6, Number($('#themeSpanMonths').value) || 1)),
+      photo: $('#themePhoto').value,
+      desc: $('#themeDesc').value.trim() || 'New creative campaign theme.',
+      tagline: $('#themeTagline').value.trim() || 'A New Perspective.',
+      quote: $('#themeQuote').value.trim(),
+      overview: $('#themeOverview').value.split('\n').map((s) => s.trim()).filter(Boolean),
+    };
+    if (state.editingThemeId) {
+      const t = themes.find((x) => x.id === state.editingThemeId);
+      if (t) Object.assign(t, data);
+      showToast(`Updated "${name}".`);
+    } else {
+      const newTheme = {
+        id: 't' + Date.now(),
+        ...data,
+        flowIntro: 'Add content briefs to outline this theme’s storytelling flow.',
+        recommendations: ['Align creative direction with campaign branding guidelines.'],
+        conclusion: [],
+      };
+      themes.push(newTheme);
+      state.themeId = newTheme.id;
+      showToast(`Added theme "${name}".`);
+    }
+    saveAll();
+    $('#themeModal').close();
+    render();
+  });
+
+  // Brief Form Submit
+  $('#briefForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = $('#briefName').value.trim();
+    if (!title) return;
+    const focusLines = $('#briefFocus').value
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split('|');
+        return [parts[0]?.trim() || 'Shot', parts[1]?.trim() || ''];
+      });
+
+    const data = {
+      title,
+      cat: $('#briefCategory').value.trim() || 'Video Content',
+      duration: $('#briefDuration').value.trim() || '30–60 SEC',
+      order: Math.max(1, Number($('#briefOrder').value) || 1),
+      status: $('#briefStatus').value,
+      startMonth: clampMonth($('#briefStartMonth').value),
+      spanMonths: Math.max(1, Math.min(6, Number($('#briefSpanMonths').value) || 1)),
+      photo: $('#briefPhoto').value,
+      concept: $('#briefConcept').value.trim(),
+      storyFocus: $('#briefStoryFocus').value.trim(),
+      summary: $('#briefSummary').value.trim(),
+      hook: $('#briefHook').value.trim(),
+      key: $('#briefKey').value.trim(),
+      objective: $('#briefObjective').value.trim(),
+      ost: $('#briefOst').value.trim(),
+      cta: $('#briefCta').value.trim(),
+      focus: focusLines,
+      visual: $('#briefVisual').value.split('\n').map((s) => s.trim()).filter(Boolean),
+      safety: $('#briefSafety').value.split('\n').map((s) => s.trim()).filter(Boolean),
+    };
+
+    if (state.editingBriefId) {
+      const b = briefs.find((x) => x.id === state.editingBriefId);
+      if (b) Object.assign(b, data);
+      showToast(`Updated brief "${title}".`);
+    } else {
+      const created = { id: 'b' + Date.now(), themeId: state.themeId, ...data };
+      briefs.push(created);
+      state.briefId = created.id;
+      showToast(`Added brief "${title}".`);
+    }
+    saveAll();
+    $('#briefModal').close();
+    render();
+  });
+
+  // Schedule Modal Sync & Submit
+  $('#schedBriefSelect').addEventListener('change', (e) => {
+    const b = briefs.find((x) => x.id === e.target.value);
+    if (b) {
+      $('#schedStart').value = clampMonth(b.startMonth);
+      $('#schedSpan').value = b.spanMonths || 1;
+      $('#schedStatus').value = b.status || 'Draft';
+    }
+  });
+  $('#scheduleForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const b = briefs.find((x) => x.id === $('#schedBriefSelect').value);
+    if (!b) return;
+    b.startMonth = clampMonth($('#schedStart').value);
+    b.spanMonths = Math.max(1, Math.min(7 - b.startMonth, Number($('#schedSpan').value) || 1));
+    b.status = $('#schedStatus').value;
+    saveAll();
+    $('#scheduleModal').close();
+    render();
+    showToast(`Schedule updated for "${b.title}".`);
+  });
+
+  // Subtle ambient parallax on desktop
+  const backdrop = $('#backdrop');
+  if (backdrop && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      const px = ((e.clientX / window.innerWidth) - 0.5) * -10;
+      const py = ((e.clientY / window.innerHeight) - 0.5) * -8;
+      backdrop.style.setProperty('--px', `${px.toFixed(1)}px`);
+      backdrop.style.setProperty('--py', `${py.toFixed(1)}px`);
+    }, { passive: true });
+  }
+
+  // Hash-based initial route
+  const initial = location.hash.replace('#', '');
+  if (['home', 'campaigns', 'theme', 'brief', 'plan', 'about'].includes(initial)) {
+    state.route = initial;
+  }
+
+  updateNotifIndicator();
+  render();
+}
+
+initGlobal();

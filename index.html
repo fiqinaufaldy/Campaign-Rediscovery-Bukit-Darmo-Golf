@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#072722">
+  <title>Creative Brief &amp; Plan — Bukit Darmo Golf</title>
+  <link rel="icon" type="image/png" href="assets/logo-bdg.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="access-gate" id="accessGate" aria-labelledby="accessTitle">
+    <div class="access-gate__scrim" aria-hidden="true"></div>
+    <div class="access-card">
+      <div class="access-brand-mark"><img src="assets/logo-bdg.png" alt="Bukit Darmo Golf Surabaya"></div>
+      <p class="access-eyebrow">WELCOME TO</p>
+      <h1 id="accessTitle">Rediscovery<br>Bukit Darmo Golf</h1>
+      <div id="roleChoice">
+        <p class="access-copy">Choose how you want to enter the campaign</p>
+        <button class="access-primary" id="adminButton" type="button">Admin</button>
+        <button class="access-guest" id="guestButton" type="button"><svg><use href="#i-user"/></svg> Guest</button>
+      </div>
+      <div id="adminPanel" hidden>
+      <p class="access-copy">Enter your 6-digit PIN to access the campaign dashboard</p>
+      <form id="accessForm" novalidate>
+        <div class="pin-entry" role="group" aria-label="Six-digit team PIN">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 1" autocomplete="one-time-code">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 2">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 3">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 4">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 5">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 6">
+        </div>
+        <p class="access-error" id="accessError" role="alert" aria-live="polite"></p>
+        <button class="access-primary" id="unlockButton" type="submit" disabled>Unlock Dashboard</button>
+      </form>
+      <button class="access-guest" id="backButton" type="button">Back</button>
+      </div>
+      <p class="access-security"><span aria-hidden="true">♙</span> Authorized Team Access Only</p>
+      <p class="access-recommend">Recommended Use: Desktop, Zoom 80–100%</p>
+    </div>
+  </section>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <div class="backdrop-shade" aria-hidden="true"></div>
+
+  <!-- SVG Icon Sprite -->
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3V2h8v1M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m16 8 5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M6.6 18.6a6 6 0 0 1 10.8 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v6m4-6v6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 17V5m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8m0-5v5h-5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h6M9 17h4"/></symbol>
+  </svg>
+
+  <!-- Sleek Full-Width Frosted Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div id="crumb" class="crumb">HOME / 2027</div>
+      <div class="top-icons">
+        <button class="icon-btn" type="button" aria-label="Search (Ctrl+K)" id="searchBtn" title="Search (Ctrl+K)">
+          <svg><use href="#i-search"/></svg>
+        </button>
+        <div class="notif-wrap">
+          <button class="icon-btn" type="button" aria-label="Notifications" id="notifBtn" aria-expanded="false" aria-controls="notifPopover">
+            <svg><use href="#i-bell"/></svg>
+            <span class="notif-dot" id="notifDot" hidden></span>
+          </button>
+          <div class="notif-popover glass" id="notifPopover" hidden></div>
+        </div>
+        <button class="avatar" type="button" id="avatarBtn" title="Creative Design Workspace">BDG</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar glass" aria-label="Main navigation">
+      <a class="brand" href="#home" data-route="home" aria-label="Bukit Darmo Golf Surabaya Home">
+        <img src="assets/logo-bdg.png" alt="Bukit Darmo Golf Surabaya" class="brand-logo">
+      </a>
+      <div class="sidebar-rule"></div>
+      <nav class="nav-list">
+        <button class="nav-link active" type="button" data-route="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <button class="nav-link" type="button" data-route="campaigns"><svg><use href="#i-brief"/></svg><span>Campaign Brief</span></button>
+        <button class="nav-link" type="button" data-route="plan"><svg><use href="#i-calendar"/></svg><span>Plan &amp; Timeline</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="nav-link" type="button" data-route="about"><svg><use href="#i-user"/></svg><span>Creative Design</span></button>
+      </div>
+    </aside>
+
+    <main class="main" id="view" tabindex="-1"></main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast glass" role="status" aria-live="polite" hidden></div>
+
+  <!-- Search Modal -->
+  <dialog id="searchModal" class="modal glass modal-wide">
+    <div class="modal-head">
+      <div class="eyebrow">QUICK SEARCH</div>
+      <button class="x" type="button" id="closeSearch" aria-label="Close">×</button>
+    </div>
+    <div class="search-field">
+      <svg><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Search themes, content briefs, hooks, or references…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </dialog>
+
+  <!-- Theme Modal (Add / Edit) -->
+  <dialog id="themeModal" class="modal glass">
+    <form method="dialog" id="themeForm">
+      <div class="modal-head">
+        <div class="eyebrow">CAMPAIGN THEME</div>
+        <button class="x" type="button" data-close="themeModal" aria-label="Close">×</button>
+      </div>
+      <h2 id="themeModalTitle">Add Theme</h2>
+      <div class="form-grid">
+        <label class="span-2">Theme name
+          <input id="themeName" required placeholder="e.g. Sunset on the Fairway">
+        </label>
+        <label>Period badge
+          <input id="themePeriod" placeholder="e.g. JUL – AUG">
+        </label>
+        <label>Full period label
+          <input id="themePeriodFull" placeholder="e.g. July – August 2027">
+        </label>
+        <label>Start month (1–6)
+          <input id="themeStartMonth" type="number" min="1" max="6" value="1">
+        </label>
+        <label>Duration (months)
+          <input id="themeSpanMonths" type="number" min="1" max="6" value="1">
+        </label>
+        <label class="span-2">Cover photo style
+          <select id="themePhoto">
+            <option value="rain">Rain &amp; Leaf Macro</option>
+            <option value="morning">Morning Sunrise Fairway</option>
+            <option value="ball">Golf Ball on Green</option>
+            <option value="cart">Golf Cart &amp; Lifestyle</option>
+            <option value="trees">Lush Green Course Trees</option>
+            <option value="course">Open Fairway Course</option>
+          </select>
+        </label>
+        <label class="span-2">Short description
+          <textarea id="themeDesc" rows="2" placeholder="One concise line for the campaign theme card."></textarea>
+        </label>
+        <label class="span-2">Tagline
+          <input id="themeTagline" placeholder="e.g. A New Perspective. A Better Golf Experience.">
+        </label>
+        <label class="span-2">Main campaign message / quote
+          <input id="themeQuote" placeholder="Key quote shown on the theme overview page.">
+        </label>
+        <label class="span-2">Campaign overview (one paragraph per line)
+          <textarea id="themeOverview" rows="3" placeholder="Explain the theme purpose and storytelling direction."></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" type="button" data-close="themeModal">Cancel</button>
+        <button class="btn gold" id="saveTheme" type="submit">Save Theme</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Brief Modal (Add / Edit Full Brief) -->
+  <dialog id="briefModal" class="modal glass modal-xl">
+    <form method="dialog" id="briefForm">
+      <div class="modal-head">
+        <div class="eyebrow">CONTENT BRIEF</div>
+        <button class="x" type="button" data-close="briefModal" aria-label="Close">×</button>
+      </div>
+      <h2 id="briefModalTitle">Add Brief</h2>
+      <div class="form-grid">
+        <label class="span-2">Content title
+          <input id="briefName" required placeholder="e.g. While the Rain Falls">
+        </label>
+        <label>Category
+          <input id="briefCategory" placeholder="e.g. Cinematic / Golf Experience">
+        </label>
+        <label>Duration
+          <input id="briefDuration" placeholder="e.g. 30–45 SEC">
+        </label>
+        <label>Publishing order
+          <input id="briefOrder" type="number" min="1" value="1">
+        </label>
+        <label>Status
+          <select id="briefStatus">
+            <option value="Ready">Ready</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </label>
+        <label>Start month (Jan=1 … Jun=6)
+          <input id="briefStartMonth" type="number" min="1" max="6" value="1">
+        </label>
+        <label>Span (months)
+          <input id="briefSpanMonths" type="number" min="1" max="6" value="1">
+        </label>
+        <label>Photo style
+          <select id="briefPhoto">
+            <option value="rain">Rain &amp; Leaf Macro</option>
+            <option value="course">Course After Rain</option>
+            <option value="glove">Grip &amp; Glove</option>
+            <option value="maintenance">Course Maintenance</option>
+            <option value="drainage">Drainage Channel</option>
+            <option value="ball">Golf Ball on Green</option>
+            <option value="morning">Morning Sunrise</option>
+          </select>
+        </label>
+        <label class="span-2">Concept
+          <input id="briefConcept" placeholder="Core creative concept for this video">
+        </label>
+        <label class="span-2">Story focus (for Content Flow table)
+          <input id="briefStoryFocus" placeholder="One short line describing this episode's focus">
+        </label>
+        <label class="span-2">Summary (for Content Line-Up card)
+          <textarea id="briefSummary" rows="2" placeholder="Concise overview displayed on the theme card."></textarea>
+        </label>
+        <label>Hook
+          <textarea id="briefHook" rows="2"></textarea>
+        </label>
+        <label>Key message
+          <textarea id="briefKey" rows="2"></textarea>
+        </label>
+        <label class="span-2">Objective
+          <textarea id="briefObjective" rows="2"></textarea>
+        </label>
+        <label>On-screen text (OST)
+          <input id="briefOst">
+        </label>
+        <label>Closing CTA
+          <input id="briefCta">
+        </label>
+        <label class="span-2">Focus shots (one per line: <code>Title | Description</code>)
+          <textarea id="briefFocus" rows="3" placeholder="The Walk in the Rain | Golfers walking with umbrellas"></textarea>
+        </label>
+        <label>Visual &amp; editing direction (one bullet per line)
+          <textarea id="briefVisual" rows="3"></textarea>
+        </label>
+        <label>Production &amp; safety notes (one bullet per line)
+          <textarea id="briefSafety" rows="3"></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" type="button" data-close="briefModal">Cancel</button>
+        <button class="btn gold" id="saveBrief" type="submit">Save Brief</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Schedule Modal (Plan & Timeline) -->
+  <dialog id="scheduleModal" class="modal glass">
+    <form method="dialog" id="scheduleForm">
+      <div class="modal-head">
+        <div class="eyebrow">SCHEDULE ITEM</div>
+        <button class="x" type="button" data-close="scheduleModal" aria-label="Close">×</button>
+      </div>
+      <h2 id="scheduleModalTitle">Update Schedule</h2>
+      <div class="form-grid">
+        <label class="span-2">Item
+          <select id="schedBriefSelect"></select>
+        </label>
+        <label>Start month (Jan=1 … Jun=6)
+          <input id="schedStart" type="number" min="1" max="6" value="1">
+        </label>
+        <label>Duration (months)
+          <input id="schedSpan" type="number" min="1" max="6" value="1">
+        </label>
+        <label class="span-2">Status
+          <select id="schedStatus">
+            <option value="Ready">Ready</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" type="button" data-close="scheduleModal">Cancel</button>
+        <button class="btn gold" id="saveSchedule" type="submit">Save Schedule</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="access-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
