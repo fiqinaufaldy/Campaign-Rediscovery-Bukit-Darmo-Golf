@@ -2203,3 +2203,67 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   .pin-entry { gap: 7px; }
   .pin-digit { width: 38px; height: 40px; }
 }
+
+/* Plan & Timeline — editorial spacing and a clearer production schedule */
+.plan-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: 20px;
+}
+.plan-grid > .panel {
+  min-width: 0;
+  border-color: rgba(193, 224, 207, .24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 30px rgba(0,20,14,.15);
+}
+.gantt-inner { min-width: 730px; }
+.gantt-header, .gantt-row {
+  grid-template-columns: minmax(260px, 2.8fr) repeat(6, minmax(55px, 1fr));
+  gap: 5px;
+}
+.gantt-header {
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  background: rgba(234,213,157,.09);
+  color: #ead59d;
+  letter-spacing: .035em;
+}
+.gantt-rows { gap: 9px; }
+.gantt-row {
+  padding: 11px 14px;
+  min-height: 69px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, rgba(210,235,218,.10), rgba(210,235,218,.035));
+}
+.gantt-row:hover {
+  border-color: rgba(234,213,157,.55);
+  background: linear-gradient(110deg, rgba(234,213,157,.12), rgba(210,235,218,.06));
+}
+.gantt-item { gap: 8px; }
+.gantt-label { flex: 1; }
+.gantt-label strong {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.3;
+  font-size: 13px;
+}
+.gantt-label small { display: block; margin-top: 4px; font-size: 11px; }
+.gantt-bar { height: 25px; border-radius: 8px; font-size: 10px; }
+.gantt-bar.ready { background: linear-gradient(90deg, #396e50, #50865f); }
+.gantt-bar.theme-bar { background: linear-gradient(90deg, #315f61, #427778); }
+.gantt-track-wrap { scrollbar-color: #648878 transparent; scrollbar-width: thin; }
+.plan-grid .milestone-head {
+  color: #ead59d;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(234,213,157,.22);
+}
+.plan-grid .milestone-item { padding: 11px 10px; border-radius: 12px; }
+.plan-grid .milestone-item span { line-height: 1.35; }
+.plan-grid .milestone-add { margin-top: 15px; }
+.plan-grid .milestone-add input { height: 37px; }
+@media (max-width: 1250px) {
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gantt-row { transition: none; }
+}
+
