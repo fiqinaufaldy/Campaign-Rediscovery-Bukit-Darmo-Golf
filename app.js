@@ -248,7 +248,7 @@ const SEED_THEMES = [
       'Film the in-rain experience only during approved light rain and safe playing conditions.',
       'Show genuine maintenance work and confirm the details with the team before publication.',
       'Use actual drainage infrastructure; have Operations verify any explanation or illustration.',
-      'Keep campaign branding consistent across all four videos.',
+      'Keep campaign branding consistent across all five videos.',
     ],
     conclusion: [
       'The Rain Story reveals five sides of Bukit Darmo Golf in rainy season: the return to play, the experience, useful tips, the people, and the system beneath the course.',
