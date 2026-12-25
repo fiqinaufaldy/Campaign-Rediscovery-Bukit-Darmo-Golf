@@ -912,13 +912,12 @@ function viewBrief() {
 }
 
 function viewPlan() {
-  const rainBriefs = getThemeBriefs('rain');
 
-  const matchingBriefs = state.planFilter === 'draft'
-    ? briefs.filter((b) => (b.status || 'Draft') === 'Draft').sort((a, b) => a.order - b.order)
-    : state.planFilter === 'rain'
-      ? rainBriefs
-      : briefs.slice().sort((a, b) => a.order - b.order);
+  const matchingBriefs = briefs.filter((b) => {
+    if (state.planFilter === 'draft') return (b.status || 'Draft') === 'Draft';
+    if (state.planFilter.startsWith('theme:')) return b.themeId === state.planFilter.slice(6);
+    return true;
+  });
   const themeOrder = new Map(themes.map((theme, index) => [theme.id, index]));
   const filteredBriefs = matchingBriefs.slice().sort((a, b) =>
     (themeOrder.get(a.themeId) ?? 999) - (themeOrder.get(b.themeId) ?? 999) || a.order - b.order);
@@ -935,7 +934,7 @@ function viewPlan() {
     <div class="filter-bar">
       <div class="pill-tabs glass" role="tablist" aria-label="Filter timeline">
         <button class="pill-tab ${state.planFilter === 'all' ? 'active' : ''}" type="button" data-plan-filter="all">All</button>
-        <button class="pill-tab ${state.planFilter === 'rain' ? 'active' : ''}" type="button" data-plan-filter="rain">The Rain Story</button>
+        ${themes.map((t) => `<button class="pill-tab ${state.planFilter === 'theme:' + t.id ? 'active' : ''}" type="button" data-plan-filter="theme:${esc(t.id)}">${esc(t.name)}</button>`).join('')}
         <button class="pill-tab ${state.planFilter === 'draft' ? 'active' : ''}" type="button" data-plan-filter="draft">Draft</button>
       </div>
       <button class="btn gold" type="button" id="scheduleBtn">${icon('plus')} Schedule</button>
@@ -962,7 +961,7 @@ function viewPlan() {
                     <div class="gantt-item">
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
-                        <strong>${pad2(b.order)} ${esc(b.title)}</strong>
+                        <strong>${esc(b.title)}</strong>
                         <small>${esc(b.status || 'Draft')} · ${esc(b.duration)}</small>
                       </div>
                       <div class="reorder-btns">
