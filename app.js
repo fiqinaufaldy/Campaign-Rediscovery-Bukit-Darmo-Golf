@@ -913,13 +913,15 @@ function viewBrief() {
 
 function viewPlan() {
   const rainBriefs = getThemeBriefs('rain');
-  const otherThemes = themes.filter((t) => t.id !== 'rain');
 
-  const filteredBriefs = state.planFilter === 'draft'
+  const matchingBriefs = state.planFilter === 'draft'
     ? briefs.filter((b) => (b.status || 'Draft') === 'Draft').sort((a, b) => a.order - b.order)
     : state.planFilter === 'rain'
       ? rainBriefs
       : briefs.slice().sort((a, b) => a.order - b.order);
+  const themeOrder = new Map(themes.map((theme, index) => [theme.id, index]));
+  const filteredBriefs = matchingBriefs.slice().sort((a, b) =>
+    (themeOrder.get(a.themeId) ?? 999) - (themeOrder.get(b.themeId) ?? 999) || a.order - b.order);
 
   return `
     <section class="page-head">
@@ -955,6 +957,7 @@ function viewPlan() {
                 const colStart = start + 1;
                 const barCls = b.status === 'Ready' ? 'ready' : b.status === 'In Progress' ? 'progress' : '';
                 return `
+                  ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? `<div class="timeline-theme-label">${esc(themes.find(t => t.id === b.themeId)?.name || 'Other content')}</div>` : ''}
                   <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}">
                     <div class="gantt-item">
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
@@ -963,8 +966,8 @@ function viewPlan() {
                         <small>${esc(b.status || 'Draft')} · ${esc(b.duration)}</small>
                       </div>
                       <div class="reorder-btns">
-                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="-1" title="Move up" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 ? 'disabled' : ''}>↓</button>
+                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="-1" title="Move up" ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? 'disabled' : ''}>↑</button>
+                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 || filteredBriefs[idx + 1].themeId !== b.themeId ? 'disabled' : ''}>↓</button>
                       </div>
                     </div>
                     <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span};" data-edit-sched="${esc(b.id)}" title="Click to adjust month or status">
@@ -974,24 +977,7 @@ function viewPlan() {
                 `;
               }).join('') || `<div class="empty-state"><p>No items match this filter.</p></div>`}
 
-              ${state.planFilter === 'all' && otherThemes.length ? otherThemes.map((t) => {
-                const start = clampMonth(t.startMonth);
-                const span = Math.max(1, Math.min(7 - start, Number(t.spanMonths) || 1));
-                return `
-                  <div class="gantt-row" style="opacity:.92">
-                    <div class="gantt-item">
-                      <span class="order-chip" style="font-size:9px;min-width:34px">${esc(t.period)}</span>
-                      <div class="gantt-label" data-open-theme="${esc(t.id)}">
-                        <strong>${esc(t.name)}</strong>
-                        <small>Campaign theme</small>
-                      </div>
-                    </div>
-                    <div class="gantt-bar-wrap" style="grid-column: ${start + 1} / span ${span};" data-open-theme="${esc(t.id)}">
-                      <div class="gantt-bar theme-bar">Theme</div>
-                    </div>
-                  </div>
-                `;
-              }).join('') : ''}
+
             </div>
           </div>
         </div>

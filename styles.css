@@ -2295,3 +2295,27 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   border-color: transparent;
 }
 .plan-grid .mini-btn:hover { border-color: rgba(234,213,157,.4); }
+
+.timeline-theme-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 5px;
+  color: #ead59d;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.timeline-theme-label::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(234,213,157,.4), transparent);
+}
+.timeline-theme-label:first-child { margin-top: 6px; }
+
+/* The workspace starts directly with the page content. */
+.topbar { display: none !important; }
+.layout { min-height: 100vh; }
+.sidebar { top: 26px; height: calc(100vh - 52px); }
+
