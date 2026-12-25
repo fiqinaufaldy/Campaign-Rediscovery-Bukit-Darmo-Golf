@@ -2333,3 +2333,29 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   line-height: 1.25;
 }
 
+
+/* Keep desktop navigation anchored while the main workspace scrolls. */
+@media (min-width: 721px) {
+  .layout > .sidebar {
+    position: fixed;
+    top: 26px;
+    bottom: 26px;
+    left: max(34px, calc((100vw - 1480px) / 2 + 34px));
+    width: 224px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+  }
+  .layout > .main { grid-column: 2; grid-row: 1; min-width: 0; }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .layout > .sidebar {
+    top: 18px;
+    bottom: 18px;
+    left: 20px;
+    width: 196px;
+  }
+}
+
