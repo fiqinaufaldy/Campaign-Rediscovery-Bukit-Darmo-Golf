@@ -2359,3 +2359,80 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   }
 }
 
+
+/* Tablet and mobile workspace */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .layout { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 18px 16px 28px; }
+  .layout > .sidebar { left: 16px; top: 18px; bottom: 18px; width: 76px; padding: 12px 6px; }
+  .layout > .main { grid-column: 2; grid-row: 1; }
+  .theme-select-grid, .brief-grid, .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-grid, .hero-home, .rain-hero, .content-hero { grid-template-columns: minmax(0, 1fr); }
+  .brief-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brief-info-grid .ost-block { grid-column: 1 / -1; }
+}
+@media (max-width: 1024px) {
+  .layout .sidebar .brand { padding: 0; }
+  .layout .sidebar .brand-logo { width: 100%; max-width: 54px; }
+  .layout .sidebar .sidebar-rule { margin: 10px 0; }
+  .layout .sidebar .nav-list { display: grid; gap: 6px; overflow: visible; }
+  .layout .sidebar .nav-link {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 4px; width: 100%; height: auto; min-height: 48px; padding: 6px 2px;
+    white-space: normal; text-align: center; font-size: 9px; line-height: 1.2;
+  }
+  .layout .sidebar .nav-link svg { width: 19px; height: 19px; flex-shrink: 0; }
+  .layout .sidebar .sidebar-foot { display: block; margin-top: auto; }
+  .panel { padding: 16px; }
+  .filter-bar { align-items: flex-start; gap: 10px; }
+  .filter-bar .pill-tabs { flex-wrap: wrap; border-radius: 16px; }
+}
+@media (max-width: 900px) {
+  .gantt-inner { min-width: 0; }
+  .gantt-header, .gantt-row { grid-template-columns: 0 repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .gantt-header .col-name { visibility: hidden; display: block; overflow: hidden; }
+  .gantt-row { row-gap: 8px; }
+  .gantt-item { grid-column: 2 / -1; grid-row: 1; }
+  .gantt-bar-wrap { grid-row: 2; min-width: 0; }
+  .gantt-label strong { overflow-wrap: anywhere; }
+}
+@media (max-width: 720px) {
+  .layout { display: block; padding: 12px 10px 24px 82px; }
+  .layout > .sidebar {
+    position: fixed; left: 8px; top: 8px; bottom: 8px; width: 62px;
+    height: auto; min-height: 0; max-height: none; margin: 0; padding: 9px 4px;
+    overflow-y: auto; border-radius: 14px;
+  }
+  .main, .main > * { min-width: 0; }
+  .hero-title { font-size: clamp(28px, 7vw, 40px); line-height: 1.08; overflow-wrap: anywhere; }
+  .hero-sub, .summary-copy { font-size: 13px; }
+  .page-head { gap: 10px; padding: 4px 0; }
+  .panel { padding: 12px; border-radius: 14px; }
+  .theme-select-grid, .spotlight-grid, .brief-grid, .hero-home, .home-bottom,
+  .rain-hero, .content-hero, .overview-flow-grid, .rec-conclusion-grid,
+  .brief-info-grid, .brief-middle-grid, .brief-bottom-grid, .focus-grid,
+  .quick-grid, .form-grid, .info-strip, .brand-grid { grid-template-columns: minmax(0, 1fr); }
+  .brief-info-grid .ost-block, .form-grid .span-2 { grid-column: auto; }
+  .filter-bar .pill-tabs { width: 100%; }
+  .filter-bar .pill-tab { white-space: normal; min-height: 32px; height: auto; padding: 6px 9px; }
+  .gantt-inner { min-width: 0; }
+  .gantt-header, .gantt-row { grid-template-columns: 0 repeat(6, minmax(0, 1fr)); gap: 3px; }
+  .gantt-header { padding: 8px 3px; font-size: 10px; }
+  .gantt-header .col-name { visibility: hidden; display: block; overflow: hidden; }
+  .gantt-row { padding: 10px 4px; row-gap: 7px; }
+  .gantt-item { grid-column: 2 / -1; grid-row: 1; }
+  .gantt-bar-wrap { grid-row: 2; min-width: 0; }
+  .gantt-bar { padding: 0 1px; font-size: 9px; height: 22px; }
+  .gantt-label strong { font-size: 12px; overflow-wrap: anywhere; }
+  .gantt-item .reorder-btns { gap: 0; }
+  .gantt-item .mini-btn { min-width: 26px; min-height: 30px; }
+  .brief-card h3, .theme-select-grid h3 { overflow-wrap: anywhere; }
+  .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .milestone-add { flex-wrap: wrap; }
+  .milestone-add input { min-width: 100px; }
+}
+@media (max-width: 380px) {
+  .layout { padding-left: 70px; padding-right: 6px; }
+  .layout > .sidebar { left: 4px; width: 58px; }
+  .panel { padding: 10px; }
+}
+
