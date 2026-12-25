@@ -90,7 +90,7 @@ body {
     radial-gradient(ellipse at 18% 14%, rgba(89, 166, 138, 0.30), transparent 48%),
     radial-gradient(ellipse at 84% 78%, rgba(176, 139, 65, 0.20), transparent 38%),
     linear-gradient(125deg, rgba(4, 31, 26, 0.32), rgba(4, 31, 26, 0.16)),
-    url("assets/finale-theme.png");
+    url("assets/the-finale.webp");
   background-size: cover;
   background-position: center 52%;
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.04);
@@ -2141,7 +2141,7 @@ body {
   padding: 28px;
   overflow-y: auto;
   color: #eef3ed;
-  background: #061c18 url("assets/login-background.png") center 52% / cover no-repeat;
+  background: #061c18 url("assets/login-background.webp") center 52% / cover no-repeat;
 }
 .access-gate[hidden] { display: none; }
 .access-gate__scrim {
