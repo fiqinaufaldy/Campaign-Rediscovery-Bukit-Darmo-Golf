@@ -334,6 +334,7 @@ let milestones = loadJSON(STORAGE_KEYS.milestones, SEED_MILESTONES);
 localStorage.removeItem('bdg-v17-assets');
 let sheetReady = false; // true setelah data spreadsheet berhasil dibaca
 let remoteSaveTimer = null;
+let lastRemoteSave = Promise.resolve();
 
 const state = {
   route: 'home',
@@ -345,17 +346,32 @@ const state = {
   dragBriefId: null,
 };
 
+function pushToSheet() {
+  remoteSaveTimer = null;
+  lastRemoteSave = bridgeRequest('save', { data: { themes, briefs, milestones } })
+    .then((result) => { if (!result.ok) throw new Error(result.error || 'Could not save to Sheets.'); })
+    .catch((error) => showToast(error.message || 'Google Sheets save failed.'));
+  return lastRemoteSave;
+}
+
+async function logout() {
+  $('#logoutBtn').disabled = true;
+  // Kirim dulu perubahan yang belum terkirim ke spreadsheet.
+  if (remoteSaveTimer) {
+    clearTimeout(remoteSaveTimer);
+    pushToSheet();
+  }
+  await lastRemoteSave;
+  location.reload(); // status login tidak disimpan, jadi PIN diminta lagi
+}
+
 function saveAll() {
   localStorage.setItem(STORAGE_KEYS.themes, JSON.stringify(themes));
   localStorage.setItem(STORAGE_KEYS.briefs, JSON.stringify(briefs));
   localStorage.setItem(STORAGE_KEYS.milestones, JSON.stringify(milestones));
   if (sheetReady) {
     clearTimeout(remoteSaveTimer);
-    remoteSaveTimer = setTimeout(() => {
-      bridgeRequest('save', { data: { themes, briefs, milestones } })
-        .then((result) => { if (!result.ok) throw new Error(result.error || 'Could not save to Sheets.'); })
-        .catch((error) => showToast(error.message || 'Google Sheets save failed.'));
-    }, 350);
+    remoteSaveTimer = setTimeout(pushToSheet, 350);
   }
   updateNotifIndicator();
 }
@@ -470,7 +486,6 @@ function initAccessGate() {
   $('#adminButton').addEventListener('click', () => showAdminPanel(true));
   $('#backButton').addEventListener('click', () => showAdminPanel(false));
   $('#guestButton').addEventListener('click', () => {
-    sessionStorage.removeItem('bdg-unlocked');
     sheetReady = false;
     closeAccessGate('guest');
   });
@@ -488,17 +503,11 @@ function initAccessGate() {
     unlock.disabled = true;
     unlock.textContent = 'Loading data…';
     error.textContent = '';
-    sessionStorage.setItem('bdg-unlocked', '1');
     await loadFromSheet();
     closeAccessGate('team');
     unlock.textContent = 'Unlock Dashboard';
     updateUnlock();
   });
-
-  if (sessionStorage.getItem('bdg-unlocked')) {
-    closeAccessGate('team');
-    loadFromSheet();
-  }
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -1452,6 +1461,7 @@ function wireView() {
 
 function initGlobal() {
   initAccessGate();
+  $('#logoutBtn').addEventListener('click', logout);
   // Sidebar navigation
   $$('.sidebar [data-route]').forEach((el) => {
     el.addEventListener('click', (e) => {
