@@ -55,7 +55,8 @@
 .pillar-bar i { display: block; height: 100%; background: var(--gold-champagne); }
 .pillar-note { margin-top: 12px; font-size: 13px; color: var(--gold-champagne); }
 .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.summary-pills span { padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.summary-pills span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.summary-pills svg { width: 16px; height: 16px; fill: none; stroke: var(--gold-champagne); stroke-width: 1.7; }
 @media (max-width: 900px) { .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Home sesuai mockup */

@@ -720,7 +720,7 @@ function viewHome() {
         <p class="summary-copy">Rediscover Bukit Darmo Golf brings together six months of stories about the course, golf experience, people, and community.</p>
       </div>
       <div class="summary-pills">
-        <span>${videoLabel(briefs.length)}</span><span>Reels: IG · FB · TikTok</span><span>SEO: Website</span>
+        <span>${icon('video')}${videoLabel(briefs.length)}</span><span>${icon('reels')}Reels: IG · FB · TikTok</span><span>${icon('globe')}SEO: Website</span>
       </div>
     </section>
   `;
