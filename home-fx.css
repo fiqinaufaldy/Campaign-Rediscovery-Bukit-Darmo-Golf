@@ -46,7 +46,7 @@
 }
 
 /* Content Pillar Mix */
-.pillar-panel { margin-bottom: 20px; }
+.pillar-panel { margin-bottom: 0; }
 .pillar-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .pillar-card { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(7, 45, 38, .56); }
 .pillar-card b { font-size: 24px; color: var(--gold-champagne); }
@@ -61,8 +61,11 @@
 
 /* Home sesuai mockup */
 @media (min-width: 1101px) { .spotlight-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.summary-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.summary-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 22px 26px; }
 .summary-panel > div:first-child { flex: 1 1 380px; }
+.summary-panel .panel-title { margin: 0; padding: 0; }
+.summary-panel .summary-copy { margin: 10px 0 0; padding: 0; }
+.summary-panel .summary-pills { margin: 0; }
 
 /* Panel dan banner besar: hanya cahaya emas, tanpa bergerak agar nyaman dibaca */
 :is(.panel.glass, .content-hero, .rain-hero):not(.stat-card) {

@@ -716,7 +716,7 @@ function viewHome() {
 
     <section class="panel glass summary-panel">
       <div>
-        <div class="panel-title">${icon('doc')} Active Campaign Summary</div>
+        <div class="panel-title">${icon('doc')} Campaign Summary</div>
         <p class="summary-copy">Rediscover Bukit Darmo Golf brings together six months of stories about the course, golf experience, people, and community.</p>
       </div>
       <div class="summary-pills">
