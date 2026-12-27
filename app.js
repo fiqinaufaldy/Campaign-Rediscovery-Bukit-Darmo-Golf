@@ -665,8 +665,8 @@ function viewHome() {
   return `
     <section class="hero-home">
       <div>
-        <div class="hero-welcome">WELCOME TO</div>
-        <h1 class="hero-title">Rediscovery Bukit Darmo Golf</h1>
+        <div class="hero-welcome">WELCOME TO REDISCOVERY</div>
+        <h1 class="hero-title">Bukit Darmo Golf</h1>
         <p class="hero-sub">6-Month Campaign Plan · Jan – Jun 2027</p>
       </div>
       <div class="info-strip glass">
