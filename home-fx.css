@@ -58,6 +58,11 @@
 .summary-pills span { padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
 @media (max-width: 900px) { .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* Home sesuai mockup */
+@media (min-width: 1101px) { .spotlight-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.summary-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.summary-panel > div:first-child { flex: 1 1 380px; }
+
 /* Panel dan banner besar: hanya cahaya emas, tanpa bergerak agar nyaman dibaca */
 :is(.panel.glass, .content-hero, .rain-hero):not(.stat-card) {
   transition: box-shadow .35s ease, border-color .35s ease;

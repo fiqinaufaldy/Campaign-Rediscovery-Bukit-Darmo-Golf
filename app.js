@@ -660,13 +660,14 @@ function pillarSection({ totalVideos, pillars, untagged }) {
 }
 
 function viewHome() {
-  const spotlight = themes.slice(0, 5);
+  const monthOf = (t) => MONTHS.findIndex((m) => String(t.period).toLowerCase().startsWith(m.toLowerCase()));
+  const spotlight = themes.slice(0, 5).sort((a, b) => monthOf(a) - monthOf(b));
   return `
     <section class="hero-home">
       <div>
         <div class="hero-welcome">WELCOME TO</div>
-        <h1 class="hero-title">Bukit Darmo Golf</h1>
-        <p class="hero-sub">Your central dashboard for campaigns, club events, and creative marketing.</p>
+        <h1 class="hero-title">Rediscovery Bukit Darmo Golf</h1>
+        <p class="hero-sub">6-Month Campaign Plan · Jan – Jun 2027</p>
       </div>
       <div class="info-strip glass">
         <div class="info-cell">
@@ -692,13 +693,12 @@ function viewHome() {
         <div class="panel-title">
           ${icon('layers')}
           <span>Current Campaign Spotlight</span>
-          <span class="panel-meta">› Rediscover Bukit Darmo Golf &nbsp;|&nbsp; Jan – Jun 2027</span>
         </div>
-        <button class="btn gold" type="button" data-route="campaigns">${icon('plus')} Select Theme</button>
+        <button class="btn gold" type="button" data-route="campaigns">${icon('grid')} Select Theme</button>
       </div>
       <div class="spotlight-grid">
-        ${spotlight.map((t, i) => `
-          <article class="theme-card ${i === 0 ? 'selected' : ''}" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
+        ${spotlight.map((t) => `
+          <article class="theme-card" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
             <div class="photo ${!['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? 'theme-photo-empty' : ''}">${['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? photoImg(t.id === 'rain' ? 'rainStory' : t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'green' ? 'finaleTheme' : 'differentTheme') : ''}
               <span class="month-pill">${esc(t.period)}</span>
             </div>
@@ -709,34 +709,18 @@ function viewHome() {
             <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
           </article>
         `).join('')}
-        <button class="add-tile" type="button" data-route="campaigns">
-          <span class="plus-circle">＋</span>
-          <b>Quick Links</b>
-          <small>Explore Campaign →</small>
-        </button>
       </div>
     </section>
 
     ${pillarSection(getPillarStats(briefs))}
 
-    <section class="home-bottom">
-      <div class="panel glass">
-        <div class="panel-head">
-          <div class="panel-title">${icon('calendar')} Dashboard Overview</div>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-btn" type="button" data-route="campaigns">${icon('brief')} <span>6-Month Creative Plan</span></button>
-          <button class="quick-btn" type="button" data-route="plan">${icon('calendar')} <span>Plan &amp; Timeline</span></button>
-        </div>
-      </div>
-      <div class="panel glass">
-        <div class="panel-head">
-          <div class="panel-title">${icon('doc')} Active Campaign Summary</div>
-        </div>
+    <section class="panel glass summary-panel">
+      <div>
+        <div class="panel-title">${icon('doc')} Active Campaign Summary</div>
         <p class="summary-copy">Rediscover Bukit Darmo Golf brings together six months of stories about the course, golf experience, people, and community.</p>
-        <div class="summary-pills">
-          <span>${videoLabel(briefs.length)}</span><span>Reels: IG · FB · TikTok</span><span>SEO: Website</span>
-        </div>
+      </div>
+      <div class="summary-pills">
+        <span>${videoLabel(briefs.length)}</span><span>Reels: IG · FB · TikTok</span><span>SEO: Website</span>
       </div>
     </section>
   `;
