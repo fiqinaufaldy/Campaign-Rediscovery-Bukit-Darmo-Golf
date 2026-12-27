@@ -326,7 +326,7 @@ let briefs = loadJSON(STORAGE_KEYS.briefs, SEED_BRIEFS);
 briefs = briefs.map((brief) => /^m40[1-5]$/.test(brief.id) ? { ...brief, photo: `moreBrief${brief.id.slice(-1)}` } : brief);
 const finaleSeedBriefs = SEED_BRIEFS.filter((brief) => brief.themeId === 'green');
 const finaleBriefById = new Map(finaleSeedBriefs.map((brief) => [brief.id, brief]));
-briefs = briefs.map((brief) => finaleBriefById.get(brief.id) || brief);
+briefs = briefs.map((brief) => (finaleBriefById.has(brief.id) ? { ...finaleBriefById.get(brief.id), pillar: brief.pillar } : brief));
 for (const finaleBrief of finaleSeedBriefs) {
   if (!briefs.some((brief) => brief.id === finaleBrief.id)) briefs.push(finaleBrief);
 }
@@ -589,6 +589,76 @@ function updateChrome() {
 
 /* ======================== VIEWS ======================== */
 
+/* ---------- Content Pillar Mix ---------- */
+const PILLARS = ['Course Experience', 'Educational', 'Lifestyle & Experience', 'USP & Promo', 'Entertain'];
+
+// Nama kategori lama -> pilar standar
+const PILLAR_ALIASES = {
+  'golf experience': 'Course Experience', 'golf course showcase': 'Course Experience',
+  'educational': 'Educational', 'education': 'Educational', 'golf tips': 'Educational',
+  'lifestyle': 'Lifestyle & Experience', 'golf lifestyle': 'Lifestyle & Experience', 'golf fashion': 'Lifestyle & Experience',
+  'promotion': 'USP & Promo', 'promo': 'USP & Promo', 'usp': 'USP & Promo',
+  'entertainment': 'Entertain', 'comedy': 'Entertain',
+};
+
+// Pemetaan awal 25 brief bawaan (dipakai hanya jika field pillar masih kosong)
+const DEFAULT_PILLAR_IDS = {
+  'Course Experience': ['b1', 'b2', 'f401', 'm401', 'm403'],
+  'Educational': ['b3', 'b5', 'r203', 'r204'],
+  'Lifestyle & Experience': ['b4', 'r202', 'f402', 'f403', 'f404', 'm404'],
+  'USP & Promo': ['r201', 'f405', 'm402', 'm405'],
+  'Entertain': ['r205', 'g301', 'g302', 'g303', 'g304', 'g305'],
+};
+
+function resolvePillar(brief) {
+  const own = String(brief.pillar || '').trim();
+  if (PILLARS.includes(own)) return own;
+  if (own) return PILLAR_ALIASES[own.toLowerCase()] || null;
+  const preset = PILLARS.find((p) => DEFAULT_PILLAR_IDS[p].includes(brief.id));
+  if (preset) return preset;
+  const cat = String(brief.cat || '').split('/')[0].trim().toLowerCase();
+  return PILLAR_ALIASES[cat] || null;
+}
+
+function getPillarStats(videos) {
+  const totalVideos = videos.length;
+  const resolved = videos.map(resolvePillar);
+  const untagged = videos.filter((_, i) => !resolved[i]);
+  // Metode sisa terbesar, supaya total persentase selalu tepat 100
+  const buckets = [...PILLARS, null].map((name) => {
+    const count = resolved.filter((p) => p === name).length;
+    const exact = totalVideos > 0 ? (count * 100) / totalVideos : 0;
+    return { name, count, percentage: Math.floor(exact), rest: exact % 1 };
+  });
+  let missing = totalVideos > 0 ? 100 - buckets.reduce((sum, b) => sum + b.percentage, 0) : 0;
+  [...buckets].sort((a, b) => b.rest - a.rest || b.count - a.count).forEach((b) => {
+    if (missing > 0 && b.count > 0) { b.percentage += 1; missing -= 1; }
+  });
+  return { totalVideos, pillars: buckets.filter((b) => b.name), untagged };
+}
+
+const videoLabel = (n) => `${n} ${n === 1 ? 'Video' : 'Videos'}`;
+
+function pillarSection({ totalVideos, pillars, untagged }) {
+  return `
+    <section class="panel glass pillar-panel">
+      <div class="panel-head">
+        <div class="panel-title">${icon('layers')} <span>Content Pillar Mix</span>
+          <span class="panel-meta">· ${totalVideos} Planned ${totalVideos === 1 ? 'Video' : 'Videos'}</span></div>
+      </div>
+      <div class="pillar-grid">
+        ${pillars.map((p) => `
+          <div class="pillar-card">
+            <span>${esc(p.name)}</span>
+            <b>${p.percentage}%</b>
+            <small>${videoLabel(p.count)}</small>
+            <div class="pillar-bar"><i style="width:${p.percentage}%"></i></div>
+          </div>`).join('')}
+      </div>
+      ${untagged.length ? `<p class="pillar-note">Belum punya pilar (${untagged.length}): ${untagged.map((b) => esc(b.title)).join(', ')}</p>` : ''}
+    </section>`;
+}
+
 function viewHome() {
   const spotlight = themes.slice(0, 5);
   return `
@@ -647,6 +717,8 @@ function viewHome() {
       </div>
     </section>
 
+    ${pillarSection(getPillarStats(briefs))}
+
     <section class="home-bottom">
       <div class="panel glass">
         <div class="panel-head">
@@ -662,6 +734,9 @@ function viewHome() {
           <div class="panel-title">${icon('doc')} Active Campaign Summary</div>
         </div>
         <p class="summary-copy">Rediscover Bukit Darmo Golf brings together six months of stories about the course, golf experience, people, and community.</p>
+        <div class="summary-pills">
+          <span>${videoLabel(briefs.length)}</span><span>Reels: IG · FB · TikTok</span><span>SEO: Website</span>
+        </div>
       </div>
     </section>
   `;
@@ -1140,6 +1215,7 @@ function openBriefModal(editId = null) {
     $('#briefModalTitle').textContent = 'Edit Brief';
     $('#briefName').value = b.title;
     $('#briefCategory').value = b.cat || '';
+    $('#briefPillar').value = resolvePillar(b) || '';
     $('#briefDuration').value = b.duration || '';
     $('#briefOrder').value = b.order || 1;
     $('#briefStatus').value = b.status || 'Draft';
@@ -1569,6 +1645,7 @@ function initGlobal() {
     const data = {
       title,
       cat: $('#briefCategory').value.trim() || 'Video Content',
+      pillar: $('#briefPillar').value,
       duration: $('#briefDuration').value.trim() || '30–60 SEC',
       order: Math.max(1, Number($('#briefOrder').value) || 1),
       status: $('#briefStatus').value,

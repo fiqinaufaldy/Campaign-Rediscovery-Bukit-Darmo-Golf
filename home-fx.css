@@ -45,6 +45,19 @@
   box-shadow: none;
 }
 
+/* Content Pillar Mix */
+.pillar-panel { margin-bottom: 20px; }
+.pillar-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.pillar-card { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(7, 45, 38, .56); }
+.pillar-card b { font-size: 24px; color: var(--gold-champagne); }
+.pillar-card small { opacity: .75; }
+.pillar-bar { height: 5px; margin-top: 6px; border-radius: 9px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.pillar-bar i { display: block; height: 100%; background: var(--gold-champagne); }
+.pillar-note { margin-top: 12px; font-size: 13px; color: var(--gold-champagne); }
+.summary-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.summary-pills span { padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+@media (max-width: 900px) { .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Panel dan banner besar: hanya cahaya emas, tanpa bergerak agar nyaman dibaca */
 :is(.panel.glass, .content-hero, .rain-hero):not(.stat-card) {
   transition: box-shadow .35s ease, border-color .35s ease;
