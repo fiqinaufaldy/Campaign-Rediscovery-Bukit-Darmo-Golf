@@ -39,6 +39,12 @@
   transition: left .8s ease;
 }
 
+/* Kartu pertama tidak lagi diberi garis emas sebelum di-hover */
+.theme-card.selected:not(:hover):not(:focus-visible) {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
 /* Panel dan banner besar: hanya cahaya emas, tanpa bergerak agar nyaman dibaca */
 :is(.panel.glass, .content-hero, .rain-hero):not(.stat-card) {
   transition: box-shadow .35s ease, border-color .35s ease;
