@@ -1,6 +1,7 @@
-/* Efek Home "Angkat & Kilau Emas". Hapus link ke file ini di index.html untuk membatalkan. */
-@keyframes card-rise { from { opacity: 0; translate: 0 40px; } }
+/* Efek "Angkat & Kilau Emas". Hapus link ke file ini di index.html untuk membatalkan. */
 
+/* Animasi masuk (khusus kartu tema di Home) */
+@keyframes card-rise { from { opacity: 0; translate: 0 40px; } }
 .spotlight-grid > * { animation: card-rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
 .spotlight-grid > :nth-child(2) { animation-delay: .1s; }
 .spotlight-grid > :nth-child(3) { animation-delay: .2s; }
@@ -8,36 +9,50 @@
 .spotlight-grid > :nth-child(5) { animation-delay: .4s; }
 .spotlight-grid > :nth-child(n+6) { animation-delay: .5s; }
 
-.spotlight-grid .theme-card {
+/* Kartu kecil: terangkat, bercahaya, dan berkilau (semua halaman) */
+:is(.theme-card, .brief-card, .quick-btn, .add-tile, .stat-card, .focus-item) {
   position: relative;
   overflow: hidden;
   transition: translate .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
-.spotlight-grid .theme-card::after {
+:is(.theme-card, .brief-card, .quick-btn, .add-tile, .stat-card, .focus-item):is(:hover, :focus-visible) {
+  transform: none;
+  translate: 0 -8px;
+  border-color: #e6c883;
+  box-shadow: 0 16px 32px rgba(230, 200, 131, .26);
+}
+.spotlight-grid > :is(.theme-card, .add-tile):is(:hover, :focus-visible) { translate: 0 -12px; }
+
+:is(.theme-card, .brief-card, .quick-btn, .add-tile, .stat-card, .focus-item)::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   left: -90px;
   width: 50px;
-  background: rgba(255, 236, 180, .22);
+  background: rgba(255, 236, 180, .2);
   transform: skewX(-18deg);
   pointer-events: none;
 }
-.spotlight-grid .theme-card:hover,
-.spotlight-grid .theme-card:focus-visible {
-  transform: none;
-  translate: 0 -12px;
-  border-color: #e6c883;
-  box-shadow: 0 18px 36px rgba(230, 200, 131, .28);
-}
-.spotlight-grid .theme-card:hover::after,
-.spotlight-grid .theme-card:focus-visible::after {
+:is(.theme-card, .brief-card, .quick-btn, .add-tile, .stat-card, .focus-item):is(:hover, :focus-visible)::after {
   left: 130%;
   transition: left .8s ease;
 }
 
+/* Panel dan banner besar: hanya cahaya emas, tanpa bergerak agar nyaman dibaca */
+:is(.panel.glass, .content-hero, .rain-hero):not(.stat-card) {
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+:is(.panel.glass, .content-hero, .rain-hero):not(.stat-card):hover {
+  border-color: rgba(230, 200, 131, .7);
+  box-shadow: 0 0 24px rgba(230, 200, 131, .16);
+}
+
+/* Baris timeline dan milestone */
+:is(.gantt-row, .milestone-item) { transition: background-color .25s ease; }
+:is(.gantt-row, .milestone-item):hover { background-color: rgba(230, 200, 131, .1); }
+
 @media (prefers-reduced-motion: reduce) {
   .spotlight-grid > * { animation: none; }
-  .spotlight-grid .theme-card, .spotlight-grid .theme-card::after { transition: none; }
+  *, *::after { transition: none !important; }
 }
