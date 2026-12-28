@@ -1053,7 +1053,7 @@ function viewPlan() {
         <div class="gantt-track-wrap">
           <div class="gantt-inner">
             <div class="gantt-header">
-              <div class="col-name">Sequence (drag or use ↑↓)</div>
+              <div class="col-name">Sequence (drag to reorder)</div>
               ${MONTHS.map((m) => `<div>${m}</div>`).join('')}
             </div>
 
@@ -1072,10 +1072,6 @@ function viewPlan() {
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
                         <strong>${esc(b.title)}</strong>
                         <small><span class="timeline-pillar" data-pillar="${esc(pillar)}">${esc(pillar)}</span> <span>${esc(b.duration)}</span></small>
-                      </div>
-                      <div class="reorder-btns">
-                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="-1" title="Move up" ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? 'disabled' : ''}>↑</button>
-                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 || filteredBriefs[idx + 1].themeId !== b.themeId ? 'disabled' : ''}>↓</button>
                       </div>
                     </div>
                     <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span}; " data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${period} · ${esc(b.status || 'Draft')}">
@@ -1342,22 +1338,6 @@ function stepBrief(dir) {
   render();
 }
 
-function moveBriefOrder(id, dir) {
-  const target = briefs.find((b) => b.id === id);
-  if (!target) return;
-  const list = getThemeBriefs(target.themeId);
-  const idx = list.findIndex((b) => b.id === id);
-  const swapIdx = idx + dir;
-  if (swapIdx < 0 || swapIdx >= list.length) return;
-  const temp = list[idx];
-  list[idx] = list[swapIdx];
-  list[swapIdx] = temp;
-  list.forEach((item, i) => { item.order = i + 1; });
-  saveAll();
-  render();
-  showToast(`Order updated: ${pad2(target.order)} ${target.title}`);
-}
-
 function wireView() {
   $$('[data-route]', $('#view')).forEach((el) => {
     el.addEventListener('click', (e) => {
@@ -1426,13 +1406,6 @@ function wireView() {
       openScheduleModal(bar.dataset.editSched);
     });
   });
-  $$('[data-move]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      moveBriefOrder(btn.dataset.move, Number(btn.dataset.dir));
-    });
-  });
-
   // Drag-and-drop Gantt reordering
   $$('.gantt-row[draggable="true"]').forEach((row) => {
     row.addEventListener('dragstart', (e) => {

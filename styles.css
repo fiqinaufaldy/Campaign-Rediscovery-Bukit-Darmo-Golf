@@ -1484,12 +1484,6 @@ body {
   font-size: 10px;
   color: var(--muted);
 }
-.reorder-btns {
-  display: flex;
-  gap: 2px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
 .mini-btn {
   width: 22px;
   height: 22px;
@@ -2195,7 +2189,6 @@ body[data-access="guest"] #editBriefBtn,
 body[data-access="guest"] #scheduleBtn,
 body[data-access="guest"] #exportJsonBtn,
 body[data-access="guest"] #resetDataBtn,
-body[data-access="guest"] [data-move],
 body[data-access="guest"] [data-toggle-ms] { display: none !important; }
 @media (max-width: 480px) {
   .access-gate { padding: 18px; }
@@ -2423,7 +2416,6 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   .gantt-bar-wrap { grid-row: 2; min-width: 0; }
   .gantt-bar { padding: 0 1px; font-size: 9px; height: 22px; }
   .gantt-label strong { font-size: 12px; overflow-wrap: anywhere; }
-  .gantt-item .reorder-btns { gap: 0; }
   .gantt-item .mini-btn { min-width: 26px; min-height: 30px; }
   .brief-card h3, .theme-select-grid h3 { overflow-wrap: anywhere; }
   .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
