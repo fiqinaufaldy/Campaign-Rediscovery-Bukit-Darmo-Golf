@@ -2621,3 +2621,24 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
 }
 #syncNotice[data-kind="saved"] { color:#a4edbe; }
 #syncNotice[data-kind="error"] { background:#462523; color:#ffd2bf; }
+
+/* Plan & Timeline */
+.plan-grid input.pub-check {
+  appearance:auto; width:19px; height:19px; flex:0 0 19px; margin:0;
+  padding:0; accent-color:#83dbad; color-scheme:dark; cursor:pointer;
+}
+.pub-check:disabled { cursor:default; }
+.pub-check:checked + .gantt-label strong { color:#93dfba; }
+.campaign-progress .pub-ring {
+  display:grid; place-items:center; margin:24px auto 12px; width:136px; aspect-ratio:1;
+  border-radius:50%; font-size:30px; font-weight:700; color:#eef3ed;
+  background:radial-gradient(closest-side,#103b32 84%,transparent 85%),
+    conic-gradient(#ead59d var(--published),#ffffff20 0);
+}
+.campaign-progress p { text-align:center; color:#bfd5cd; margin:0 0 24px; }
+.campaign-progress strong,.pub-theme b { color:#ead59d; }
+.pub-theme { display:grid; grid-template-columns:1fr auto; gap:9px; margin-top:18px; font-size:14px; font-weight:600; }
+.pub-theme progress { grid-column:1/-1; width:100%; height:6px; border:none; appearance:none; background:#ffffff20; border-radius:6px; overflow:hidden; }
+.pub-theme progress::-webkit-progress-bar { background:transparent; }
+.pub-theme progress::-webkit-progress-value { background:#83dbad; border-radius:6px; }
+.pub-theme progress::-moz-progress-bar { background:#83dbad; }

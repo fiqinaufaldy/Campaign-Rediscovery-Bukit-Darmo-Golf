@@ -945,7 +945,7 @@ function viewBrief() {
   if (!b) return viewTheme();
   const t = themes.find((x) => x.id === b.themeId) || themes[0];
   const siblings = getThemeBriefs(t.id);
-  const statusClass = b.status === 'Ready' ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
+  const statusClass = ['Ready','Published'].includes(b.status) ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
 
   return `
     <div class="detailbar">
@@ -1019,6 +1019,25 @@ function viewBrief() {
   `;
 }
 
+function campaignProgressPanel() {
+  const count = items => items.filter(b => b.status === 'Published').length;
+  const done = count(briefs);
+  const pct = briefs.length ? Math.round(done * 100 / briefs.length) : 0;
+  const groups = themes.map(t => ({name:t.name, items:briefs.filter(b => b.themeId === t.id)}));
+  const other = briefs.filter(b => !themes.some(t => t.id === b.themeId));
+  if (other.length) groups.push({name:'Other content', items:other});
+  return `<aside class="panel glass campaign-progress" aria-live="polite">
+    <div class="milestone-head">${icon('flag')} Campaign Progress</div>
+    <div class="pub-ring" style="--published:${pct}%">${pct}%</div>
+    <p><strong>${done} of ${briefs.length}</strong> published</p>
+    ${groups.map(({name,items}) => {
+      const total = count(items);
+      return `<div class="pub-theme"><span>${esc(name)}</span><b>${total} / ${items.length}</b>
+        <progress aria-label="${esc(name)} published" value="${total}" max="${items.length || 1}"></progress></div>`;
+    }).join('')}
+  </aside>`;
+}
+
 function viewPlan() {
 
   const matchingBriefs = briefs.filter((b) => {
@@ -1069,6 +1088,7 @@ function viewPlan() {
                   <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}">
                     <div class="gantt-item">
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
+                      <input type="checkbox" class="pub-check" data-published="${esc(b.id)}" aria-label="Published — ${esc(b.title)}" title="Published" ${b.status === 'Published' ? 'checked' : ''} ${document.body.dataset.access === 'team' ? '' : 'disabled'}>
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
                         <strong>${esc(b.title)}</strong>
                         <small><span class="timeline-pillar" data-pillar="${esc(pillar)}">${esc(pillar)}</span> <span>${esc(b.duration)}</span></small>
@@ -1087,22 +1107,7 @@ function viewPlan() {
         </div>
       </div>
 
-      <aside class="panel glass">
-        <div class="milestone-head">${icon('flag')} Milestones &amp; Ops Check</div>
-        <div class="milestone-list">
-          ${milestones.map((m) => `
-            <div class="milestone-item ${m.done ? 'done' : ''}">
-              <button class="check-circle" type="button" data-toggle-ms="${esc(m.id)}" aria-label="Toggle ${esc(m.label)}">${icon('check')}</button>
-              <span>${esc(m.label)}</span>
-              <button class="mini-btn" type="button" data-del-ms="${esc(m.id)}" title="Remove milestone">×</button>
-            </div>
-          `).join('')}
-        </div>
-        <form class="milestone-add" id="msForm">
-          <input id="msInput" placeholder="Add ops milestone…" required>
-          <button class="btn gold sm" type="submit">Add</button>
-        </form>
-      </aside>
+      ${campaignProgressPanel()}
     </section>
   `;
 }
@@ -1446,29 +1451,16 @@ function wireView() {
     });
   });
 
-  // Milestones
-  $$('[data-toggle-ms]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = milestones.find((x) => x.id === btn.dataset.toggleMs);
-      if (m) { m.done = !m.done; saveAll(); render(); }
-    });
-  });
-  $$('[data-del-ms]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      milestones = milestones.filter((x) => x.id !== btn.dataset.delMs);
+  // Published status
+  $$('[data-published]').forEach(box => {
+    box.addEventListener('change', () => {
+      const b = briefs.find(item => item.id === box.dataset.published);
+      if (!b || document.body.dataset.access !== 'team') return render();
+      b.status = box.checked ? 'Published' : 'Ready';
       saveAll();
       render();
+      $$('[data-published]').find(el => el.dataset.published === b.id)?.focus({preventScroll:true});
     });
-  });
-  $('#msForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = $('#msInput');
-    const label = input.value.trim();
-    if (!label) return;
-    milestones.push({ id: 'm' + Date.now(), label, done: false });
-    saveAll();
-    render();
-    showToast('Milestone added.');
   });
 
   // Workspace data and backup actions
