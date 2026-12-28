@@ -1035,8 +1035,8 @@ function viewPlan() {
                         <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 || filteredBriefs[idx + 1].themeId !== b.themeId ? 'disabled' : ''}>↓</button>
                       </div>
                     </div>
-                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span}; --months:${span};" data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${MONTHS[start-1]} – ${MONTHS[start+span-2]} · ${esc(b.status || 'Draft')}">
-                      <div class="gantt-bar ${barCls}">${esc(b.status || 'Draft')}</div>
+                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span}; " data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${MONTHS[start-1]} – ${MONTHS[start+span-2]} · ${esc(b.status || 'Draft')}">
+                      <div class="gantt-bar ${barCls}" style="width:${100 * (span - 1) / span}%">${esc(b.status || 'Draft')}</div>
                     </div>
                   </div>
                 `;

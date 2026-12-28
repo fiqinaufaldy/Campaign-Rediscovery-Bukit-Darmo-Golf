@@ -2605,10 +2605,16 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   margin:0; min-height:40px; justify-content:center;
 }
 .plan-grid .gantt-bar {
-  position:relative; flex:none; width:calc(100% - 100% / var(--months,1));
+  position:relative; flex:none; width:0;
   height:2px; padding:0; background:#ead59d; border:none; overflow:visible;
   font-size:0; border-radius:0;
 }
+/* Keep the endpoints at month centers even with legacy schedule markup. */
+.plan-grid .gantt-bar-wrap[style*="span 2"] .gantt-bar {width:50%}
+.plan-grid .gantt-bar-wrap[style*="span 3"] .gantt-bar {width:66.666667%}
+.plan-grid .gantt-bar-wrap[style*="span 4"] .gantt-bar {width:75%}
+.plan-grid .gantt-bar-wrap[style*="span 5"] .gantt-bar {width:80%}
+.plan-grid .gantt-bar-wrap[style*="span 6"] .gantt-bar {width:83.333333%}
 .plan-grid .gantt-bar::before,.plan-grid .gantt-bar::after {
   content:""; position:absolute; top:50%; width:10px; height:10px;
   border-radius:50%; background:#10392f; border:2px solid #ead59d;
