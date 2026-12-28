@@ -138,6 +138,7 @@ const SEED_BRIEFS = [
     safety: [
       'Have a golf professional verify each tip and demonstrate the shot on an approved practice area.',
       'Follow Golf Operations guidance. Stop during warnings or unsafe weather, and never stage a slip or a risky swing.',
+      'Keep golfers, crew, and equipment on stable footing. Protect cameras and batteries from water, and keep cables away from wet walkways and swing areas.',
     ],
     photo: 'rainBrief3',
   },

@@ -149,6 +149,7 @@ const BDG_BRIEF_DETAILS = {
     safety: [
       'Minta pegolf profesional memeriksa setiap kiat dan memperagakan pukulan di area latihan yang telah disetujui.',
       'Ikuti arahan Golf Operations. Berhenti saat ada peringatan atau cuaca berbahaya. Jangan merekayasa adegan terpeleset atau ayunan berisiko.',
+      'Pastikan pegolf, kru, dan peralatan berada di pijakan yang stabil. Lindungi kamera dan baterai dari air, serta jauhkan kabel dari jalur yang basah dan area ayunan.',
     ],
   },
   'The Hands Behind the Course': {
