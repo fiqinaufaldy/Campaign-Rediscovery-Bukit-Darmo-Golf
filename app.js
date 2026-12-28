@@ -337,7 +337,6 @@ let remoteSaveTimer = null;
 let lastRemoteSave = Promise.resolve();
 
 const state = {
-  briefLanguage: 'en',
   route: 'home',
   themeId: 'rain',
   briefId: 'b1',
@@ -347,45 +346,11 @@ const state = {
   dragBriefId: null,
 };
 
-let saveVersion = 0;
-let noticeTimer;
-let confirmedPillars = new Map();
-
-function syncNotice(kind, message) {
-  const el = $('#syncNotice');
-  clearTimeout(noticeTimer);
-  el.dataset.kind = kind;
-  el.textContent = message;
-  el.hidden = false;
-  if (kind === 'saved') noticeTimer = setTimeout(() => { el.hidden = true; }, 3200);
-}
-
-function pillarMap(rows) {
-  return new Map(rows.map(b => [String(b.id), String(b.pillar || '').trim()]));
-}
-
 function pushToSheet() {
   remoteSaveTimer = null;
-  const version = saveVersion;
-  lastRemoteSave = lastRemoteSave.then(async () => {
-    if (version !== saveVersion) return;
-    const expected = pillarMap(briefs);
-    const result = await bridgeRequest('save', { data: { themes, briefs, milestones } });
-    if (!result.ok) throw new Error('Save failed');
-    const changed = [...expected].filter(([id, p]) => p !== (confirmedPillars.get(id) || ''));
-    if (changed.length) {
-      const check = await bridgeRequest('read', {});
-      if (!check.ok || !Array.isArray(check.data?.briefs)) throw new Error('Read failed');
-      confirmedPillars = pillarMap(check.data.briefs);
-      if (changed.some(([id, p]) => confirmedPillars.get(id) !== p)) {
-        if (version === saveVersion) syncNotice('error', 'Content Pillar not synced · Check Briefs → pillar');
-        return;
-      }
-    }
-    if (version === saveVersion) syncNotice('saved', '✓ Synced to Google Sheets');
-  }).catch(() => {
-    if (version === saveVersion) syncNotice('error', 'Sync unconfirmed · Saved on this device');
-  });
+  lastRemoteSave = bridgeRequest('save', { data: { themes, briefs, milestones } })
+    .then((result) => { if (!result.ok) throw new Error(result.error || 'Could not save to Sheets.'); })
+    .catch((error) => showToast(error.message || 'Google Sheets save failed.'));
   return lastRemoteSave;
 }
 
@@ -405,12 +370,8 @@ function saveAll() {
   localStorage.setItem(STORAGE_KEYS.briefs, JSON.stringify(briefs));
   localStorage.setItem(STORAGE_KEYS.milestones, JSON.stringify(milestones));
   if (sheetReady) {
-    saveVersion++;
-    syncNotice('saving', 'Saving to Google Sheets…');
     clearTimeout(remoteSaveTimer);
     remoteSaveTimer = setTimeout(pushToSheet, 350);
-  } else {
-    syncNotice('error', 'Saved on this device only · Sheets disconnected');
   }
   updateNotifIndicator();
 }
@@ -472,15 +433,11 @@ function applyRemoteData(data) {
 function loadFromSheet() {
   return bridgeRequest('read', {}).then((result) => {
     if (!result.ok) throw new Error(result.error || 'Could not read Sheets.');
-    confirmedPillars = pillarMap(result.data?.briefs || []);
     sheetReady = true;
     applyRemoteData(result.data);
     updateNotifIndicator();
     render();
-  }).catch(() => {
-    sheetReady = false;
-    syncNotice('error', 'Sheets disconnected · Changes will stay on this device');
-  });
+  }).catch((error) => showToast(error.message || 'Google Sheets load failed.'));
 }
 
 function closeAccessGate(role) {
@@ -763,7 +720,7 @@ function viewHome() {
         <p class="summary-copy">Rediscover Bukit Darmo Golf brings together six months of stories about the course, golf experience, people, and community.</p>
       </div>
       <div class="summary-pills">
-        <span>${icon('video')}${videoLabel(briefs.length)}</span><span>${icon('reels')}Reels: IG · FB · TikTok</span><span>${icon('globe')}SEO: Website</span>
+        <span>${icon('video')}${videoLabel(briefs.length)}</span><span>${icon('reels')}Reels : IG · FB · TikTok</span><span>${icon('globe')}SEO Article: Website</span>
       </div>
     </section>
   `;
@@ -806,41 +763,30 @@ function viewCampaigns() {
 
 function viewTheme() {
   const t = themes.find((x) => x.id === state.themeId) || themes[0];
-  const copy = field => campaignCopy(t, field, state.briefLanguage);
   if (!['rain', 'morning', 'perfect', 'green', 'more'].includes(t.id)) {
     return `
       <div class="detailbar">
         <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
-        <div class="detail-actions">
-          <div class="brief-language" role="group" aria-label="Campaign description language">
-            <button type="button" data-brief-lang="en" aria-pressed="${state.briefLanguage === 'en'}">EN</button>
-            <button type="button" data-brief-lang="id" aria-pressed="${state.briefLanguage === 'id'}">ID</button>
-          </div>
-          <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
-        </div>
+        <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
       </div>
       <section class="campaign-empty-panel glass">
         <div class="eyebrow gold">REDISCOVER BUKIT DARMO GOLF · 2027</div>
         <h1>${esc(t.name)}</h1>
-        <p>${esc(copy('desc') || '')}</p>
+        <p>${esc(t.desc || '')}</p>
       </section>
     `;
   }
   const list = getThemeBriefs(t.id);
   const accent = t.accentWord || t.name;
   const rest = t.restWord || '';
-  const overviewParas = Array.isArray(copy('overview')) ? copy('overview') : [t.desc];
-  const recs = Array.isArray(copy('recommendations')) ? copy('recommendations') : [];
-  const conclusionParas = Array.isArray(copy('conclusion')) ? copy('conclusion') : [];
+  const overviewParas = Array.isArray(t.overview) ? t.overview : [t.desc];
+  const recs = Array.isArray(t.recommendations) ? t.recommendations : [];
+  const conclusionParas = Array.isArray(t.conclusion) ? t.conclusion : [];
 
   return `
     <div class="detailbar">
       <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
       <div class="detail-actions">
-        <div class="brief-language" role="group" aria-label="Campaign description language">
-          <button type="button" data-brief-lang="en" aria-pressed="${state.briefLanguage === 'en'}">EN</button>
-          <button type="button" data-brief-lang="id" aria-pressed="${state.briefLanguage === 'id'}">ID</button>
-        </div>
         <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
         <button class="btn secondary sm" type="button" id="editThemeBtn">${icon('edit')} Edit Theme</button>
         <button class="btn gold sm" type="button" id="addBriefBtn">${icon('plus')} Add Brief</button>
@@ -852,7 +798,7 @@ function viewTheme() {
         <div class="eyebrow gold">CAMPAIGN SUMMARY &amp; EXECUTION PLAN</div>
         <h1><em>${esc(accent)}</em>${rest ? ` ${esc(rest)}` : ''}</h1>
         <p class="rain-tagline">${esc(t.tagline || t.desc)}</p>
-        ${t.quote ? `<div class="quote-box">“${esc(copy('quote'))}”</div>` : ''}
+        ${t.quote ? `<div class="quote-box">“${esc(t.quote)}”</div>` : ''}
       </div>
       <div class="photo hero-cover">${photoImg(t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'more' ? 'differentTheme' : t.id === 'green' ? 'finaleTheme' : 'rainStory')}
         <span class="count-pill">${list.length} Content</span>
@@ -866,7 +812,7 @@ function viewTheme() {
         ${t.quote ? `
           <div class="main-message-box">
             <span>Main Campaign Message</span>
-            <p>“${esc(copy('quote'))}”</p>
+            <p>“${esc(t.quote)}”</p>
           </div>
         ` : ''}
       </div>
@@ -874,7 +820,7 @@ function viewTheme() {
       <div class="panel glass">
         <h2 class="section-heading">CONTENT FLOW &amp; PUBLISHING ORDER</h2>
         <div class="flow-sub">Campaign Period: ${esc(t.periodFull || t.period)}</div>
-        ${t.flowIntro ? `<p class="flow-intro">${esc(state.briefLanguage === 'id' ? 'Urutan berikut membantu menghubungkan cerita tiap konten.' : t.flowIntro)}</p>` : ''}
+        ${t.flowIntro ? `<p class="flow-intro">${esc(t.flowIntro)}</p>` : ''}
         ${list.length ? `
           <div class="flow-table-wrap">
             <table class="flow-table">
@@ -890,7 +836,7 @@ function viewTheme() {
                   <tr data-open-brief="${esc(b.id)}">
                     <td><span class="order-chip">${pad2(b.order)}</span></td>
                     <td class="title-cell">${esc(b.title)}</td>
-                    <td>${esc(state.briefLanguage === 'id' ? briefCopy(b, 'summary', 'id') || b.storyFocus : b.storyFocus || b.concept || b.summary)}</td>
+                    <td>${esc(b.storyFocus || b.concept || b.summary)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -920,7 +866,7 @@ function viewTheme() {
               <div class="brief-body">
                 <div class="brief-cat">${esc(b.cat)}</div>
                 <h3>${esc(b.title)}</h3>
-                <p>${esc(briefCopy(b, 'summary', state.briefLanguage) || briefCopy(b, 'concept', state.briefLanguage))}</p>
+                <p>${esc(b.summary || b.concept)}</p>
               </div>
               <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
             </article>
@@ -946,7 +892,7 @@ function viewTheme() {
       <div class="panel glass conclusion-card">
         <h2 class="section-heading">CAMPAIGN CONCLUSION</h2>
         ${conclusionParas.map((p) => `<p>${esc(p)}</p>`).join('')}
-        ${t.quote ? `<div class="quote-box">“${esc(copy('quote'))}”</div>` : ''}
+        ${t.quote ? `<div class="quote-box">“${esc(t.quote)}”</div>` : ''}
       </div>
     </section>
   `;
@@ -957,17 +903,12 @@ function viewBrief() {
   if (!b) return viewTheme();
   const t = themes.find((x) => x.id === b.themeId) || themes[0];
   const siblings = getThemeBriefs(t.id);
-  const statusClass = ['Ready','Published'].includes(b.status) ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
-  const copy = (field) => briefCopy(b, field, state.briefLanguage);
+  const statusClass = b.status === 'Ready' ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
 
   return `
     <div class="detailbar">
       <a class="back-link" href="/" id="backToTheme">${icon('chevron-l')} Back to ${esc(t.name)}</a>
       <div class="detail-actions">
-        <div class="brief-language" role="group" aria-label="Brief description language">
-          <button type="button" data-brief-lang="en" aria-pressed="${state.briefLanguage === 'en'}">EN</button>
-          <button type="button" data-brief-lang="id" aria-pressed="${state.briefLanguage === 'id'}">ID</button>
-        </div>
         ${siblings.length > 1 ? `
           <button class="btn secondary sm" type="button" id="prevBriefBtn">‹ Prev</button>
           <button class="btn secondary sm" type="button" id="nextBriefBtn">Next ›</button>
@@ -986,28 +927,26 @@ function viewBrief() {
           <span class="pill ${statusClass}">${esc(b.status || 'Draft')}</span>
         </div>
         <h1>${esc(b.title)}</h1>
-        <div class="concept">Concept: ${esc(copy('concept') || '—')}</div>
+        <div class="concept">Concept: ${esc(b.concept || '—')}</div>
       </div>
       <div class="photo content-photo">${photoImg(b.photo)}</div>
     </section>
 
-    ${state.briefLanguage === 'id' && !['concept','hook','key','ost','cta','focus','visual','safety'].every(field => hasBriefTranslation(b, field)) ? '<p class="translation-note" role="status">Sebagian bagian masih ditampilkan dalam English karena terjemahan belum tersedia.</p>' : ''}
-
     <section class="brief-info-grid">
       <div class="panel glass brief-panel">
         <h2 class="section-heading">CONTENT SUMMARY</h2>
-        <p class="field-copy" style="margin:0">${esc(copy('summary') || copy('concept'))}</p>
+        <p class="field-copy" style="margin:0">${esc(b.summary || b.concept)}</p>
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">OBJECTIVE</h2>
-        <p class="field-copy" style="margin:0">${esc(copy('objective'))}</p>
+        <p class="field-copy" style="margin:0">${esc(b.objective)}</p>
       </div>
       <div class="panel glass brief-panel ost-block">
         <h2 class="section-heading">ON-SCREEN TEXT &amp; CTA</h2>
         <div class="field-label">On-Screen Text</div>
-        <p>“${esc(copy('ost'))}”</p>
+        <p>“${esc(b.ost)}”</p>
         <div class="field-label">Closing CTA</div>
-        <p>“${esc(copy('cta'))}”</p>
+        <p>“${esc(b.cta)}”</p>
       </div>
     </section>
 
@@ -1015,46 +954,27 @@ function viewBrief() {
       <div class="panel glass brief-panel">
         <h2 class="section-heading">HOOK &amp; KEY MESSAGE</h2>
         <div class="hook-grid">
-          <div><div class="field-label">Hook</div><div class="field-copy">“${esc(copy('hook'))}”</div></div>
-          <div><div class="field-label">Key Message</div><div class="field-copy">“${esc(copy('key'))}”</div></div>
+          <div><div class="field-label">Hook</div><div class="field-copy">“${esc(b.hook)}”</div></div>
+          <div><div class="field-label">Key Message</div><div class="field-copy">“${esc(b.key)}”</div></div>
         </div>
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">VISUAL &amp; EDITING DIRECTION</h2>
-        ${copy('visual')?.length ? `<ul class="gold-list">${copy('visual').map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
+        ${b.visual?.length ? `<ul class="gold-list">${b.visual.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
       </div>
     </section>
 
     <section class="brief-bottom-grid">
       <div class="panel glass brief-panel">
         <h2 class="section-heading">FOCUS SHOTS</h2>
-        ${copy('focus')?.length ? `<div class="focus-grid">${copy('focus').map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
+        ${b.focus?.length ? `<div class="focus-grid">${b.focus.map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">PRODUCTION &amp; SAFETY NOTES</h2>
-        ${copy('safety')?.length ? `<ul class="gold-list">${copy('safety').map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
+        ${b.safety?.length ? `<ul class="gold-list">${b.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
       </div>
     </section>
   `;
-}
-
-function campaignProgressPanel() {
-  const count = items => items.filter(b => b.status === 'Published').length;
-  const done = count(briefs);
-  const pct = briefs.length ? Math.round(done * 100 / briefs.length) : 0;
-  const groups = themes.map(t => ({name:t.name, items:briefs.filter(b => b.themeId === t.id)}));
-  const other = briefs.filter(b => !themes.some(t => t.id === b.themeId));
-  if (other.length) groups.push({name:'Other content', items:other});
-  return `<aside class="panel glass campaign-progress" aria-live="polite">
-    <div class="milestone-head">${icon('flag')} Campaign Progress</div>
-    <div class="pub-ring" style="--published:${pct}%">${pct}%</div>
-    <p><strong>${done} of ${briefs.length}</strong> published</p>
-    ${groups.map(({name,items}) => {
-      const total = count(items);
-      return `<div class="pub-theme"><span>${esc(name)}</span><b>${total} / ${items.length}</b>
-        <progress aria-label="${esc(name)} published" value="${total}" max="${items.length || 1}"></progress></div>`;
-    }).join('')}
-  </aside>`;
 }
 
 function viewPlan() {
@@ -1091,7 +1011,7 @@ function viewPlan() {
         <div class="gantt-track-wrap">
           <div class="gantt-inner">
             <div class="gantt-header">
-              <div class="col-name">Sequence (drag to reorder)</div>
+              <div class="col-name">Sequence (drag or use ↑↓)</div>
               ${MONTHS.map((m) => `<div>${m}</div>`).join('')}
             </div>
 
@@ -1100,21 +1020,23 @@ function viewPlan() {
                 const start = clampMonth(b.startMonth);
                 const span = Math.max(1, Math.min(7 - start, Number(b.spanMonths) || 1));
                 const colStart = start + 1;
-                const pillar = resolvePillar(b) || 'Belum punya pilar';
-                const period = span === 1 ? MONTHS[start - 1] : MONTHS[start - 1] + ' – ' + MONTHS[start + span - 2];
+                const barCls = b.status === 'Ready' ? 'ready' : b.status === 'In Progress' ? 'progress' : '';
                 return `
                   ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? `<div class="timeline-theme-label">${esc(themes.find(t => t.id === b.themeId)?.name || 'Other content')}</div>` : ''}
                   <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}">
                     <div class="gantt-item">
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
-                      <input type="checkbox" class="pub-check" data-published="${esc(b.id)}" aria-label="Published — ${esc(b.title)}" title="Published" ${b.status === 'Published' ? 'checked' : ''} ${document.body.dataset.access === 'team' ? '' : 'disabled'}>
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
                         <strong>${esc(b.title)}</strong>
-                        <small><span class="timeline-pillar" data-pillar="${esc(pillar)}">${esc(pillar)}</span> <span>${esc(b.duration)}</span></small>
+                        <small>${esc(b.status || 'Draft')} · ${esc(b.duration)}</small>
+                      </div>
+                      <div class="reorder-btns">
+                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="-1" title="Move up" ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? 'disabled' : ''}>↑</button>
+                        <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 || filteredBriefs[idx + 1].themeId !== b.themeId ? 'disabled' : ''}>↓</button>
                       </div>
                     </div>
-                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span}; " data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${period} · ${esc(b.status || 'Draft')}">
-                      <div class="gantt-bar">${period}</div>
+                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span};" data-edit-sched="${esc(b.id)}" title="Click to adjust month or status">
+                      <div class="gantt-bar ${barCls}">${esc(b.status || 'Draft')}</div>
                     </div>
                   </div>
                 `;
@@ -1126,7 +1048,22 @@ function viewPlan() {
         </div>
       </div>
 
-      ${campaignProgressPanel()}
+      <aside class="panel glass">
+        <div class="milestone-head">${icon('flag')} Milestones &amp; Ops Check</div>
+        <div class="milestone-list">
+          ${milestones.map((m) => `
+            <div class="milestone-item ${m.done ? 'done' : ''}">
+              <button class="check-circle" type="button" data-toggle-ms="${esc(m.id)}" aria-label="Toggle ${esc(m.label)}">${icon('check')}</button>
+              <span>${esc(m.label)}</span>
+              <button class="mini-btn" type="button" data-del-ms="${esc(m.id)}" title="Remove milestone">×</button>
+            </div>
+          `).join('')}
+        </div>
+        <form class="milestone-add" id="msForm">
+          <input id="msInput" placeholder="Add ops milestone…" required>
+          <button class="btn gold sm" type="submit">Add</button>
+        </form>
+      </aside>
     </section>
   `;
 }
@@ -1362,14 +1299,23 @@ function stepBrief(dir) {
   render();
 }
 
+function moveBriefOrder(id, dir) {
+  const target = briefs.find((b) => b.id === id);
+  if (!target) return;
+  const list = getThemeBriefs(target.themeId);
+  const idx = list.findIndex((b) => b.id === id);
+  const swapIdx = idx + dir;
+  if (swapIdx < 0 || swapIdx >= list.length) return;
+  const temp = list[idx];
+  list[idx] = list[swapIdx];
+  list[swapIdx] = temp;
+  list.forEach((item, i) => { item.order = i + 1; });
+  saveAll();
+  render();
+  showToast(`Order updated: ${pad2(target.order)} ${target.title}`);
+}
+
 function wireView() {
-  $$('[data-brief-lang]', $('#view')).forEach((button) => {
-    button.addEventListener('click', () => {
-      state.briefLanguage = button.dataset.briefLang;
-      render();
-      $('[data-brief-lang="' + state.briefLanguage + '"]')?.focus();
-    });
-  });
   $$('[data-route]', $('#view')).forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1437,6 +1383,13 @@ function wireView() {
       openScheduleModal(bar.dataset.editSched);
     });
   });
+  $$('[data-move]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      moveBriefOrder(btn.dataset.move, Number(btn.dataset.dir));
+    });
+  });
+
   // Drag-and-drop Gantt reordering
   $$('.gantt-row[draggable="true"]').forEach((row) => {
     row.addEventListener('dragstart', (e) => {
@@ -1477,16 +1430,29 @@ function wireView() {
     });
   });
 
-  // Published status
-  $$('[data-published]').forEach(box => {
-    box.addEventListener('change', () => {
-      const b = briefs.find(item => item.id === box.dataset.published);
-      if (!b || document.body.dataset.access !== 'team') return render();
-      b.status = box.checked ? 'Published' : 'Ready';
+  // Milestones
+  $$('[data-toggle-ms]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = milestones.find((x) => x.id === btn.dataset.toggleMs);
+      if (m) { m.done = !m.done; saveAll(); render(); }
+    });
+  });
+  $$('[data-del-ms]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      milestones = milestones.filter((x) => x.id !== btn.dataset.delMs);
       saveAll();
       render();
-      $$('[data-published]').find(el => el.dataset.published === b.id)?.focus({preventScroll:true});
     });
+  });
+  $('#msForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('#msInput');
+    const label = input.value.trim();
+    if (!label) return;
+    milestones.push({ id: 'm' + Date.now(), label, done: false });
+    saveAll();
+    render();
+    showToast('Milestone added.');
   });
 
   // Workspace data and backup actions
@@ -1686,10 +1652,12 @@ function initGlobal() {
     if (state.editingBriefId) {
       const b = briefs.find((x) => x.id === state.editingBriefId);
       if (b) Object.assign(b, data);
+      showToast(`Updated brief "${title}".`);
     } else {
       const created = { id: 'b' + Date.now(), themeId: state.themeId, ...data };
       briefs.push(created);
       state.briefId = created.id;
+      showToast(`Added brief "${title}".`);
     }
     saveAll();
     $('#briefModal').close();
