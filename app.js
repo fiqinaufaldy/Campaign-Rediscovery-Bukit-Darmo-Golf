@@ -358,6 +358,13 @@ const state = {
 let saveVersion = 0;
 let noticeTimer;
 let confirmedPillars = new Map();
+let confirmedBriefPhotos = new Map();
+
+const briefPhotoSnapshot = brief => JSON.stringify([
+  brief?.photo || null,
+  brief?.photoAdjust && typeof brief.photoAdjust === 'object' ? brief.photoAdjust : null,
+]);
+const briefPhotoMap = rows => new Map(rows.map(brief => [String(brief.id), briefPhotoSnapshot(brief)]));
 
 function syncNotice(kind, message) {
   const el = $('#syncNotice');
@@ -390,14 +397,16 @@ function pushToSheet() {
     if (version !== saveVersion) return;
     const expected = pillarMap(briefs);
     const pendingThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), themeSnapshot(t)]));
-    const expectedBriefPhotos = new Map(briefs.map(b => [String(b.id), JSON.stringify([b.photo ?? null, b.photoAdjust ?? null])]));
+    const expectedBriefPhotos = briefPhotoMap(briefs);
+    const changedBriefPhotos = [...expectedBriefPhotos].filter(([id, snapshot]) => confirmedBriefPhotos.get(id) !== snapshot);
     const result = await bridgeRequest('save', { data: { themes, briefs, milestones } });
     if (!result.ok || !(Number(result.schemaVersion) >= 2)) throw new Error('Save failed or bridge schema is outdated');
     const changed = [...expected].filter(([id, p]) => p !== (confirmedPillars.get(id) || ''));
-    if (changed.length || pendingThemes.size) {
+    if (changed.length || pendingThemes.size || changedBriefPhotos.length) {
       const check = await bridgeRequest('read', {});
       if (!check.ok || !Array.isArray(check.data?.briefs)) throw new Error('Read failed');
       confirmedPillars = pillarMap(check.data.briefs);
+      confirmedBriefPhotos = briefPhotoMap(check.data.briefs);
       if (changed.some(([id, p]) => confirmedPillars.get(id) !== p)) {
         if (version === saveVersion) syncNotice('error', 'Content Pillar not synced · Check Briefs → pillar');
         return;
@@ -406,10 +415,7 @@ function pushToSheet() {
         if (version === saveVersion) syncNotice('error', 'Theme sync unconfirmed · Saved on this device');
         return;
       }
-      if ([...expectedBriefPhotos].some(([id, snapshot]) => {
-        const remote = check.data?.briefs?.find(b => String(b.id) === id);
-        return JSON.stringify([remote?.photo ?? null, remote?.photoAdjust ?? null]) !== snapshot;
-      })) {
+      if (changedBriefPhotos.some(([id, snapshot]) => confirmedBriefPhotos.get(id) !== snapshot)) {
         if (version === saveVersion) syncNotice('error', 'Brief photo sync unconfirmed · Saved on this device');
         return;
       }
@@ -515,6 +521,7 @@ function loadFromSheet() {
     if (!result.ok) throw new Error(result.error || 'Could not read Sheets.');
     if (!(Number(result.schemaVersion) >= 2)) throw new Error('Google Sheets bridge must be updated before theme sync.');
     confirmedPillars = pillarMap(result.data?.briefs || []);
+    confirmedBriefPhotos = briefPhotoMap(result.data?.briefs || []);
     sheetReady = true;
     applyRemoteData(result.data);
     updateNotifIndicator();
