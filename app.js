@@ -34,6 +34,12 @@ const PHOTO_PRESETS = {
   range1: 'assets/a-fresh-look-for-your-next-practice.webp', range2: 'assets/your-next-golf-hangout.webp', range3: 'assets/every-golfer-starts-somewhere.webp', range4: 'assets/make-every-swing-count.webp', range5: 'assets/every-golf-group-has-one.webp',
   rainBrief1: 'assets/back-to-the-course.webp', rainBrief2: 'assets/while-the-rain-falls.webp', rainBrief3: 'assets/dont-let-the-rain-ruin-your-game.webp', rainBrief4: 'assets/the-hands-behind-the-course.webp', rainBrief5: 'assets/what-happens-beneath-the-green.webp',
 };
+const briefPhotoKey = brief => brief?.photo || 'course';
+const briefPhotoSource = brief => PHOTO_PRESETS[briefPhotoKey(brief)] || (brief?.photo && /^[a-f0-9-]+\.(jpg|png|webp|gif|avif)$/.test(brief.photo) ? `http://127.0.0.1:4179/photo/${encodeURIComponent(brief.photo)}` : PHOTO_PRESETS.course);
+const briefPhotoMarkup = brief => {
+  const a = brief?.photoAdjust || {};
+  return `<img class="photo-image" src="${esc(briefPhotoSource(brief))}" alt="${esc(brief?.title || 'Campaign brief photo')}" loading="lazy" style="object-fit:${a.fit === 'contain' ? 'contain' : 'cover'};object-position:${Number(a.x ?? 50)}% ${Number(a.y ?? 50)}%;aspect-ratio:${a.ratio === 'original' ? 'auto' : esc(a.ratio || '16/9')};transform:scale(${Math.max(1, Math.min(3, Number(a.zoom) || 1))})">`;
+};
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
@@ -384,6 +390,7 @@ function pushToSheet() {
     if (version !== saveVersion) return;
     const expected = pillarMap(briefs);
     const pendingThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), themeSnapshot(t)]));
+    const expectedBriefPhotos = new Map(briefs.map(b => [String(b.id), JSON.stringify([b.photo ?? null, b.photoAdjust ?? null])]));
     const result = await bridgeRequest('save', { data: { themes, briefs, milestones } });
     if (!result.ok || !(Number(result.schemaVersion) >= 2)) throw new Error('Save failed or bridge schema is outdated');
     const changed = [...expected].filter(([id, p]) => p !== (confirmedPillars.get(id) || ''));
@@ -397,6 +404,13 @@ function pushToSheet() {
       }
       if ([...pendingThemes].some(([id, snapshot]) => themeSnapshot(check.data?.themes?.find(t => String(t.id) === id)) !== snapshot)) {
         if (version === saveVersion) syncNotice('error', 'Theme sync unconfirmed · Saved on this device');
+        return;
+      }
+      if ([...expectedBriefPhotos].some(([id, snapshot]) => {
+        const remote = check.data?.briefs?.find(b => String(b.id) === id);
+        return JSON.stringify([remote?.photo ?? null, remote?.photoAdjust ?? null]) !== snapshot;
+      })) {
+        if (version === saveVersion) syncNotice('error', 'Brief photo sync unconfirmed · Saved on this device');
         return;
       }
       if (version === saveVersion && pendingThemes.size) {
@@ -599,11 +613,6 @@ const themePhotoMarkup = theme => {
   const adjust = theme?.photoAdjust || {};
   const ratio = adjust.ratio || '16/9';
   return `<img class="photo-image photo-${esc(themePhotoKey(theme))}" src="${esc(themePhotoSource(theme))}" alt="Bukit Darmo Golf" loading="lazy" style="object-fit:${adjust.fit === 'contain' ? 'contain' : 'cover'};object-position:${Number(adjust.x ?? 50)}% ${Number(adjust.y ?? 50)}%;aspect-ratio:${ratio === 'original' ? 'auto' : esc(ratio)};transform:scale(${Math.max(1, Math.min(3, Number(adjust.zoom) || 1))})">`;
-};
-const briefPhotoSource = brief => PHOTO_PRESETS[brief?.photo] || (brief?.photo && /^[a-f0-9-]+\.(jpg|png|webp|gif|avif)$/.test(brief.photo) ? `http://127.0.0.1:4179/photo/${encodeURIComponent(brief.photo)}` : PHOTO_PRESETS.course);
-const briefPhotoMarkup = brief => {
-  const a = brief?.photoAdjust || {};
-  return `<img class="photo-image" src="${esc(briefPhotoSource(brief))}" alt="${esc(brief?.title || 'Campaign brief photo')}" loading="lazy" style="object-fit:${a.fit === 'contain' ? 'contain' : 'cover'};object-position:${Number(a.x ?? 50)}% ${Number(a.y ?? 50)}%;aspect-ratio:${a.ratio === 'original' ? 'auto' : esc(a.ratio || '16/9')};transform:scale(${Math.max(1, Math.min(3, Number(a.zoom) || 1))})">`;
 };
 const PHOTO_LIBRARY = [];
 let photoServerToken = '';
