@@ -1629,11 +1629,11 @@ function openThemeModal(editId = null) {
     ['overview', 'recommendations', 'conclusion'].forEach(key => setThemeList(key, t[key]));
     const idCopy = t.translations?.id || {};
     Object.entries(THEME_ID_TEXT_FIELDS).forEach(([field, inputId]) => {
-      $(`#${inputId}`).value = idCopy[field] ?? (field === 'quote' ? BDG_CAMPAIGN_ID[t.id]?.quote || '' : '');
+      $(`#${inputId}`).value = idCopy[field] ?? '';
     });
     ['overview', 'recommendations', 'conclusion'].forEach(key => {
       const editorKey = `id${key[0].toUpperCase()}${key.slice(1)}`;
-      setThemeList(editorKey, idCopy[key] ?? BDG_CAMPAIGN_ID[t.id]?.[key]);
+      setThemeList(editorKey, idCopy[key] ?? []);
     });
   } else {
     $('#themeModalTitle').textContent = 'Add Theme';
@@ -2133,14 +2133,12 @@ function initGlobal() {
       const input = $(`#${inputId}`);
       const value = input.value.trim();
       if (value) idCopy[field] = value;
-      else if (field === 'quote' && (input.dataset.touched === 'true' || Object.prototype.hasOwnProperty.call(existing?.translations?.id || {}, 'quote'))) idCopy[field] = '';
       else delete idCopy[field];
     });
     ['overview', 'recommendations', 'conclusion'].forEach(field => {
       const key = `id${field[0].toUpperCase()}${field.slice(1)}`;
       const values = readThemeList(key);
       if (values.length) idCopy[field] = values;
-      else if ($(`[data-list-editor="${key}"]`).dataset.touched === 'true' || Array.isArray(existing?.translations?.id?.[field])) idCopy[field] = [];
       else delete idCopy[field];
     });
     const translations = { ...(existing?.translations || {}) };

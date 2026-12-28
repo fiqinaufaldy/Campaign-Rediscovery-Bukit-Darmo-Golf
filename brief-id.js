@@ -63,7 +63,10 @@ const BDG_CAMPAIGN_ID = {
 
 function campaignCopy(theme, field, language) {
   if (language !== 'id') return theme[field];
-  return theme.translations?.id?.[field] ?? BDG_CAMPAIGN_ID[theme.id]?.[field] ?? theme[field];
+  const custom = theme.translations?.id?.[field];
+  if (Array.isArray(custom)) return custom.some(item => String(item ?? '').trim()) ? custom : theme[field];
+  if (typeof custom === 'string') return custom.trim() ? custom : theme[field];
+  return custom ?? theme[field];
 }
 
 function briefCopy(brief, field, language) {
