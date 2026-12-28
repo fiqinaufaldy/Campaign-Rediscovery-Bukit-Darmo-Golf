@@ -600,6 +600,11 @@ const themePhotoMarkup = theme => {
   const ratio = adjust.ratio || '16/9';
   return `<img class="photo-image photo-${esc(themePhotoKey(theme))}" src="${esc(themePhotoSource(theme))}" alt="Bukit Darmo Golf" loading="lazy" style="object-fit:${adjust.fit === 'contain' ? 'contain' : 'cover'};object-position:${Number(adjust.x ?? 50)}% ${Number(adjust.y ?? 50)}%;aspect-ratio:${ratio === 'original' ? 'auto' : esc(ratio)};transform:scale(${Math.max(1, Math.min(3, Number(adjust.zoom) || 1))})">`;
 };
+const briefPhotoSource = brief => PHOTO_PRESETS[brief?.photo] || (brief?.photo && /^[a-f0-9-]+\.(jpg|png|webp|gif|avif)$/.test(brief.photo) ? `http://127.0.0.1:4179/photo/${encodeURIComponent(brief.photo)}` : PHOTO_PRESETS.course);
+const briefPhotoMarkup = brief => {
+  const a = brief?.photoAdjust || {};
+  return `<img class="photo-image" src="${esc(briefPhotoSource(brief))}" alt="${esc(brief?.title || 'Campaign brief photo')}" loading="lazy" style="object-fit:${a.fit === 'contain' ? 'contain' : 'cover'};object-position:${Number(a.x ?? 50)}% ${Number(a.y ?? 50)}%;aspect-ratio:${a.ratio === 'original' ? 'auto' : esc(a.ratio || '16/9')};transform:scale(${Math.max(1, Math.min(3, Number(a.zoom) || 1))})">`;
+};
 const PHOTO_LIBRARY = [];
 let photoServerToken = '';
 let selectedPhotoDataUrl = '';
@@ -948,7 +953,7 @@ function viewTheme() {
         <div class="brief-grid">
           ${list.map((b, index) => `
             <article class="brief-card" data-open-brief="${esc(b.id)}" tabindex="0" role="button">
-              <div class="photo">${photoImg(b.photo)}
+              <div class="photo">${briefPhotoMarkup(b)}
                 <span class="month-pill">${pad2(index + 1)}</span>
               </div>
               <div class="brief-body">
@@ -1019,7 +1024,7 @@ function viewBrief() {
         <h1>${esc(b.title)}</h1>
         <div class="concept">Concept: ${esc(copy('concept') || '—')}</div>
       </div>
-      <div class="photo content-photo">${photoImg(b.photo)}</div>
+      <div class="photo content-photo">${briefPhotoMarkup(b)}</div>
     </section>
 
     <section class="brief-info-grid">
@@ -1332,6 +1337,18 @@ function initThemeListEditors() {
     $(`#${id}`).addEventListener('change', updateThemePhotoPreview);
   });
   $('#themePhotoReset').addEventListener('click', resetThemePhotoAdjustment);
+  $('#briefPhotoLibrary').addEventListener('change', () => { $('#briefPhoto').value = $('#briefPhotoLibrary').value; updateBriefPhotoPreview(); });
+  $('#briefPhoto').addEventListener('change', () => { $('#briefPhotoLibrary').value = $('#briefPhoto').value; updateBriefPhotoPreview(); });
+  $('#briefPhotoUpload').addEventListener('change', async event => {
+    try {
+      await uploadThemePhotos([...event.target.files]);
+      const latest = PHOTO_LIBRARY.at(-1);
+      if (latest) { const option = document.createElement('option'); option.value = latest.name; option.textContent = latest.label; $('#briefPhotoLibrary').append(option); $('#briefPhotoLibrary').value = latest.name; $('#briefPhoto').value = latest.name; updateBriefPhotoPreview(); }
+    } catch (error) { showToast(error.message); }
+    event.target.value = '';
+  });
+  ['briefPhotoZoom','briefPhotoX','briefPhotoY','briefPhotoFit','briefPhotoRatio'].forEach(id => { $(`#${id}`).addEventListener('input', updateBriefPhotoPreview); $(`#${id}`).addEventListener('change', updateBriefPhotoPreview); });
+  $('#briefPhotoReset').addEventListener('click', () => { $('#briefPhotoZoom').value='1'; $('#briefPhotoX').value='50'; $('#briefPhotoY').value='50'; $('#briefPhotoFit').value='cover'; $('#briefPhotoRatio').value='16/9'; updateBriefPhotoPreview(); });
   window.addEventListener('message', event => {
     if (event.source !== window || !event.data?.bdgThemePhotoHelper) return;
     photoServerToken = String(event.data.token || '');
@@ -1423,6 +1440,27 @@ function resetThemePhotoAdjustment() {
   $('#themePhotoFit').value = 'cover'; $('#themePhotoRatio').value = '16/9';
   updateThemePhotoPreview();
 }
+function updateBriefPhotoPreview() {
+  const key = $('#briefPhotoLibrary').value || $('#briefPhoto').value;
+  const url = PHOTO_LIBRARY.find(photo => photo.name === key)?.url || PHOTO_PRESETS[key] || PHOTO_PRESETS.course;
+  const img = $('#briefPhotoPreview'); img.src = url;
+  img.style.objectFit = $('#briefPhotoFit').value;
+  img.style.objectPosition = `${$('#briefPhotoX').value}% ${$('#briefPhotoY').value}%`;
+  img.style.aspectRatio = $('#briefPhotoRatio').value === 'original' ? 'auto' : $('#briefPhotoRatio').value;
+  img.style.transform = `scale(${$('#briefPhotoZoom').value})`;
+}
+function loadBriefPhotoControls(brief = {}) {
+  const select = $('#briefPhotoLibrary');
+  select.replaceChildren();
+  [...photoOptions, ...PHOTO_LIBRARY.map(photo => ({ value: photo.name, label: photo.label, url: photo.url }))].forEach(photo => {
+    const option = document.createElement('option'); option.value = photo.value; option.textContent = photo.label; select.append(option);
+  });
+  select.value = brief.photo || $('#briefPhoto').value || 'course';
+  const a = brief.photoAdjust || {};
+  $('#briefPhotoZoom').value = a.zoom ?? 1; $('#briefPhotoX').value = a.x ?? 50; $('#briefPhotoY').value = a.y ?? 50;
+  $('#briefPhotoFit').value = a.fit || 'cover'; $('#briefPhotoRatio').value = a.ratio || '16/9';
+  updateBriefPhotoPreview();
+}
 function openThemeModal(editId = null) {
   if (document.body.dataset.access !== 'team') return;
   state.editingThemeId = editId;
@@ -1483,9 +1521,11 @@ function openBriefModal(editId = null) {
   state.editingBriefId = editId;
   const form = $('#briefForm');
   form.reset();
+  let editingBrief = null;
   if (editId) {
     const b = briefs.find((x) => x.id === editId);
     if (!b) return;
+    editingBrief = b;
     $('#briefModalTitle').textContent = 'Edit Brief';
     $('#briefName').value = b.title;
     $('#briefCategory').value = b.cat || '';
@@ -1495,7 +1535,7 @@ function openBriefModal(editId = null) {
     $('#briefStatus').value = b.status || 'Draft';
     $('#briefStartMonth').value = clampMonth(b.startMonth);
     $('#briefSpanMonths').value = b.spanMonths || 1;
-    $('#briefPhoto').value = b.photo || 'course';
+    $('#briefPhoto').value = PHOTO_PRESETS[b.photo] ? b.photo : 'course';
     $('#briefConcept').value = b.concept || '';
     $('#briefStoryFocus').value = b.storyFocus || '';
     $('#briefSummary').value = b.summary || '';
@@ -1515,6 +1555,7 @@ function openBriefModal(editId = null) {
     $('#briefStartMonth').value = clampMonth((themes.find((t) => t.id === state.themeId)?.startMonth) || 1);
     $('#briefSpanMonths').value = 1;
   }
+  loadBriefPhotoControls(editingBrief || { photo: $('#briefPhoto').value });
   $('#briefModal').showModal();
 }
 
@@ -2036,7 +2077,8 @@ function initGlobal() {
       status: $('#briefStatus').value,
       startMonth: clampMonth($('#briefStartMonth').value),
       spanMonths: Math.max(1, Math.min(6, Number($('#briefSpanMonths').value) || 1)),
-      photo: $('#briefPhoto').value,
+      photo: $('#briefPhotoLibrary').value || $('#briefPhoto').value,
+      photoAdjust: { fit: $('#briefPhotoFit').value, zoom: Number($('#briefPhotoZoom').value)||1, x: Number($('#briefPhotoX').value), y: Number($('#briefPhotoY').value), ratio: $('#briefPhotoRatio').value },
       concept: $('#briefConcept').value.trim(),
       storyFocus: $('#briefStoryFocus').value.trim(),
       summary: $('#briefSummary').value.trim(),
