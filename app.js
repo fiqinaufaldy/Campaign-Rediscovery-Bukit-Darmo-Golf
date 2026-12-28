@@ -558,6 +558,7 @@ function initAccessGate() {
   $('#backButton').addEventListener('click', () => showAdminPanel(false));
   $('#guestButton').addEventListener('click', () => {
     sheetReady = false;
+    loadFromSheet();
     closeAccessGate('guest');
   });
   $('#accessForm').addEventListener('submit', async (event) => {
