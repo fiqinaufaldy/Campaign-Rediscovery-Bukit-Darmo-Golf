@@ -11,7 +11,7 @@ Glossy, emerald glass campaign workspace for **Rediscover Bukit Darmo Golf 2027*
 
 ## Campaign Content
 
-- **The Rain Story** — Four complete video briefs: *After the Rain*, *While the Rain Falls*, *The Hands Behind the Course*, and *What Happens Beneath the Green?*
+- **The Rain Story** — Five video briefs covering approved light-rain play, wet-weather guidance, course-care staff, drainage, and a safe return after Operations clearance.
 - **March–June themes** — Campaign themes with content briefs and planning details
 - **Campaign photos** — Each content brief uses its assigned BDG photo from the local `assets` folder.
 
