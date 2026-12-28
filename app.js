@@ -806,30 +806,41 @@ function viewCampaigns() {
 
 function viewTheme() {
   const t = themes.find((x) => x.id === state.themeId) || themes[0];
+  const copy = field => campaignCopy(t, field, state.briefLanguage);
   if (!['rain', 'morning', 'perfect', 'green', 'more'].includes(t.id)) {
     return `
       <div class="detailbar">
         <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
-        <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
+        <div class="detail-actions">
+          <div class="brief-language" role="group" aria-label="Campaign description language">
+            <button type="button" data-brief-lang="en" aria-pressed="${state.briefLanguage === 'en'}">EN</button>
+            <button type="button" data-brief-lang="id" aria-pressed="${state.briefLanguage === 'id'}">ID</button>
+          </div>
+          <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
+        </div>
       </div>
       <section class="campaign-empty-panel glass">
         <div class="eyebrow gold">REDISCOVER BUKIT DARMO GOLF · 2027</div>
         <h1>${esc(t.name)}</h1>
-        <p>${esc(t.desc || '')}</p>
+        <p>${esc(copy('desc') || '')}</p>
       </section>
     `;
   }
   const list = getThemeBriefs(t.id);
   const accent = t.accentWord || t.name;
   const rest = t.restWord || '';
-  const overviewParas = Array.isArray(t.overview) ? t.overview : [t.desc];
-  const recs = Array.isArray(t.recommendations) ? t.recommendations : [];
-  const conclusionParas = Array.isArray(t.conclusion) ? t.conclusion : [];
+  const overviewParas = Array.isArray(copy('overview')) ? copy('overview') : [t.desc];
+  const recs = Array.isArray(copy('recommendations')) ? copy('recommendations') : [];
+  const conclusionParas = Array.isArray(copy('conclusion')) ? copy('conclusion') : [];
 
   return `
     <div class="detailbar">
       <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
       <div class="detail-actions">
+        <div class="brief-language" role="group" aria-label="Campaign description language">
+          <button type="button" data-brief-lang="en" aria-pressed="${state.briefLanguage === 'en'}">EN</button>
+          <button type="button" data-brief-lang="id" aria-pressed="${state.briefLanguage === 'id'}">ID</button>
+        </div>
         <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
         <button class="btn secondary sm" type="button" id="editThemeBtn">${icon('edit')} Edit Theme</button>
         <button class="btn gold sm" type="button" id="addBriefBtn">${icon('plus')} Add Brief</button>
@@ -841,7 +852,7 @@ function viewTheme() {
         <div class="eyebrow gold">CAMPAIGN SUMMARY &amp; EXECUTION PLAN</div>
         <h1><em>${esc(accent)}</em>${rest ? ` ${esc(rest)}` : ''}</h1>
         <p class="rain-tagline">${esc(t.tagline || t.desc)}</p>
-        ${t.quote ? `<div class="quote-box">“${esc(t.quote)}”</div>` : ''}
+        ${t.quote ? `<div class="quote-box">“${esc(copy('quote'))}”</div>` : ''}
       </div>
       <div class="photo hero-cover">${photoImg(t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'more' ? 'differentTheme' : t.id === 'green' ? 'finaleTheme' : 'rainStory')}
         <span class="count-pill">${list.length} Content</span>
@@ -855,7 +866,7 @@ function viewTheme() {
         ${t.quote ? `
           <div class="main-message-box">
             <span>Main Campaign Message</span>
-            <p>“${esc(t.quote)}”</p>
+            <p>“${esc(copy('quote'))}”</p>
           </div>
         ` : ''}
       </div>
@@ -863,7 +874,7 @@ function viewTheme() {
       <div class="panel glass">
         <h2 class="section-heading">CONTENT FLOW &amp; PUBLISHING ORDER</h2>
         <div class="flow-sub">Campaign Period: ${esc(t.periodFull || t.period)}</div>
-        ${t.flowIntro ? `<p class="flow-intro">${esc(t.flowIntro)}</p>` : ''}
+        ${t.flowIntro ? `<p class="flow-intro">${esc(state.briefLanguage === 'id' ? 'Urutan berikut membantu menghubungkan cerita tiap konten.' : t.flowIntro)}</p>` : ''}
         ${list.length ? `
           <div class="flow-table-wrap">
             <table class="flow-table">
@@ -879,7 +890,7 @@ function viewTheme() {
                   <tr data-open-brief="${esc(b.id)}">
                     <td><span class="order-chip">${pad2(b.order)}</span></td>
                     <td class="title-cell">${esc(b.title)}</td>
-                    <td>${esc(b.storyFocus || b.concept || b.summary)}</td>
+                    <td>${esc(state.briefLanguage === 'id' ? briefCopy(b, 'summary', 'id') || b.storyFocus : b.storyFocus || b.concept || b.summary)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -909,7 +920,7 @@ function viewTheme() {
               <div class="brief-body">
                 <div class="brief-cat">${esc(b.cat)}</div>
                 <h3>${esc(b.title)}</h3>
-                <p>${esc(b.summary || b.concept)}</p>
+                <p>${esc(briefCopy(b, 'summary', state.briefLanguage) || briefCopy(b, 'concept', state.briefLanguage))}</p>
               </div>
               <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
             </article>
@@ -935,7 +946,7 @@ function viewTheme() {
       <div class="panel glass conclusion-card">
         <h2 class="section-heading">CAMPAIGN CONCLUSION</h2>
         ${conclusionParas.map((p) => `<p>${esc(p)}</p>`).join('')}
-        ${t.quote ? `<div class="quote-box">“${esc(t.quote)}”</div>` : ''}
+        ${t.quote ? `<div class="quote-box">“${esc(copy('quote'))}”</div>` : ''}
       </div>
     </section>
   `;

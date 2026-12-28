@@ -28,6 +28,44 @@ const BDG_BRIEF_ID = {
   'This Is Bukit Darmo Golf': ['Rangkum lapangan, fasilitas, tim, permainan, dan hubungan antargolfer melalui cuplikan terbaik kampanye.', 'Tutup kampanye dengan film yang merangkum identitas BDG.'],
 };
 
+const BDG_CAMPAIGN_ID = {
+  rain: {
+    overview:['The Rain Story adalah rangkaian konten dalam kampanye Rediscover Bukit Darmo Golf 2027 yang menampilkan berbagai sisi BDG selama musim hujan.','Lima film pendek membahas kembali bermain, golf saat hujan ringan, tips praktis, tim perawatan, dan sistem drainase lapangan.'],
+    recommendations:['Rekam lapangan setelah hujan begitu tim operasional memastikan akses aman.','Rekam saat hujan ringan hanya dengan izin dan dalam kondisi bermain yang aman.','Tampilkan pekerjaan pemeliharaan nyata dan konfirmasi detail dengan tim.','Gunakan infrastruktur drainase sebenarnya dan minta tim operasional memeriksa penjelasan.','Jaga konsistensi identitas kampanye di kelima video.'],
+    conclusion:['The Rain Story menampilkan lima sisi BDG saat musim hujan, dari kembali bermain hingga sistem di bawah lapangan.','Bersama-sama, cerita ini memberi golfer sudut pandang baru tentang lapangan dan perawatan di balik setiap putaran.'],
+    quote:'Hujan adalah bagian dari alam. Cara kita mengelolanya membawa perubahan.'
+  },
+  morning: {
+    overview:['Driving Range Experience memperkenalkan BDG sebagai tempat berlatih, belajar, bersosialisasi, dan menikmati golf.','Lima video pendek membahas fasilitas yang diperbarui, berkumpul dengan teman, pengalaman pemula, tips latihan, dan karakter dalam kelompok golf.'],
+    recommendations:['Konfirmasi detail renovasi dan dokumentasi sebelumnya dengan tim operasional.','Koordinasikan perekaman dengan staf range dan hindari mengganggu pengunjung.','Periksa tips bersama instruktur dan ikuti aturan keselamatan range.','Jaga konsistensi identitas dan cerita kampanye.'],
+    conclusion:['Driving range menjadi tempat untuk belajar, berkembang, dan menghabiskan waktu bersama.'],
+    quote:'Sudut pandang baru. Pengalaman golf yang lebih baik.'
+  },
+  perfect: {
+    overview:['Golf Experience merayakan orang-orang, persaingan sehat, dan momen bersama yang membuat satu putaran berkesan.'],
+    recommendations:['Jaga persaingan tetap menyenangkan.','Jelaskan tantangan dengan jelas.','Koordinasikan akses dan keselamatan dengan Golf Operations.'],
+    conclusion:['Satu permainan golf membuka banyak kesempatan untuk terhubung.'],
+    quote:'Satu permainan. Tak terhitung koneksi.'
+  },
+  more: {
+    overview:['The Things That Make Us Different menjelajahi alam, lokasi, lapangan, momen gaya hidup, dan acara yang membentuk karakter Bukit Darmo Golf.'],
+    recommendations:['Verifikasi detail lokasi, lapangan, dan acara dengan tim terkait.','Rekam satwa tanpa mengganggunya.','Koordinasikan akses tamu dan izin perekaman.'],
+    conclusion:['Temukan hal yang membuat Bukit Darmo Golf berbeda.'],
+    quote:'18 hole. Banyak cara menikmati BDG.'
+  },
+  green: {
+    overview:['The Finale menutup Rediscover Bukit Darmo Golf 2027 dengan merangkum pengalaman, cerita, dan nilai yang membentuk BDG.','Lima video bergerak dari perjalanan seorang golfer menuju daya tarik golf, hubungan antarmanusia, alasan untuk kembali, dan film penutup merek.'],
+    recommendations:['Jaga kesinambungan perjalanan golfer dari registrasi hingga makan setelah bermain.','Gunakan presenter dan grafis pixel art yang konsisten untuk Why We Keep Coming Back.','Utamakan momen alami dan testimoni golfer.','Kumpulkan cuplikan dari semua tema untuk film penutup.','Verifikasi fasilitas, dapatkan izin peserta, dan koordinasikan dengan Golf Operations.'],
+    conclusion:['The Finale merangkum pengalaman, emosi, dan cerita yang membuat Bukit Darmo Golf layak ditemukan kembali.','18 hole, tak terhitung cerita. Setiap pengalaman punya kisah.'],
+    quote:'18 hole, tak terhitung cerita.'
+  }
+};
+
+function campaignCopy(theme, field, language) {
+  if (language !== 'id') return theme[field];
+  return theme.translations?.id?.[field] ?? BDG_CAMPAIGN_ID[theme.id]?.[field] ?? theme[field];
+}
+
 function briefCopy(brief, field, language) {
   if (language !== 'id') return brief[field];
   const custom = brief.translations?.id?.[field];
