@@ -2693,3 +2693,19 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   .plan-grid .published-cell::before { content:"Published"; color:#ead59d; font-size:10px; }
   .plan-grid .gantt-row::before { grid-column:2/-1; }
 }
+
+.plan-grid .gantt-label small {
+  display:flex; flex-wrap:nowrap; align-items:center; gap:8px;
+}
+.plan-grid .gantt-label small > span:last-child {
+  white-space:nowrap; flex-shrink:0;
+}
+.plan-grid .timeline-pillar {
+  white-space:nowrap; padding:4px 7px; font-size:10px;
+}
+.plan-grid .gantt-label { min-width:0; }
+@media(max-width:900px) {
+  .plan-grid .gantt-item { padding-right:36px; }
+  .plan-grid .published-cell { padding:3px; }
+  .plan-grid .published-cell::before { content:none; }
+}

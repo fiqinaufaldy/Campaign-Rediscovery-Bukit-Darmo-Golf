@@ -1087,7 +1087,7 @@ function viewPlan() {
             <div class="gantt-header">
               <div class="col-name">Sequence (drag to reorder)</div>
               ${MONTHS.map((m) => `<div>${m}</div>`).join('')}
-              <div class="published-heading">Published</div>
+              <div class="published-heading" aria-hidden="true"></div>
             </div>
 
             <div class="gantt-rows" id="ganttRows">
