@@ -3,7 +3,7 @@
 const BDG_BRIEF_ID = {
   'Back to the Course': ['Ikuti sekelompok pegolf di Bukit Darmo Golf saat menunggu hujan reda. Tangkap kegembiraan mereka ketika Golf Operations mengizinkan permainan berlanjut.', 'Bangkitkan antusiasme penonton untuk kembali menikmati lapangan yang terasa segar setelah hujan.'],
   'While the Rain Falls': ['Jelajahi sisi tenang golf di Bukit Darmo Golf melalui bunyi gerimis di payung, langkah kaki di fairway, dan suara putt saat bermain dalam gerimis ringan. Permainan dan perekaman harus mendapat persetujuan Golf Operations.', 'Tampilkan keindahan tenang pengalaman bermain golf di Bukit Darmo Golf saat gerimis ringan, setelah Golf Operations memastikan kondisi aman.'],
-  "Don't Let the Rain Ruin Your Game": ['Bagikan empat kiat praktis untuk menyiapkan perlengkapan, menjaga grip tetap kering, memeriksa pijakan, dan menentukan pukulan saat lapangan basah.', 'Bekali pegolf dengan langkah praktis yang bisa diterapkan saat lapangan basah dan kondisi aman untuk bermain.'],
+  "Don't Let the Rain Ruin Your Game": ['Bagikan empat kiat praktis untuk putaran golf yang aman saat gerimis: siapkan perlengkapan, jaga grip tetap kering, periksa pijakan, dan sesuaikan pilihan stik dengan jarak gulir bola di rumput basah. Permainan dan perekaman hanya dilakukan setelah Golf Operations memastikan kondisi aman.', 'Berikan panduan praktis yang telah diverifikasi pegolf profesional untuk bermain aman saat gerimis, setelah Golf Operations menyetujui permainan dan perekaman.'],
   'The Hands Behind the Course': ['Ikuti seorang anggota tim perawatan Bukit Darmo Golf saat memeriksa dan merawat lapangan setelah hujan. Perlihatkan bagian dari pekerjaannya yang jarang dilihat pegolf.', 'Ajak penonton menghargai orang-orang yang setiap hari merawat lapangan agar pegolf dapat menikmati permainan di Bukit Darmo Golf.'],
   'Where Does the Rain Go?': ['Ikuti perjalanan air hujan dari permukaan lapangan melalui sistem drainase Bukit Darmo Golf dengan rekaman lokasi, ilustrasi sederhana, dan penjelasan tim Golf Operations.', 'Bantu penonton memahami cara Bukit Darmo Golf mengelola air hujan dan mengapa drainase penting bagi perawatan lapangan.'],
   'A Fresh Look for Your Next Practice': ['Perkenalkan fasilitas latihan yang diperbarui, termasuk area rumput dan karpet Sultan. Gunakan perbandingan sebelum dan sesudah jika tersedia.', 'Tampilkan peningkatan fasilitas untuk pengalaman latihan berikutnya.'],
@@ -133,13 +133,13 @@ const BDG_BRIEF_DETAILS = {
     concept: 'Kiat dan Strategi Bermain Golf di Lapangan Basah',
     hook: 'Fairway basah, grip licin, dan pukulan sulit diprediksi. Apa yang perlu kamu ubah?',
     key: 'Saat kondisi lapangan berubah, sesuaikan persiapan dan pilihan pukulanmu.',
-    ost: '4 Kiat Bermain Golf di Lapangan Basah.',
+    ost: 'Bermain Cerdas di Kondisi Basah.',
     cta: 'Simpan Kiat Ini untuk Putaran Berikutnya.',
     focus: [
-      ['Perhitungkan Jarak Pukulan', 'Tandai titik jatuh dan titik berhenti bola. Minta pegolf profesional menjelaskan pengaruh jarak gulir terhadap pilihan stik untuk pukulan ini.'],
-      ['Jaga Grip Tetap Kering', 'Tunjukkan cara mengeringkan grip, menyimpan handuk cadangan, dan menggunakan sarung tangan khusus hujan.'],
-      ['Periksa Pijakan', 'Minta pegolf profesional memperagakan cara memastikan pijakan stabil sebelum mengayun.'],
-      ['Siapkan Perlengkapan', 'Susun handuk, sarung tangan hujan, payung, dan pelindung tas tahan air. Tunjukkan tempat menyimpannya di tas golf.'],
+      ['Siapkan Perlengkapan Utama', 'Sebelum bermain, siapkan handuk cadangan, sarung tangan hujan, payung, dan pelindung tas tahan air. Tunjukkan cara menyimpan tiap barang agar mudah dijangkau.'],
+      ['Jaga Grip Tetap Kering', 'Tunjukkan pegolf mengeringkan grip sebelum memukul dan memakai sarung tangan hujan bila diperlukan.'],
+      ['Periksa Kestabilan Pijakan', 'Minta pegolf profesional memperagakan posisi yang seimbang dan cara memeriksa pijakan sebelum memukul. Gunakan area latihan yang disetujui dan jangan membuat adegan terpeleset.'],
+      ['Sesuaikan Jarak Pukulan', 'Tandai titik jatuh dan titik berhenti bola, lalu minta pegolf profesional menjelaskan pengaruh lie aktual dan jarak gulir di rumput basah terhadap pilihan stik. Batasi penjelasan pada kondisi pukulan yang diperagakan.'],
     ],
     visual: [
       'Beri nomor dan judul singkat saat setiap peragaan dimulai.',
