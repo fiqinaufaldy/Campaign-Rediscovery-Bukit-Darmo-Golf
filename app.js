@@ -367,7 +367,7 @@ function pillarMap(rows) {
   return new Map(rows.map(b => [String(b.id), String(b.pillar || '').trim()]));
 }
 
-const THEME_SYNC_FIELDS = ['id', 'name', 'accentWord', 'restWord', 'period', 'periodFull', 'startMonth', 'spanMonths', 'desc', 'tagline', 'quote', 'photo', 'overview', 'flowIntro', 'recommendations', 'conclusion', 'translations'];
+const THEME_SYNC_FIELDS = ['id', 'name', 'accentWord', 'restWord', 'period', 'periodFull', 'startMonth', 'spanMonths', 'desc', 'tagline', 'quote', 'photo', 'photoAdjust', 'overview', 'flowIntro', 'recommendations', 'conclusion', 'translations'];
 const themeSnapshot = theme => JSON.stringify(THEME_SYNC_FIELDS.map(field => {
   const value = theme?.[field];
   return field === 'translations' && (!value || typeof value !== 'object') ? null : (value ?? null);
@@ -588,9 +588,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
 const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const photoImg = (key) => `<img class="photo-image photo-${esc(key)}" src="${esc(PHOTO_PRESETS[key] || PHOTO_PRESETS.rainStory)}" alt="Bukit Darmo Golf" loading="lazy">`;
 const THEME_PHOTO_DEFAULTS = { rain: 'rainStory', morning: 'rangeTheme', perfect: 'golfExperience', more: 'differentTheme', green: 'finaleTheme' };
-const themePhotoKey = theme => PHOTO_PRESETS[theme?.photo] ? theme.photo : (THEME_PHOTO_DEFAULTS[theme?.id] || 'rainStory');
+const themePhotoKey = theme => theme?.photo || THEME_PHOTO_DEFAULTS[theme?.id] || 'rainStory';
 function themePhotoSource(theme) {
-  if (PHOTO_PRESETS[theme?.photo]) return PHOTO_PRESETS[theme.photo];
+  if (PHOTO_PRESETS[themePhotoKey(theme)]) return PHOTO_PRESETS[themePhotoKey(theme)];
   if (theme?.photo && /^[a-f0-9-]+\.(jpg|png|webp|gif|avif)$/.test(theme.photo)) return `http://127.0.0.1:4179/photo/${encodeURIComponent(theme.photo)}`;
   return PHOTO_PRESETS[themePhotoKey(theme)];
 }

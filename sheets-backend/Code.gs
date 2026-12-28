@@ -1,6 +1,6 @@
 /** BDG campaign bridge: baca/simpan data. PIN dicek di website (access-config.js). */
 const TAB_COLUMNS = {
-  Themes: ['id','name','accentWord','restWord','period','periodFull','startMonth','spanMonths','desc','tagline','quote','photo','overview','flowIntro','recommendations','conclusion','translations'],
+  Themes: ['id','name','accentWord','restWord','period','periodFull','startMonth','spanMonths','desc','tagline','quote','photo','photoAdjust','overview','flowIntro','recommendations','conclusion','translations'],
   Briefs: ['id','themeId','order','title','cat','duration','status','startMonth','spanMonths','storyFocus','summary','concept','hook','key','objective','ost','cta','focus','visual','safety','photo','pillar'],
   Milestones: ['id','label','done'],
 };
