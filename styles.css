@@ -1339,7 +1339,7 @@ body {
   border: 1px solid rgba(215, 232, 220, 0.16);
 }
 .focus-item .n {
-  font: 500 22px/1 var(--font-serif);
+  font: 600 22px/1 var(--font-sans);
   color: var(--gold-champagne);
   flex-shrink: 0;
 }

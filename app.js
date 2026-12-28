@@ -1032,7 +1032,7 @@ function viewBrief() {
     <section class="content-hero glass">
       <div>
         <div class="pills">
-          <span class="pill gold">ORDER ${pad2(b.order)}</span>
+          <span class="pill gold">CONTENT ${pad2(b.order)}</span>
           <span class="pill">${esc(b.cat)}</span>
           <span class="pill">${esc(b.duration)}</span>
           <span class="pill ${statusClass}">${esc(b.status || 'Draft')}</span>
