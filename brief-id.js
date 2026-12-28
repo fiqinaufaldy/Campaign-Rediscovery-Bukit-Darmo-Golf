@@ -1,11 +1,11 @@
 // Indonesian copy keyed by title, so it remains available when Sheet IDs change.
 // Custom briefs can supply an optional translations.id object with the same fields.
 const BDG_BRIEF_ID = {
-  'Back to the Course': ['Ikuti kondisi lapangan dari hujan yang reda, pemeriksaan Golf Operations, hingga izin resmi sebelum golfer kembali bermain.', 'Tampilkan tahapan nyata dari pemeriksaan pascahujan sampai lapangan dinyatakan aman untuk bermain.'],
-  'While the Rain Falls': ['Tampilkan pengalaman golfer di lapangan saat hujan ringan yang disetujui dan kondisi dipastikan aman oleh Golf Operations.', 'Tampilkan suasana bermain saat hujan ringan tanpa memberi kesan bahwa bermain saat cuaca berbahaya diperbolehkan.'],
-  "Don't Let the Rain Ruin Your Game": ['Seorang profesional golf menunjukkan persiapan di kondisi basah: menjaga grip tetap kering, melindungi perlengkapan, memeriksa pijakan, dan menyesuaikan ekspektasi. Tips berlaku hanya saat Operations menyatakan kondisi aman.', 'Ajarkan persiapan perlengkapan dan penyesuaian bermain yang praktis untuk kondisi basah yang telah disetujui.'],
-  'The Hands Behind the Course': ['Ikuti seorang anggota tim perawatan saat melakukan pemeriksaan dan pekerjaan nyata setelah hujan, lalu jelaskan perannya dalam menjaga kondisi lapangan.', 'Kenalkan staf dan tugas nyata yang dilakukan tim selama atau setelah hujan.'],
-  'Where Does the Rain Go?': ['Telusuri jalur air hujan melalui infrastruktur drainase lapangan yang sebenarnya. Minta Operations menjelaskan fungsi dan batas sistem secara akurat.', 'Jelaskan jalur drainase yang nyata dan perannya dalam mengelola air hujan berdasarkan informasi terverifikasi.'],
+  'Back to the Course': ['Ikuti sekelompok pegolf di Bukit Darmo Golf saat menunggu hujan reda. Tangkap kegembiraan mereka ketika Golf Operations mengizinkan permainan berlanjut.', 'Bangkitkan antusiasme penonton untuk kembali menikmati lapangan yang terasa segar setelah hujan.'],
+  'While the Rain Falls': ['Nikmati sisi tenang Bukit Darmo Golf lewat suara gerimis di payung, langkah kaki di rumput, dan bola yang masuk ke lubang saat Golf Operations mengizinkan permainan.', 'Ajak penonton mendengar dan merasakan suasana bermain golf di tengah gerimis ketika kondisi aman.'],
+  "Don't Let the Rain Ruin Your Game": ['Bagikan empat kiat praktis untuk menyiapkan perlengkapan, menjaga grip tetap kering, memeriksa pijakan, dan menentukan pukulan saat lapangan basah.', 'Bekali pegolf dengan langkah praktis yang bisa diterapkan saat lapangan basah dan kondisi aman untuk bermain.'],
+  'The Hands Behind the Course': ['Ikuti seorang anggota tim perawatan Bukit Darmo Golf saat memeriksa dan merawat lapangan setelah hujan. Perlihatkan bagian dari pekerjaannya yang jarang dilihat pegolf.', 'Ajak penonton menghargai orang-orang yang setiap hari merawat lapangan agar pegolf dapat menikmati permainan di Bukit Darmo Golf.'],
+  'Where Does the Rain Go?': ['Ikuti perjalanan air hujan dari permukaan lapangan melalui sistem drainase Bukit Darmo Golf dengan rekaman lokasi, ilustrasi sederhana, dan penjelasan tim Golf Operations.', 'Bantu penonton memahami cara Bukit Darmo Golf mengelola air hujan dan mengapa drainase penting bagi perawatan lapangan.'],
   'A Fresh Look for Your Next Practice': ['Perkenalkan fasilitas latihan yang diperbarui, termasuk area rumput dan karpet Sultan. Gunakan perbandingan sebelum dan sesudah jika tersedia.', 'Tampilkan peningkatan fasilitas untuk pengalaman latihan berikutnya.'],
   'Your Next Golf Hangout': ['Tampilkan driving range sebagai tempat teman berlatih, saling menyemangati, dan menghabiskan waktu bersama.', 'Perkenalkan driving range sebagai tempat berkumpul yang ramah.'],
   'Every Golfer Starts Somewhere': ['Ikuti pemula mengenal perlengkapan, mencoba ayunan pertama, dan menikmati golf.', 'Bantu pemula merasa nyaman saat mulai berlatih.'],
@@ -30,8 +30,8 @@ const BDG_BRIEF_ID = {
 
 const BDG_CAMPAIGN_ID = {
   rain: {
-    overview:['The Rain Story adalah rangkaian konten dalam kampanye Rediscover Bukit Darmo Golf 2027 yang menampilkan berbagai sisi BDG selama musim hujan.','Lima film pendek membahas pengalaman bermain saat hujan ringan yang disetujui, panduan praktis, tim perawatan, sistem drainase, serta kembali bermain setelah Golf Operations memberi izin.'],
-    flowIntro:'Urutan yang disarankan dimulai dari pengalaman bermain saat hujan ringan yang telah disetujui, lalu panduan praktis, tim perawatan, sistem drainase, dan ditutup dengan kembali bermain setelah Golf Operations memberi izin. Setiap film menawarkan sudut pandang berbeda; semua kegiatan bermain dan perekaman tetap harus disetujui Operations dan berlangsung dalam kondisi aman.',
+    overview:['The Rain Story adalah rangkaian konten dalam kampanye Rediscover Bukit Darmo Golf 2027 yang menampilkan berbagai sisi BDG selama musim hujan.','Lima film pendek mengajak penonton mengikuti pegolf yang kembali bermain, menikmati suasana gerimis, mempelajari kiat bermain di lapangan basah, mengenal tim perawatan, dan menelusuri perjalanan air hujan di BDG.'],
+    flowIntro:'Seri ini dibuka dengan kembalinya pegolf ke lapangan setelah hujan. Setelah menikmati suara gerimis dan mempelajari kiat bermain di lapangan basah, kita berkenalan dengan tim perawatan dan mengikuti perjalanan air hujan.',
     recommendations:['Rekam aktivitas saat atau setelah hujan hanya dengan izin Operations; segera hentikan permainan dan perekaman di area terbuka saat alarm berbunyi atau kondisi tidak aman.','Lanjutkan perekaman golf setelah hujan hanya setelah Operations memeriksa dan resmi menyatakan lapangan aman.','Tampilkan pekerjaan perawatan yang benar-benar dilakukan dan konfirmasikan detailnya dengan tim.','Gunakan infrastruktur drainase yang nyata dan dapat diakses; minta Operations memeriksa penjelasan, jalur, atau ilustrasi.','Jaga konsistensi identitas kampanye di kelima video.'],
     conclusion:['The Rain Story menampilkan lima sisi BDG saat musim hujan, dari kembali bermain hingga sistem di bawah lapangan.','Bersama-sama, cerita ini memberi golfer sudut pandang baru tentang lapangan dan perawatan di balik setiap putaran.'],
     quote:'Hujan adalah bagian dari alam. Cara kita mengelolanya membawa perubahan.'
@@ -85,70 +85,114 @@ function hasBriefTranslation(brief, field) {
 
 const BDG_BRIEF_DETAILS = {
   'Back to the Course': {
-    concept:'Kembali Bermain dengan Aman Setelah Hujan',
-    hook:'Hujan sudah reda—apakah lapangan sudah dinyatakan aman?',
-    key:'Permainan baru berlanjut setelah Golf Operations memastikan lapangan aman.',
-    ost:'Setelah Hujan. Setelah Izin Resmi.',
-    cta:'Setelah Operations memberi izin, saatnya kembali bermain.',
-    focus:[
-      ['Hujan Mulai Reda','Tampilkan perubahan cuaca dari tempat berlindung; jangan merekam di area terbuka saat peringatan aktif.'],
-      ['Operations Memeriksa Lapangan','Rekam pemeriksaan pascahujan yang benar-benar dilakukan serta kondisi lapangan.'],
-      ['Izin Resmi','Tampilkan persetujuan bermain hanya setelah Operations menyelesaikan pemeriksaan.'],
-      ['Nikmati Setiap Momen','Golfer menikmati putaran bersama. Tutup dengan pemandangan lapangan.']
+    concept: 'Melanjutkan Permainan Setelah Hujan',
+    hook: 'Masih ingat rasanya mengayun stik pertama kali setelah hujan?',
+    key: 'Fairway yang segar, udara yang lebih sejuk, dan serunya melanjutkan permainan yang sempat tertunda.',
+    ost: 'Hujan Reda, Permainan Berlanjut.',
+    cta: 'Temukan Kembali Serunya Bermain di Bukit Darmo Golf.',
+    focus: [
+      ['Menunggu Hujan Reda', 'Dari tempat berteduh, ambil gambar para pegolf yang memandangi sisa tetes hujan di balik deretan tas golf.'],
+      ['Izin Kembali Bermain', 'Tampilkan pemeriksaan lapangan dan momen saat Golf Operations memberi izin kepada para pegolf untuk kembali bermain.'],
+      ['Ayunan Pertama', 'Ikuti pegolf yang sama kembali ke bolanya. Tahan gambar saat ia mengayun dan biarkan suara pukulan terdengar jelas.'],
+      ['Melanjutkan Permainan', 'Tangkap senyum antarteman, lalu tarik kamera menjauh untuk memperlihatkan hamparan fairway sehabis hujan.'],
     ],
-    visual:[
-      'Bangun urutan visual yang jelas dari suasana hujan di tempat aman menuju pemeriksaan, izin, lalu permainan.',
-      'Utamakan aktivitas Operations dan momen golfer yang nyata; jangan merekayasa pemeriksaan atau izin.',
-      'Gabungkan gambar lebar, tracking, dan detail dengan suara lapangan alami; naikkan musik secara halus setelah izin diberikan.'
+    visual: [
+      'Buka dengan suara hujan di atap dan tatapan antarpemain yang menunggu.',
+      'Gunakan suara pukulan pertama sebagai tanda peralihan ke gambar yang lebih cerah dan tempo yang lebih cepat.',
+      'Padukan ekspresi para pegolf dari dekat dengan gambar lebar fairway yang sama di BDG.',
     ],
-    safety:[
-      'Hentikan permainan dan perekaman di area terbuka segera saat alarm cuaca berbunyi, lalu menuju tempat berlindung.',
-      'Lanjutkan pengambilan gambar golf hanya setelah Operations memeriksa dan resmi menyatakan lapangan aman. Hujan yang berhenti saja bukan tanda aman.'
-    ]
+    safety: [
+      'Saat alarm cuaca berbunyi, hentikan permainan dan perekaman di area terbuka. Rekam suasana menunggu hanya dari tempat berlindung.',
+      'Tampilkan izin resmi dari Golf Operations setelah pemeriksaan. Lanjutkan permainan dan perekaman di lapangan hanya setelah mendapat izin.',
+    ],
   },
   'While the Rain Falls': {
-    concept:'Pengalaman Golf dalam Hujan Ringan yang Aman',
-    hook:'Seperti apa rasanya bermain saat hujan ringan dan kondisi aman?',
-    key:'Hujan ringan dapat mengubah suasana; keputusan bermain tetap bergantung pada izin Operations dan kondisi aman.',
-    ost:'Suasana Berbeda. Hanya Saat Kondisi Aman.',
-    cta:'Lihat sisi berbeda lapangan saat kondisi memungkinkan.',
-    focus:[
-      ['Lapangan dalam Hujan Ringan','Bangun suasana dari lokasi yang aman dan telah disetujui.'],
-      ['Pengalaman Golfer','Tampilkan golfer berjalan dan bersiap dengan perlengkapan hujan yang sesuai.'],
-      ['Satu Pukulan dalam Momen','Rekam sedikit aktivitas golf nyata hanya saat Operations mengizinkan permainan.'],
-      ['Putaran Bersama','Tutup dengan momen santai atau jeda bersama di tempat berlindung.']
+    concept: 'Indahnya Bermain Golf di Tengah Gerimis',
+    hook: 'Seperti apa suara permainan golf saat gerimis?',
+    key: 'Gerimis mengubah irama permainan.',
+    ost: 'Irama Berbeda. Cinta yang Sama pada Golf.',
+    cta: 'Suara apa yang paling kamu suka di lapangan golf?',
+    focus: [
+      ['Gerimis di Payung', 'Buka dengan gambar payung dari dekat. Biarkan suara tetesan pertama terdengar jelas.'],
+      ['Langkah di Fairway', 'Ikuti dua pegolf yang berjalan bersama, lalu sorot sepatu mereka saat menyentuh rumput.'],
+      ['Bola Bergulir', 'Rekam suara putter menyentuh bola, bola bergulir, lalu jatuh ke dalam lubang.'],
+      ['Momen Bersama', 'Tahan gambar saat kedua pegolf tertawa kecil dan suara gerimis kembali terdengar.'],
     ],
-    visual:['Rekam hujan ringan atau gerimis hanya setelah Golf Operations menyetujui kondisi; golfer tetap menjadi fokus.','Gunakan gambar lebar, tracking, dan close-up tanpa merekayasa permainan yang tidak aman.','Pertahankan suara hujan dan suasana lapangan yang alami dengan tempo santai.'],
-    safety:['Rekam hanya dengan persetujuan Golf Operations; hentikan segera jika kondisi berubah atau ada peringatan.','Jangan bermain atau merekam saat ada petir, badai, angin kencang, genangan berbahaya, atau kondisi tidak aman.']
+    visual: [
+      'Rekam setiap bunyi secara terpisah di lokasi. Sesuaikan pergantian gambar dengan bunyi yang muncul.',
+      'Utamakan suara gerimis dan interaksi pegolf. Beri jeda agar suara pukulan putt terdengar jelas.',
+      'Gunakan warna hijau lembut, detail dari dekat, dan satu gambar lebar yang memperlihatkan Bukit Darmo Golf.',
+    ],
+    safety: [
+      'Rekam hanya saat gerimis ringan dan Golf Operations telah mengizinkan permainan sekaligus pengambilan gambar.',
+      'Segera berhenti dan berlindung jika ada peringatan atau kondisi berbahaya, termasuk petir, angin kencang, atau genangan yang membahayakan.',
+    ],
   },
   "Don't Let the Rain Ruin Your Game": {
-    concept:'Bersiap Menghadapi Kondisi Basah dengan Bertanggung Jawab',
-    hook:'Hujan mengubah pukulan sebelum kamu mengayun. Apa yang perlu disesuaikan?',
-    key:'Persiapan membantu golfer beradaptasi, tetapi keselamatan menentukan apakah permainan berlanjut.',
-    ost:'Bersiap untuk Kondisi Basah. Bermain Hanya Saat Aman.',
-    cta:'Gunakan tips ini untuk putaran berikutnya yang aman.',
-    focus:[['Jaga Grip Tetap Kering','Tunjukkan handuk dan sarung tangan hujan, termasuk kapan harus mengeringkan atau menggantinya.'],['Lindungi Perlengkapan','Tampilkan payung, handuk, dan pelindung stik atau tas yang tahan air.'],['Sesuaikan dengan Turf Basah','Minta profesional golf menjelaskan pijakan dan pilihan stik tanpa mendorong pukulan berisiko.'],['Periksa Kondisi Dahulu','Ingatkan penonton untuk mengikuti arahan Operations dan berhenti saat kondisi tidak aman.']],
-    visual:['Gunakan profesional golf untuk demonstrasi singkat dan teks layar yang jelas.','Padukan detail perlengkapan dengan contoh teknik yang aman dan terkendali.','Buat setiap tips ringkas dan pisahkan panduan keselamatan dari klaim performa.'],
-    safety:['Minta profesional golf memeriksa semua tips perlengkapan dan permainan.','Demonstrasikan hanya dalam kondisi aman yang disetujui; jangan menyarankan bermain saat ada alarm, petir, atau cuaca berbahaya.']
+    concept: 'Kiat dan Strategi Bermain Golf di Lapangan Basah',
+    hook: 'Fairway basah, grip licin, dan pukulan sulit diprediksi. Apa yang perlu kamu ubah?',
+    key: 'Saat kondisi lapangan berubah, sesuaikan persiapan dan pilihan pukulanmu.',
+    ost: '4 Kiat Bermain Golf di Lapangan Basah.',
+    cta: 'Simpan Kiat Ini untuk Putaran Berikutnya.',
+    focus: [
+      ['Perhitungkan Jarak Pukulan', 'Tandai titik jatuh dan titik berhenti bola. Minta pegolf profesional menjelaskan pengaruh jarak gulir terhadap pilihan stik untuk pukulan ini.'],
+      ['Jaga Grip Tetap Kering', 'Tunjukkan cara mengeringkan grip, menyimpan handuk cadangan, dan menggunakan sarung tangan khusus hujan.'],
+      ['Periksa Pijakan', 'Minta pegolf profesional memperagakan cara memastikan pijakan stabil sebelum mengayun.'],
+      ['Siapkan Perlengkapan', 'Susun handuk, sarung tangan hujan, payung, dan pelindung tas tahan air. Tunjukkan tempat menyimpannya di tas golf.'],
+    ],
+    visual: [
+      'Beri nomor dan judul singkat saat setiap peragaan dimulai.',
+      'Gunakan dua penanda untuk titik jatuh dan titik berhenti bola, lalu tampilkan penjelasan pegolf profesional.',
+      'Tutup dengan daftar empat kiat yang mudah dibaca saat penonton menjeda video.',
+    ],
+    safety: [
+      'Minta pegolf profesional memeriksa setiap kiat dan memperagakan pukulan di area latihan yang telah disetujui.',
+      'Ikuti arahan Golf Operations. Berhenti saat ada peringatan atau cuaca berbahaya. Jangan merekayasa adegan terpeleset atau ayunan berisiko.',
+    ],
   },
   'The Hands Behind the Course': {
-    concept:'Orang dan Pekerjaan di Balik Perawatan Lapangan',
-    hook:'Saat hujan berhenti, siapa yang memeriksa lapangan?',
-    key:'Di balik setiap putaran ada orang-orang yang merawat lapangan.',
-    ost:'Orang di Balik Setiap Putaran.',
-    cta:'Kenali tim di balik lapangan.',
-    focus:[['Kenali Anggota Tim','Perkenalkan staf nyata dan perannya dalam merawat lapangan.'],['Pemeriksaan Setelah Hujan','Tampilkan hanya pemeriksaan yang benar-benar dilakukan tim.'],['Perawatan dalam Aksi','Rekam pekerjaan nyata dan penjelasan singkat dengan kata-kata staf sendiri.'],['Dampaknya bagi Lapangan','Tutup dengan konteks terverifikasi tentang peran tim dan visual lapangan.']],
-    visual:['Bangun cerita singkat tentang satu anggota tim, bukan sekadar montase pekerjaan umum.','Gunakan audio wawancara alami, aktivitas nyata, serta gambar lebar, medium, dan detail.','Pasangkan penjelasan dengan pekerjaan yang dibahas; jaga gaya dokumenter tetap hormat dan membumi.'],
-    safety:['Tampilkan hanya pekerjaan yang benar-benar dilakukan tim dan telah disetujui untuk direkam.','Periksa penjelasan tentang inspeksi, kondisi lapangan, atau drainase bersama Operations sebelum publikasi.']
+    concept: 'Tim yang Menjaga Kesiapan Lapangan',
+    hook: 'Sebelum kamu kembali ke fairway, siapa yang sudah lebih dulu ada di sana?',
+    key: 'Di balik setiap putaran, ada tim yang memperhatikan setiap detail lapangan.',
+    ost: 'Sebelum Ayunan Pertamamu, Mereka Sudah Bekerja.',
+    cta: 'Kenali Tim di Balik Setiap Putaranmu.',
+    focus: [
+      ['Berkenalan dengan Petugas', 'Perkenalkan nama dan peran seorang anggota tim perawatan BDG saat ia bersiap memeriksa lapangan.'],
+      ['Pemeriksaan Pertama', 'Tanyakan apa yang pertama kali ia periksa setelah hujan. Sorot bagian lapangan yang ia tunjuk.'],
+      ['Detail yang Jarang Terlihat', 'Rekam tangannya saat bekerja sambil ia menjelaskan mengapa hal kecil itu penting bagi pegolf.'],
+      ['Dari Sudut Pandangnya', 'Tampilkan kembali bagian fairway yang sama dalam gambar lebar saat ia beranjak ke lokasi berikutnya.'],
+    ],
+    visual: [
+      'Buka dengan tangan yang sedang bekerja, lalu tampilkan wajah dan nama petugas.',
+      'Pilih satu jawaban wawancara singkat dan padukan dengan gambar pekerjaannya agar cerita muat dalam 20–30 detik.',
+      'Jaga agar suara petugas dan peralatannya terdengar jelas. Tutup dengan pemandangan lapangan dari sudut pandangnya.',
+    ],
+    safety: [
+      'Minta izin petugas untuk merekam dirinya dan pekerjaannya. Ikuti arahan tim terkait akses setelah hujan.',
+      'Tampilkan pekerjaan yang benar-benar dilakukan dan konfirmasikan penjelasannya dengan Golf Operations sebelum publikasi.',
+    ],
   },
   'Where Does the Rain Go?': {
-    concept:'Ke Mana Air Hujan Mengalir?',
-    hook:'Pernah bertanya ke mana air hujan mengalir?',
-    key:'Infrastruktur drainase yang terverifikasi membantu mengalirkan air; fungsi dan batasnya perlu dijelaskan secara akurat.',
-    ost:'Teknologi yang Tidak Selalu Terlihat.',
-    cta:'Kenali sistem drainase di Bukit Darmo Golf.',
-    focus:[['Hujan di Lapangan','Buka dengan pemandangan hujan atau kondisi lapangan setelah hujan dari lokasi yang aman.'],['Telusuri Jalurnya','Tampilkan saluran, inlet, atau outlet nyata yang dapat diakses dan telah diverifikasi Operations.'],['Ikuti Aliran Air','Rekam aliran air yang nyata atau gunakan ilustrasi akurat dengan label yang jelas.'],['Fungsi Sistem','Minta Operations menjelaskan peran dan batas sistem; hindari klaim kapasitas atau waktu pemulihan.']],
-    visual:['Padukan rekaman infrastruktur sebenarnya dengan ilustrasi teknis sederhana yang akurat.','Jadikan jalur drainase fokus utama dan gunakan narasi dokumenter yang mudah dipahami.','Gabungkan gambar lebar, detail, dan visual penjelas yang sudah diverifikasi.'],
-    safety:['Operations harus memeriksa semua informasi sistem sebelum pengambilan gambar dan publikasi.','Ilustrasi harus menggambarkan infrastruktur BDG yang sebenarnya secara akurat.','Jangan memasuki saluran atau area terbatas, dan jangan membuat klaim yang belum diverifikasi tentang kapasitas drainase atau waktu pemulihan.']
-  }
+    concept: 'Menelusuri Perjalanan Air Hujan',
+    hook: 'Saat hujan turun di lapangan golf, ke mana semua air itu mengalir?',
+    key: 'Apa yang terjadi di bawah permukaan ikut menentukan bagaimana lapangan di atasnya dirawat.',
+    ost: 'Ikuti Perjalanan Air Hujan.',
+    cta: 'Apa Lagi yang Ingin Kamu Ketahui tentang Lapangan Kami?',
+    focus: [
+      ['Saat Hujan Turun', 'Buka dengan tetesan air yang jatuh di satu area rumput yang mudah dikenali di Bukit Darmo Golf.'],
+      ['Jalur Masuk Air', 'Ikuti aliran air menuju titik drainase yang ditunjukkan Golf Operations. Perlihatkan letaknya terhadap area rumput tadi.'],
+      ['Ikuti Alirannya', 'Telusuri jalurnya dengan rekaman asli dan gunakan ilustrasi berlabel untuk bagian yang tidak terlihat.'],
+      ['Tujuan Akhir Air', 'Tampilkan atau beri label pada tujuan akhir yang sudah dikonfirmasi. Minta tim menjelaskan manfaat jalur itu bagi perawatan lapangan.'],
+    ],
+    visual: [
+      'Ikuti satu jalur agar penonton bisa menghubungkan lokasi yang satu dengan lokasi berikutnya.',
+      'Cocokkan garis aliran pada ilustrasi dengan penanda lokasi dalam rekaman. Beri label pada titik masuk dan tujuan akhir.',
+      'Gunakan penjelasan sederhana dari tim Golf Operations. Kembali ke gambar pembuka saat narasi berakhir.',
+    ],
+    safety: [
+      'Konfirmasikan jalur air, tujuan akhir, dan ilustrasi dengan Golf Operations sebelum publikasi.',
+      'Rekam hanya dari lokasi yang diizinkan. Jangan memasuki saluran atau area terbatas.',
+      'Hindari klaim yang belum terverifikasi tentang kapasitas drainase, waktu pemulihan, atau kapan permainan bisa dilanjutkan.',
+    ],
+  },
 };
