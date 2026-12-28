@@ -67,3 +67,24 @@ Selected significant, verifiable repository changes, in chronological order. Com
 
 ### Testing
 - Inspected current files, Git history and configuration; checked JavaScript syntax with `node --check` for `app.js`, `brief-id.js`, and `access-config.js` (all passed). Cross-checked documented paths, assets and sensitive values. No live deployment or Google Sheets integration test was run.
+
+## 2026-12-28 — Expand Theme editing (local, uncommitted)
+
+### Added
+- Seven-section Theme modal with editable English/Indonesian copy, ordered lists, cover preview, and full detail views for new themes.
+- Pending local theme tracking and schema version 2 readback verification for Google Sheets sync.
+
+### Changed
+- Theme covers now use the saved preset. Saved Finale fields and the Things That Make Us Different cover are no longer replaced during startup.
+- Apps Script Themes rows include `translations` and retain existing extra columns when saved.
+
+### Fixed
+- Guest edit/import controls have additional client-side guards.
+
+### Files Modified
+- `app.js`, `index.html`, `styles.css`, `sheets-backend/Code.gs`, `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/CHANGELOG.md`, `docs/TASKS.md`.
+
+### Testing
+- Isolated headless Chrome: edited all five built-in themes and a new theme; checked covers, EN/ID copy, list add/remove/reorder, clearing ID lists, refresh persistence, JSON export/import, Guest view-only controls, and browser exceptions (passed).
+- Mock bridge: pending theme merge, readback confirmation, and rejection of an older schema (passed). Mock Apps Script sheet: nested data round trip and retention of an existing extra column (passed). `node --check` passed for browser and Apps Script source.
+- Live Google Sheets synchronization and deployment were not tested.

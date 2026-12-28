@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=heading-reference28">
+  <link rel="stylesheet" href="styles.css?v=theme-edit31">
   <link rel="stylesheet" href="home-fx.css?v=4">
 </head>
 <body>
@@ -142,52 +142,93 @@
   </dialog>
 
   <!-- Theme Modal (Add / Edit) -->
-  <dialog id="themeModal" class="modal glass">
+  <dialog id="themeModal" class="modal glass modal-xl theme-modal">
     <form method="dialog" id="themeForm">
       <div class="modal-head">
         <div class="eyebrow">CAMPAIGN THEME</div>
         <button class="x" type="button" data-close="themeModal" aria-label="Close">×</button>
       </div>
       <h2 id="themeModalTitle">Add Theme</h2>
-      <div class="form-grid">
-        <label class="span-2">Theme name
-          <input id="themeName" required placeholder="e.g. Sunset on the Fairway">
-        </label>
-        <label>Period badge
-          <input id="themePeriod" placeholder="e.g. JUL – AUG">
-        </label>
-        <label>Full period label
-          <input id="themePeriodFull" placeholder="e.g. July – August 2027">
-        </label>
-        <label>Start month (1–6)
-          <input id="themeStartMonth" type="number" min="1" max="6" value="1">
-        </label>
-        <label>Duration (months)
-          <input id="themeSpanMonths" type="number" min="1" max="6" value="1">
-        </label>
-        <label class="span-2">Cover photo style
-          <select id="themePhoto">
-            <option value="rain">Rain &amp; Leaf Macro</option>
-            <option value="morning">Morning Sunrise Fairway</option>
-            <option value="ball">Golf Ball on Green</option>
-            <option value="cart">Golf Cart &amp; Lifestyle</option>
-            <option value="trees">Lush Green Course Trees</option>
-            <option value="course">Open Fairway Course</option>
-          </select>
-        </label>
-        <label class="span-2">Short description
-          <textarea id="themeDesc" rows="2" placeholder="One concise line for the campaign theme card."></textarea>
-        </label>
-        <label class="span-2">Tagline
-          <input id="themeTagline" placeholder="e.g. A New Perspective. A Better Golf Experience.">
-        </label>
-        <label class="span-2">Main campaign message / quote
-          <input id="themeQuote" placeholder="Key quote shown on the theme overview page.">
-        </label>
-        <label class="span-2">Campaign overview (one paragraph per line)
-          <textarea id="themeOverview" rows="3" placeholder="Explain the theme purpose and storytelling direction."></textarea>
-        </label>
-      </div>
+      <section class="theme-form-section">
+        <h3>1. Identity &amp; Period</h3>
+        <div class="form-grid">
+          <label class="span-2">Theme name (EN)<input id="themeName" required></label>
+          <label>Accent words in title<input id="themeAccentWord"></label>
+          <label>Remaining title<input id="themeRestWord"></label>
+          <label>Period badge<input id="themePeriod" placeholder="e.g. JAN – FEB"></label>
+          <label>Full period label<input id="themePeriodFull" placeholder="e.g. January – February 2027"></label>
+          <label>Start month (1–6)<input id="themeStartMonth" type="number" min="1" max="6" value="1"></label>
+          <label>Duration (months)<input id="themeSpanMonths" type="number" min="1" max="6" value="1"></label>
+        </div>
+      </section>
+      <section class="theme-form-section">
+        <h3>2. Visual &amp; Main Message</h3>
+        <div class="form-grid">
+          <label class="span-2">Cover photo preset
+            <select id="themePhoto">
+              <option value="rainStory">The Rain Story</option>
+              <option value="rangeTheme">Driving Range Experience</option>
+              <option value="golfExperience">Golf Experience</option>
+              <option value="differentTheme">The Things That Make Us Different</option>
+              <option value="finaleTheme">The Finale</option>
+            </select>
+          </label>
+          <div class="theme-photo-preview span-2"><img id="themePhotoPreview" alt="Selected theme cover preview"></div>
+          <label class="span-2">Upload a photo from this computer
+            <input id="themePhotoUpload" type="file" accept="image/*" multiple>
+          </label>
+          <div class="theme-photo-library span-2" id="themePhotoLibrary" aria-live="polite"></div>
+          <div class="theme-photo-adjustments span-2">
+            <label>Zoom<input id="themePhotoZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+            <label>Horizontal position<input id="themePhotoX" type="range" min="0" max="100" value="50"></label>
+            <label>Vertical position<input id="themePhotoY" type="range" min="0" max="100" value="50"></label>
+            <label>Fit<select id="themePhotoFit"><option value="cover">Cover</option><option value="contain">Contain</option></select></label>
+            <label>Aspect ratio<select id="themePhotoRatio"><option value="16/9">16:9</option><option value="4/3">4:3</option><option value="1/1">1:1</option><option value="3/2">3:2</option><option value="original">Original</option></select></label>
+            <button class="btn secondary sm" type="button" id="themePhotoReset">Reset adjustment</button>
+          </div>
+          <label class="span-2">Short description (EN)<textarea id="themeDesc" rows="2"></textarea></label>
+          <label class="span-2">Tagline (EN)<input id="themeTagline"></label>
+          <label class="span-2">Main campaign message / quote (EN)<textarea id="themeQuote" rows="2"></textarea></label>
+        </div>
+      </section>
+      <section class="theme-form-section">
+        <h3>3. Campaign Overview</h3>
+        <div class="theme-list-editor" data-list-editor="overview"><div data-list-items></div><button class="btn secondary sm" type="button" data-list-add>Add paragraph</button></div>
+      </section>
+      <section class="theme-form-section">
+        <h3>4. Content Flow</h3>
+        <label>Introduction (EN)<textarea id="themeFlowIntro" rows="3"></textarea></label>
+        <p class="theme-form-help">Publishing rows and content cards are edited in each Content Brief.</p>
+      </section>
+      <section class="theme-form-section">
+        <h3>5. Production Recommendations</h3>
+        <div class="theme-list-editor" data-list-editor="recommendations"><div data-list-items></div><button class="btn secondary sm" type="button" data-list-add>Add recommendation</button></div>
+      </section>
+      <section class="theme-form-section">
+        <h3>6. Campaign Conclusion</h3>
+        <div class="theme-list-editor" data-list-editor="conclusion"><div data-list-items></div><button class="btn secondary sm" type="button" data-list-add>Add paragraph</button></div>
+      </section>
+      <section class="theme-form-section">
+        <h3>7. Language Settings — Indonesian</h3>
+        <p class="theme-form-help">Empty text fields use English where no built-in Indonesian copy exists. Clearing the Indonesian quote or every item in a list hides that content in Indonesian.</p>
+        <div class="form-grid">
+          <label class="span-2">Theme name (ID)<input id="themeIdName"></label>
+          <label>Accent words (ID)<input id="themeIdAccentWord"></label>
+          <label>Remaining title (ID)<input id="themeIdRestWord"></label>
+          <label>Period badge (ID)<input id="themeIdPeriod"></label>
+          <label>Full period label (ID)<input id="themeIdPeriodFull"></label>
+          <label class="span-2">Short description (ID)<textarea id="themeIdDesc" rows="2"></textarea></label>
+          <label class="span-2">Tagline (ID)<input id="themeIdTagline"></label>
+          <label class="span-2">Main campaign message / quote (ID)<textarea id="themeIdQuote" rows="2"></textarea></label>
+          <label class="span-2">Content Flow introduction (ID)<textarea id="themeIdFlowIntro" rows="3"></textarea></label>
+        </div>
+        <h4>Campaign Overview (ID)</h4>
+        <div class="theme-list-editor" data-list-editor="idOverview"><div data-list-items></div><button class="btn secondary sm" type="button" data-list-add>Add paragraph</button></div>
+        <h4>Production Recommendations (ID)</h4>
+        <div class="theme-list-editor" data-list-editor="idRecommendations"><div data-list-items></div><button class="btn secondary sm" type="button" data-list-add>Add recommendation</button></div>
+        <h4>Campaign Conclusion (ID)</h4>
+        <div class="theme-list-editor" data-list-editor="idConclusion"><div data-list-items></div><button class="btn secondary sm" type="button" data-list-add>Add paragraph</button></div>
+      </section>
       <div class="modal-actions">
         <button class="btn secondary" type="button" data-close="themeModal">Cancel</button>
         <button class="btn gold" id="saveTheme" type="submit">Save Theme</button>
@@ -328,6 +369,6 @@
 
   <script src="access-config.js?v=2"></script>
   <script src="brief-id.js?v=lang13"></script>
-  <script src="app.js?v=heading-reference28"></script>
+  <script src="app.js?v=theme-edit31"></script>
 </body>
 </html>

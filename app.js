@@ -10,6 +10,7 @@ const STORAGE_KEYS = {
   themes: 'bdg-v17-themes',
   briefs: 'bdg-v17-briefs',
   milestones: 'bdg-v17-milestones',
+  themeDirtyIds: 'bdg-v17-theme-pending-sync',
 };
  
 const PHOTO_PRESETS = {
@@ -321,7 +322,8 @@ function loadJSON(key, fallback) {
 }
 
 let themes = loadJSON(STORAGE_KEYS.themes, SEED_THEMES);
-themes = themes.map((theme) => theme.id === 'green' ? { ...theme, ...SEED_THEMES.find((seedTheme) => seedTheme.id === 'green') } : theme.id === 'more' ? { ...theme, photo: 'differentTheme' } : theme);
+const storedThemeDirtyIds = loadJSON(STORAGE_KEYS.themeDirtyIds, []);
+let themeDirtyIds = new Set(Array.isArray(storedThemeDirtyIds) ? storedThemeDirtyIds.map(String) : []);
 let briefs = loadJSON(STORAGE_KEYS.briefs, SEED_BRIEFS);
 briefs = briefs.map((brief) => /^m40[1-5]$/.test(brief.id) ? { ...brief, photo: `moreBrief${brief.id.slice(-1)}` } : brief);
 const finaleSeedBriefs = SEED_BRIEFS.filter((brief) => brief.themeId === 'green');
@@ -365,22 +367,41 @@ function pillarMap(rows) {
   return new Map(rows.map(b => [String(b.id), String(b.pillar || '').trim()]));
 }
 
+const THEME_SYNC_FIELDS = ['id', 'name', 'accentWord', 'restWord', 'period', 'periodFull', 'startMonth', 'spanMonths', 'desc', 'tagline', 'quote', 'photo', 'overview', 'flowIntro', 'recommendations', 'conclusion', 'translations'];
+const themeSnapshot = theme => JSON.stringify(THEME_SYNC_FIELDS.map(field => {
+  const value = theme?.[field];
+  return field === 'translations' && (!value || typeof value !== 'object') ? null : (value ?? null);
+}));
+function markThemesPending(ids) {
+  ids.forEach(id => themeDirtyIds.add(String(id)));
+  localStorage.setItem(STORAGE_KEYS.themeDirtyIds, JSON.stringify([...themeDirtyIds]));
+}
+
 function pushToSheet() {
   remoteSaveTimer = null;
   const version = saveVersion;
   lastRemoteSave = lastRemoteSave.then(async () => {
     if (version !== saveVersion) return;
     const expected = pillarMap(briefs);
+    const pendingThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), themeSnapshot(t)]));
     const result = await bridgeRequest('save', { data: { themes, briefs, milestones } });
-    if (!result.ok) throw new Error('Save failed');
+    if (!result.ok || !(Number(result.schemaVersion) >= 2)) throw new Error('Save failed or bridge schema is outdated');
     const changed = [...expected].filter(([id, p]) => p !== (confirmedPillars.get(id) || ''));
-    if (changed.length) {
+    if (changed.length || pendingThemes.size) {
       const check = await bridgeRequest('read', {});
       if (!check.ok || !Array.isArray(check.data?.briefs)) throw new Error('Read failed');
       confirmedPillars = pillarMap(check.data.briefs);
       if (changed.some(([id, p]) => confirmedPillars.get(id) !== p)) {
         if (version === saveVersion) syncNotice('error', 'Content Pillar not synced · Check Briefs → pillar');
         return;
+      }
+      if ([...pendingThemes].some(([id, snapshot]) => themeSnapshot(check.data?.themes?.find(t => String(t.id) === id)) !== snapshot)) {
+        if (version === saveVersion) syncNotice('error', 'Theme sync unconfirmed · Saved on this device');
+        return;
+      }
+      if (version === saveVersion && pendingThemes.size) {
+        pendingThemes.forEach((_, id) => themeDirtyIds.delete(id));
+        localStorage.setItem(STORAGE_KEYS.themeDirtyIds, JSON.stringify([...themeDirtyIds]));
       }
     }
     if (version === saveVersion) syncNotice('saved', '✓ Synced to Google Sheets');
@@ -465,14 +486,20 @@ function applyRemoteData(data) {
     saveAll();
     return;
   }
-  themes = data.themes;
+  const pendingLocalThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), t]));
+  themes = data.themes.map(t => pendingLocalThemes.get(String(t.id)) || t);
+  pendingLocalThemes.forEach((t, id) => {
+    if (!themes.some(remote => String(remote.id) === id)) themes.push(t);
+  });
   briefs = data.briefs;
   milestones = data.milestones;
+  if (pendingLocalThemes.size) saveAll();
 }
 
 function loadFromSheet() {
   return bridgeRequest('read', {}).then((result) => {
     if (!result.ok) throw new Error(result.error || 'Could not read Sheets.');
+    if (!(Number(result.schemaVersion) >= 2)) throw new Error('Google Sheets bridge must be updated before theme sync.');
     confirmedPillars = pillarMap(result.data?.briefs || []);
     sheetReady = true;
     applyRemoteData(result.data);
@@ -560,6 +587,26 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
 
 const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const photoImg = (key) => `<img class="photo-image photo-${esc(key)}" src="${esc(PHOTO_PRESETS[key] || PHOTO_PRESETS.rainStory)}" alt="Bukit Darmo Golf" loading="lazy">`;
+const THEME_PHOTO_DEFAULTS = { rain: 'rainStory', morning: 'rangeTheme', perfect: 'golfExperience', more: 'differentTheme', green: 'finaleTheme' };
+const themePhotoKey = theme => PHOTO_PRESETS[theme?.photo] ? theme.photo : (THEME_PHOTO_DEFAULTS[theme?.id] || 'rainStory');
+function themePhotoSource(theme) {
+  if (PHOTO_PRESETS[theme?.photo]) return PHOTO_PRESETS[theme.photo];
+  if (theme?.photo && /^[a-f0-9-]+\.(jpg|png|webp|gif|avif)$/.test(theme.photo)) return `http://127.0.0.1:4179/photo/${encodeURIComponent(theme.photo)}`;
+  return PHOTO_PRESETS[themePhotoKey(theme)];
+}
+const themePhotoMarkup = theme => {
+  const adjust = theme?.photoAdjust || {};
+  const ratio = adjust.ratio || '16/9';
+  return `<img class="photo-image photo-${esc(themePhotoKey(theme))}" src="${esc(themePhotoSource(theme))}" alt="Bukit Darmo Golf" loading="lazy" style="object-fit:${adjust.fit === 'contain' ? 'contain' : 'cover'};object-position:${Number(adjust.x ?? 50)}% ${Number(adjust.y ?? 50)}%;aspect-ratio:${ratio === 'original' ? 'auto' : esc(ratio)};transform:scale(${Math.max(1, Math.min(3, Number(adjust.zoom) || 1))})">`;
+};
+const PHOTO_LIBRARY = [];
+let photoServerToken = '';
+let selectedPhotoDataUrl = '';
+function themeTitleParts(theme, language) {
+  const translatedName = campaignCopy(theme, 'name', language) || theme.name;
+  if (language === 'id' && theme.translations?.id?.name && !theme.translations.id.accentWord && !theme.translations.id.restWord) return [translatedName, ''];
+  return [campaignCopy(theme, 'accentWord', language) || translatedName, campaignCopy(theme, 'restWord', language) || ''];
+}
 const pad2 = (n) => String(n).padStart(2, '0');
 const clampMonth = (n) => Math.max(1, Math.min(6, Number(n) || 1));
 
@@ -743,7 +790,7 @@ function viewHome() {
       <div class="spotlight-grid">
         ${spotlight.map((t) => `
           <article class="theme-card" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
-            <div class="photo ${!['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? 'theme-photo-empty' : ''}">${['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? photoImg(t.id === 'rain' ? 'rainStory' : t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'green' ? 'finaleTheme' : 'differentTheme') : ''}
+            <div class="photo">${themePhotoMarkup(t)}
               <span class="month-pill">${esc(t.period)}</span>
             </div>
             <div class="theme-copy">
@@ -785,7 +832,7 @@ function viewCampaigns() {
       <div class="theme-select-grid">
         ${themes.map((t) => `
           <article class="theme-card ${t.id === state.themeId ? 'selected' : ''}" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
-            <div class="photo ${!['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? 'theme-photo-empty' : ''}">${['rain', 'morning', 'perfect', 'more', 'green'].includes(t.id) ? photoImg(t.id === 'rain' ? 'rainStory' : t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'green' ? 'finaleTheme' : 'differentTheme') : ''}
+            <div class="photo">${themePhotoMarkup(t)}
               <span class="month-pill">${esc(t.period)}</span>
             </div>
             <div class="theme-copy">
@@ -815,32 +862,19 @@ function languageButtons() {
 function viewTheme() {
   const t = themes.find((x) => x.id === state.themeId) || themes[0];
   const copy = field => campaignCopy(t, field, state.briefLanguage);
-  if (!['rain', 'morning', 'perfect', 'green', 'more'].includes(t.id)) {
-    return `
-      <div class="detailbar">
-        <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
-        <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
-      </div>
-      <section class="campaign-empty-panel glass">
-        <div class="eyebrow gold">REDISCOVER BUKIT DARMO GOLF · 2027</div>
-        <h1>${esc(t.name)}</h1>
-        <p>${esc(t.desc || '')}</p>
-      </section>
-    `;
-  }
   const list = getThemeBriefs(t.id);
-  const accent = t.accentWord || t.name;
-  const rest = t.restWord || '';
+  const [accent, rest] = themeTitleParts(t, state.briefLanguage);
   const overviewParas = Array.isArray(copy('overview')) ? copy('overview') : [copy('desc')];
   const recs = Array.isArray(copy('recommendations')) ? copy('recommendations') : [];
   const conclusionParas = Array.isArray(copy('conclusion')) ? copy('conclusion') : [];
+  const quote = copy('quote');
 
   return `
     <div class="detailbar">
       <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
       <div class="detail-actions">
         ${languageButtons()}
-        <span class="month-pill inline">${esc(t.periodFull || t.period)}</span>
+        <span class="month-pill inline">${esc(copy('periodFull') || copy('period'))}</span>
         <button class="btn secondary sm" type="button" id="editThemeBtn">${icon('edit')} Edit Theme</button>
         <button class="btn gold sm" type="button" id="addBriefBtn">${icon('plus')} Add Brief</button>
       </div>
@@ -850,10 +884,10 @@ function viewTheme() {
       <div>
         <div class="eyebrow gold">CAMPAIGN SUMMARY &amp; EXECUTION PLAN</div>
         <h1><em>${esc(accent)}</em>${rest ? ` ${esc(rest)}` : ''}</h1>
-        <p class="rain-tagline">${esc(t.tagline || t.desc)}</p>
-        ${t.quote ? `<div class="quote-box">“${esc(copy('quote'))}”</div>` : ''}
+        <p class="rain-tagline">${esc(copy('tagline') || copy('desc'))}</p>
+        ${quote ? `<div class="quote-box">“${esc(quote)}”</div>` : ''}
       </div>
-      <div class="photo hero-cover">${photoImg(t.id === 'morning' ? 'rangeTheme' : t.id === 'perfect' ? 'golfExperience' : t.id === 'more' ? 'differentTheme' : t.id === 'green' ? 'finaleTheme' : 'rainStory')}
+      <div class="photo hero-cover">${themePhotoMarkup(t)}
         <span class="count-pill">${list.length} Content</span>
       </div>
     </section>
@@ -862,18 +896,18 @@ function viewTheme() {
       <div class="panel glass overview-card">
         <h2 class="section-heading">CAMPAIGN OVERVIEW</h2>
         ${overviewParas.map((p) => `<p>${esc(p)}</p>`).join('')}
-        ${t.quote ? `
+        ${quote ? `
           <div class="main-message-box">
             <span>Main Campaign Message</span>
-            <p>“${esc(copy('quote'))}”</p>
+            <p>“${esc(quote)}”</p>
           </div>
         ` : ''}
       </div>
 
       <div class="panel glass">
         <h2 class="section-heading">CONTENT FLOW &amp; PUBLISHING ORDER</h2>
-        <div class="flow-sub">Campaign Period: ${esc(t.periodFull || t.period)}</div>
-        ${t.flowIntro ? `<p class="flow-intro">${esc(t.flowIntro)}</p>` : ''}
+        <div class="flow-sub">Campaign Period: ${esc(copy('periodFull') || copy('period'))}</div>
+        ${copy('flowIntro') ? `<p class="flow-intro">${esc(copy('flowIntro'))}</p>` : ''}
         ${list.length ? `
           <div class="flow-table-wrap">
             <table class="flow-table">
@@ -927,7 +961,7 @@ function viewTheme() {
         </div>
       ` : `
         <div class="empty-state">
-          <p>Start building out videos and creative concepts for <strong>${esc(t.name)}</strong>.</p>
+          <p>Start building out videos and creative concepts for <strong>${esc(copy('name') || t.name)}</strong>.</p>
           <button class="btn secondary sm" type="button" id="emptyAddBrief2">${icon('plus')} Create Content Brief</button>
         </div>
       `}
@@ -945,7 +979,7 @@ function viewTheme() {
       <div class="panel glass conclusion-card">
         <h2 class="section-heading">CAMPAIGN CONCLUSION</h2>
         ${conclusionParas.map((p) => `<p>${esc(p)}</p>`).join('')}
-        ${t.quote ? `<div class="quote-box">“${esc(copy('quote'))}”</div>` : ''}
+        ${quote ? `<div class="quote-box">“${esc(quote)}”</div>` : ''}
       </div>
     </section>
   `;
@@ -961,7 +995,7 @@ function viewBrief() {
 
   return `
     <div class="detailbar">
-      <a class="back-link" href="/" id="backToTheme">${icon('chevron-l')} Back to ${esc(t.name)}</a>
+      <a class="back-link" href="/" id="backToTheme">${icon('chevron-l')} Back to ${esc(campaignCopy(t, 'name', state.briefLanguage) || t.name)}</a>
       <div class="detail-actions">
         ${languageButtons()}
         ${siblings.length > 1 ? `
@@ -1162,7 +1196,7 @@ function viewAbout() {
       <p class="summary-copy" style="margin-bottom:14px">Edits are saved automatically in your browser’s localStorage. Export a JSON snapshot to back up or share with your team.</p>
       <div class="data-actions">
         <button class="btn gold sm" type="button" id="exportJsonBtn">${icon('download')} Export JSON Backup</button>
-        <label class="btn secondary sm" style="cursor:pointer">
+        <label class="btn secondary sm team-only" style="cursor:pointer">
           ${icon('upload')} Import JSON
           <input type="file" id="importJsonInput" accept="application/json" hidden>
         </label>
@@ -1227,33 +1261,224 @@ function render() {
 
 /* ======================== MODAL HELPERS ======================== */
 
+const THEME_ID_TEXT_FIELDS = {
+  name: 'themeIdName', accentWord: 'themeIdAccentWord', restWord: 'themeIdRestWord',
+  period: 'themeIdPeriod', periodFull: 'themeIdPeriodFull', desc: 'themeIdDesc',
+  tagline: 'themeIdTagline', quote: 'themeIdQuote', flowIntro: 'themeIdFlowIntro',
+};
+const THEME_LIST_FIELDS = { overview: 'overview', recommendations: 'recommendations', conclusion: 'conclusion', idOverview: 'overview', idRecommendations: 'recommendations', idConclusion: 'conclusion' };
+function addThemeListRow(key, value = '') {
+  const items = $(`[data-list-editor="${key}"] [data-list-items]`, $('#themeModal'));
+  const row = document.createElement('div');
+  row.className = 'theme-list-row';
+  const input = document.createElement('textarea');
+  input.rows = 2;
+  input.value = value;
+  input.setAttribute('aria-label', key.includes('Recommendations') || key === 'recommendations' ? 'Recommendation' : 'Paragraph');
+  row.append(input);
+  const actions = document.createElement('div');
+  actions.className = 'theme-list-actions';
+  [['up', '↑', 'Move up'], ['down', '↓', 'Move down'], ['remove', '×', 'Remove item']].forEach(([action, label, title]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.listAction = action;
+    button.textContent = label;
+    button.title = title;
+    button.setAttribute('aria-label', title);
+    actions.append(button);
+  });
+  row.append(actions);
+  items.append(row);
+  return input;
+}
+function setThemeList(key, values) {
+  const editor = $(`[data-list-editor="${key}"]`, $('#themeModal'));
+  const items = $('[data-list-items]', editor);
+  items.replaceChildren();
+  editor.dataset.touched = 'false';
+  const list = Array.isArray(values) ? values : (typeof values === 'string' ? values.split('\n') : []);
+  list.forEach(value => addThemeListRow(key, String(value ?? '')));
+}
+function readThemeList(key) {
+  return $$(`[data-list-editor="${key}"] [data-list-items] textarea`, $('#themeModal')).map(input => input.value.trim()).filter(Boolean);
+}
+function initThemeListEditors() {
+  $$('[data-list-editor]', $('#themeModal')).forEach(editor => {
+    editor.addEventListener('input', () => { editor.dataset.touched = 'true'; });
+    editor.addEventListener('click', event => {
+      const key = editor.dataset.listEditor;
+      editor.dataset.touched = 'true';
+      if (event.target.closest('[data-list-add]')) return addThemeListRow(key).focus();
+      const action = event.target.closest('[data-list-action]')?.dataset.listAction;
+      const row = event.target.closest('.theme-list-row');
+      if (!action || !row) return;
+      if (action === 'remove') return row.remove();
+      const sibling = action === 'up' ? row.previousElementSibling : row.nextElementSibling;
+      if (!sibling) return;
+      if (action === 'up') row.parentElement.insertBefore(row, sibling);
+      else row.parentElement.insertBefore(sibling, row);
+      row.querySelector('textarea').focus();
+    });
+  });
+  $('#themePhoto').addEventListener('change', updateThemePhotoPreview);
+  $('#themePhotoUpload').addEventListener('change', async event => {
+    try { await uploadThemePhotos([...event.target.files]); }
+    catch (error) { showToast(error.message); }
+    event.target.value = '';
+  });
+  ['themePhotoZoom', 'themePhotoX', 'themePhotoY', 'themePhotoFit', 'themePhotoRatio'].forEach(id => {
+    $(`#${id}`).addEventListener('input', updateThemePhotoPreview);
+    $(`#${id}`).addEventListener('change', updateThemePhotoPreview);
+  });
+  $('#themePhotoReset').addEventListener('click', resetThemePhotoAdjustment);
+  window.addEventListener('message', event => {
+    if (event.source !== window || !event.data?.bdgThemePhotoHelper) return;
+    photoServerToken = String(event.data.token || '');
+    loadThemePhotos();
+  });
+  $('#themeIdQuote').addEventListener('input', () => { $('#themeIdQuote').dataset.touched = 'true'; });
+}
+function updateThemePhotoPreview() {
+  const key = $('#themePhoto').value;
+  const theme = themes.find(t => t.id === state.editingThemeId);
+  const selected = PHOTO_LIBRARY.find(photo => photo.name === key);
+  const preview = $('#themePhotoPreview');
+  preview.src = selected?.url || PHOTO_PRESETS[key] || PHOTO_PRESETS[themePhotoKey(theme)];
+  const adjustment = $('#themePhotoRatio')?.value || theme?.photoAdjust?.ratio || '16/9';
+  preview.style.aspectRatio = adjustment === 'original' ? 'auto' : adjustment;
+  preview.style.objectFit = $('#themePhotoFit')?.value || theme?.photoAdjust?.fit || 'cover';
+  preview.style.objectPosition = `${$('#themePhotoX')?.value ?? theme?.photoAdjust?.x ?? 50}% ${$('#themePhotoY')?.value ?? theme?.photoAdjust?.y ?? 50}%`;
+  preview.style.transform = `scale(${$('#themePhotoZoom')?.value ?? theme?.photoAdjust?.zoom ?? 1})`;
+}
+const photoOptions = [...document.querySelectorAll('#themePhoto option')].map(option => ({ value: option.value, label: option.textContent }));
+async function photoApi(path, options = {}) {
+  if (!photoServerToken) throw new Error('Start the local theme photo helper to manage project image files.');
+  const response = await fetch(`http://127.0.0.1:4179${path}`, { ...options, headers: { ...(options.headers || {}), 'X-BDG-Token': photoServerToken } });
+  const result = response.headers.get('content-type')?.includes('application/json') ? await response.json() : null;
+  if (!response.ok) throw new Error(result?.error || `Photo helper returned ${response.status}.`);
+  return result;
+}
+function renderPhotoLibrary() {
+  const library = $('#themePhotoLibrary');
+  const selected = $('#themePhoto').value;
+  library.replaceChildren();
+  const presets = photoOptions.map(photo => ({ name: photo.value, label: photo.label, url: PHOTO_PRESETS[photo.value], preset: true }));
+  [...PHOTO_LIBRARY.map(photo => ({ ...photo, preset: false })), ...presets].forEach(photo => {
+    const card = document.createElement('div');
+    card.className = `theme-photo-card${selected === photo.name ? ' is-selected' : ''}`;
+    const choose = document.createElement('button');
+    choose.type = 'button'; choose.className = 'theme-photo-choice';
+    const img = document.createElement('img'); img.src = photo.url; img.alt = photo.label || photo.name;
+    const caption = document.createElement('span'); caption.textContent = photo.label || photo.name;
+    choose.append(img, caption);
+    choose.addEventListener('click', () => {
+      $('#themePhoto').value = photo.name;
+      selectedPhotoDataUrl = '';
+      updateThemePhotoPreview(); renderPhotoLibrary();
+    });
+    card.append(choose);
+    if (!photo.preset) {
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'theme-photo-delete'; remove.textContent = 'Delete';
+      remove.addEventListener('click', async () => {
+        if (!confirm(`Delete ${photo.label || photo.name} from project assets? Themes using this photo will fall back to their default.`)) return;
+        try {
+          await photoApi(`/photos/${encodeURIComponent(photo.name)}`, { method: 'DELETE' });
+          const index = PHOTO_LIBRARY.findIndex(item => item.name === photo.name);
+          if (index >= 0) PHOTO_LIBRARY.splice(index, 1);
+          themes.forEach(theme => { if (theme.photo === photo.name) { theme.photo = THEME_PHOTO_DEFAULTS[theme.id] || 'rainStory'; theme.photoAdjust = { fit: 'cover', zoom: 1, x: 50, y: 50, ratio: '16/9' }; markThemesPending([theme.id]); } });
+          if (selected === photo.name) $('#themePhoto').value = 'rainStory';
+          updateThemePhotoPreview(); renderPhotoLibrary();
+        } catch (error) { showToast(error.message); }
+      });
+      card.append(remove);
+    }
+    library.append(card);
+  });
+}
+async function loadThemePhotos() {
+  try {
+    const health = await fetch('http://127.0.0.1:4179/health').then(response => response.json());
+    photoServerToken = health.token;
+    const result = await photoApi('/photos');
+    PHOTO_LIBRARY.splice(0, PHOTO_LIBRARY.length, ...result.files.map(file => ({ ...file, label: file.name })));
+    renderPhotoLibrary();
+  } catch (error) {
+    $('#themePhotoLibrary').textContent = `${error.message} Preset photos remain available.`;
+  }
+}
+async function uploadThemePhotos(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) { showToast(`${file.name} is not an image.`); continue; }
+    const result = await photoApi('/photos', { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
+    PHOTO_LIBRARY.push({ ...result, label: file.name });
+    $('#themePhoto').value = result.name;
+  }
+  selectedPhotoDataUrl = '';
+  renderPhotoLibrary(); updateThemePhotoPreview();
+}
+function resetThemePhotoAdjustment() {
+  $('#themePhotoZoom').value = '1'; $('#themePhotoX').value = '50'; $('#themePhotoY').value = '50';
+  $('#themePhotoFit').value = 'cover'; $('#themePhotoRatio').value = '16/9';
+  updateThemePhotoPreview();
+}
 function openThemeModal(editId = null) {
+  if (document.body.dataset.access !== 'team') return;
   state.editingThemeId = editId;
   const form = $('#themeForm');
   form.reset();
+  $('#themeIdQuote').dataset.touched = 'false';
+  $('#themePhoto option[data-legacy]')?.remove();
   if (editId) {
     const t = themes.find((x) => x.id === editId);
     if (!t) return;
     $('#themeModalTitle').textContent = 'Edit Theme';
     $('#themeName').value = t.name;
+    $('#themeAccentWord').value = t.accentWord || t.name;
+    $('#themeRestWord').value = t.restWord || '';
     $('#themePeriod').value = t.period || '';
     $('#themePeriodFull').value = t.periodFull || '';
     $('#themeStartMonth').value = clampMonth(t.startMonth);
     $('#themeSpanMonths').value = t.spanMonths || 1;
-    $('#themePhoto').value = t.photo || 'course';
+    if (t.photo && ![...$('#themePhoto').options].some(option => option.value === t.photo)) {
+      const option = document.createElement('option');
+      option.value = t.photo;
+      option.textContent = `Legacy preset (${t.photo})`;
+      option.dataset.legacy = 'true';
+      $('#themePhoto').append(option);
+    }
+    $('#themePhoto').value = t.photo || themePhotoKey(t);
+    const adjust = t.photoAdjust || {};
+    $('#themePhotoZoom').value = adjust.zoom ?? 1; $('#themePhotoX').value = adjust.x ?? 50; $('#themePhotoY').value = adjust.y ?? 50;
+    $('#themePhotoFit').value = adjust.fit || 'cover'; $('#themePhotoRatio').value = adjust.ratio || '16/9';
     $('#themeDesc').value = t.desc || '';
     $('#themeTagline').value = t.tagline || '';
     $('#themeQuote').value = t.quote || '';
-    $('#themeOverview').value = (t.overview || []).join('\n');
+    $('#themeFlowIntro').value = t.flowIntro || '';
+    ['overview', 'recommendations', 'conclusion'].forEach(key => setThemeList(key, t[key]));
+    const idCopy = t.translations?.id || {};
+    Object.entries(THEME_ID_TEXT_FIELDS).forEach(([field, inputId]) => {
+      $(`#${inputId}`).value = idCopy[field] ?? (field === 'quote' ? BDG_CAMPAIGN_ID[t.id]?.quote || '' : '');
+    });
+    ['overview', 'recommendations', 'conclusion'].forEach(key => {
+      const editorKey = `id${key[0].toUpperCase()}${key.slice(1)}`;
+      setThemeList(editorKey, idCopy[key] ?? BDG_CAMPAIGN_ID[t.id]?.[key]);
+    });
   } else {
     $('#themeModalTitle').textContent = 'Add Theme';
     $('#themeStartMonth').value = 1;
     $('#themeSpanMonths').value = 1;
+    $('#themePhoto').value = 'rainStory';
+    resetThemePhotoAdjustment();
+    Object.keys(THEME_LIST_FIELDS).forEach(key => setThemeList(key, []));
   }
+  updateThemePhotoPreview();
+  renderPhotoLibrary();
   $('#themeModal').showModal();
 }
 
 function openBriefModal(editId = null) {
+  if (document.body.dataset.access !== 'team') return;
   state.editingBriefId = editId;
   const form = $('#briefForm');
   form.reset();
@@ -1293,6 +1518,7 @@ function openBriefModal(editId = null) {
 }
 
 function openScheduleModal(briefId = null) {
+  if (document.body.dataset.access !== 'team') return;
   const select = $('#schedBriefSelect');
   select.innerHTML = briefs.slice().sort((a, b) => a.order - b.order)
     .map((b) => `<option value="${esc(b.id)}">${pad2(b.order)} — ${esc(b.title)}</option>`).join('');
@@ -1473,6 +1699,7 @@ function wireView() {
   $('#nextBriefBtn')?.addEventListener('click', () => stepBrief(1));
   $('#editBriefBtn')?.addEventListener('click', () => openBriefModal(state.briefId));
   $('#deleteBriefBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access !== 'team') return;
     const b = briefs.find((x) => x.id === state.briefId);
     if (!b) return;
     if (confirm(`Delete brief "${b.title}"?`)) {
@@ -1560,6 +1787,7 @@ function wireView() {
   // Drag-and-drop Gantt reordering
   $$('.gantt-row[draggable="true"]').forEach((row) => {
     row.addEventListener('dragstart', (e) => {
+      if (document.body.dataset.access !== 'team') { e.preventDefault(); return; }
       state.dragBriefId = row.dataset.briefRow;
       row.classList.add('dragging');
       e.dataTransfer.effectAllowed = 'move';
@@ -1578,6 +1806,7 @@ function wireView() {
     row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
     row.addEventListener('drop', (e) => {
       e.preventDefault();
+      if (document.body.dataset.access !== 'team') return;
       row.classList.remove('drag-over');
       const fromId = state.dragBriefId;
       const toId = row.dataset.briefRow;
@@ -1629,10 +1858,12 @@ function wireView() {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
+        if (document.body.dataset.access !== 'team') return;
         if (Array.isArray(parsed.themes) && Array.isArray(parsed.briefs)) {
           themes = parsed.themes;
           briefs = parsed.briefs;
           if (Array.isArray(parsed.milestones)) milestones = parsed.milestones;
+          markThemesPending(themes.map(theme => theme.id));
           saveAll();
           render();
           showToast('Workspace backup restored.');
@@ -1647,6 +1878,7 @@ function wireView() {
   });
 
   $('#resetDataBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access !== 'team') return;
     if (!confirm('Reset all themes, content briefs, and milestones to default data?')) return;
     themes = structuredClone(SEED_THEMES);
     briefs = structuredClone(SEED_BRIEFS);
@@ -1663,6 +1895,8 @@ function wireView() {
 
 function initGlobal() {
   initAccessGate();
+  initThemeListEditors();
+  // The local helper opens this page with a one-use session token via postMessage.
   $('#logoutBtn').addEventListener('click', logout);
   // Sidebar navigation
   $$('.sidebar [data-route]').forEach((el) => {
@@ -1716,39 +1950,62 @@ function initGlobal() {
   // Theme Form Submit
   $('#themeForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (document.body.dataset.access !== 'team') return;
     const name = $('#themeName').value.trim();
     if (!name) return;
-    const words = name.split(' ');
+    const existing = state.editingThemeId ? themes.find(t => t.id === state.editingThemeId) : null;
+    const idCopy = { ...(existing?.translations?.id || {}) };
+    Object.entries(THEME_ID_TEXT_FIELDS).forEach(([field, inputId]) => {
+      const input = $(`#${inputId}`);
+      const value = input.value.trim();
+      if (value) idCopy[field] = value;
+      else if (field === 'quote' && (input.dataset.touched === 'true' || Object.prototype.hasOwnProperty.call(existing?.translations?.id || {}, 'quote'))) idCopy[field] = '';
+      else delete idCopy[field];
+    });
+    ['overview', 'recommendations', 'conclusion'].forEach(field => {
+      const key = `id${field[0].toUpperCase()}${field.slice(1)}`;
+      const values = readThemeList(key);
+      if (values.length) idCopy[field] = values;
+      else if ($(`[data-list-editor="${key}"]`).dataset.touched === 'true' || Array.isArray(existing?.translations?.id?.[field])) idCopy[field] = [];
+      else delete idCopy[field];
+    });
+    const translations = { ...(existing?.translations || {}) };
+    if (Object.keys(idCopy).length) translations.id = idCopy;
+    else delete translations.id;
+    const startMonth = clampMonth($('#themeStartMonth').value);
     const data = {
       name,
-      accentWord: words.length > 2 ? words.slice(0, 2).join(' ') : words[0],
-      restWord: words.length > 2 ? words.slice(2).join(' ') : words.slice(1).join(' '),
+      accentWord: $('#themeAccentWord').value.trim() || name,
+      restWord: $('#themeRestWord').value.trim(),
       period: $('#themePeriod').value.trim() || '2027',
       periodFull: $('#themePeriodFull').value.trim() || $('#themePeriod').value.trim() || '2027',
-      startMonth: clampMonth($('#themeStartMonth').value),
-      spanMonths: Math.max(1, Math.min(6, Number($('#themeSpanMonths').value) || 1)),
+      startMonth,
+      spanMonths: Math.max(1, Math.min(7 - startMonth, Number($('#themeSpanMonths').value) || 1)),
       photo: $('#themePhoto').value,
+      photoAdjust: { fit: $('#themePhotoFit').value, zoom: Number($('#themePhotoZoom').value) || 1, x: Number($('#themePhotoX').value), y: Number($('#themePhotoY').value), ratio: $('#themePhotoRatio').value },
       desc: $('#themeDesc').value.trim() || 'New creative campaign theme.',
       tagline: $('#themeTagline').value.trim() || 'A New Perspective.',
       quote: $('#themeQuote').value.trim(),
-      overview: $('#themeOverview').value.split('\n').map((s) => s.trim()).filter(Boolean),
+      overview: readThemeList('overview'),
+      flowIntro: $('#themeFlowIntro').value.trim(),
+      recommendations: readThemeList('recommendations'),
+      conclusion: readThemeList('conclusion'),
+      translations,
     };
     if (state.editingThemeId) {
-      const t = themes.find((x) => x.id === state.editingThemeId);
+      const t = existing;
       if (t) Object.assign(t, data);
       showToast(`Updated "${name}".`);
     } else {
       const newTheme = {
         id: 't' + Date.now(),
         ...data,
-        flowIntro: 'Add content briefs to outline this theme’s storytelling flow.',
-        recommendations: ['Align creative direction with campaign branding guidelines.'],
-        conclusion: [],
       };
       themes.push(newTheme);
       state.themeId = newTheme.id;
       showToast(`Added theme "${name}".`);
     }
+    markThemesPending([state.editingThemeId || state.themeId]);
     saveAll();
     $('#themeModal').close();
     render();
@@ -1757,6 +2014,7 @@ function initGlobal() {
   // Brief Form Submit
   $('#briefForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (document.body.dataset.access !== 'team') return;
     const title = $('#briefName').value.trim();
     if (!title) return;
     const focusLines = $('#briefFocus').value
@@ -1817,6 +2075,7 @@ function initGlobal() {
   });
   $('#scheduleForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (document.body.dataset.access !== 'team') return;
     const b = briefs.find((x) => x.id === $('#schedBriefSelect').value);
     if (!b) return;
     b.startMonth = clampMonth($('#schedStart').value);
