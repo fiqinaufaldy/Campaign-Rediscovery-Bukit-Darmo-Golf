@@ -1884,6 +1884,8 @@ body {
 .theme-list-field { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
 .theme-list-actions { display: flex; justify-content: flex-end; gap: 5px; }
 .theme-list-actions button { width: 30px; height: 29px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.07); cursor: pointer; }
+.theme-list-chevron svg { display: block; width: 17px; height: 17px; }
+.theme-list-actions button svg { display: block; width: 16px; height: 16px; }
 .theme-list-actions button:hover, .theme-list-actions button:focus-visible { border-color: var(--gold-champagne); color: var(--gold-champagne); }
 .brief-list-section { padding-top: 13px; border-top: 1px solid var(--line); }
 .brief-list-section h3 { margin: 0 0 5px; color: var(--gold-champagne); font: 700 14px/1.3 var(--font-sans); }

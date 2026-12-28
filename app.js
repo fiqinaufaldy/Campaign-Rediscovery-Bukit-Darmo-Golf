@@ -1325,7 +1325,7 @@ function createListCard(editor, value = '', open = false) {
   const chevron = document.createElement('span');
   chevron.className = 'theme-list-chevron';
   chevron.setAttribute('aria-hidden', 'true');
-  chevron.textContent = '⌄';
+  chevron.innerHTML = icon('chevron-down');
   toggle.append(order, summary, chevron);
   const body = document.createElement('div');
   body.className = 'theme-list-card-body';
@@ -1362,11 +1362,11 @@ function createListCard(editor, value = '', open = false) {
   }
   const actions = document.createElement('div');
   actions.className = 'theme-list-actions';
-  [['up', '↑', 'Move up'], ['down', '↓', 'Move down'], ['remove', '×', 'Remove item']].forEach(([action, label, title]) => {
+  [['up', 'Move up'], ['down', 'Move down'], ['remove', 'Remove item']].forEach(([action, title]) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.listAction = action;
-    button.textContent = label;
+    button.innerHTML = icon(action === 'up' ? 'list-up' : action === 'down' ? 'list-down' : 'trash-2');
     button.title = title;
     button.setAttribute('aria-label', title);
     actions.append(button);
