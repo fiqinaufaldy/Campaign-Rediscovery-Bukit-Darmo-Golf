@@ -2642,3 +2642,14 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
 .pub-theme progress::-webkit-progress-bar { background:transparent; }
 .pub-theme progress::-webkit-progress-value { background:#83dbad; border-radius:6px; }
 .pub-theme progress::-moz-progress-bar { background:#83dbad; }
+.brief-language {
+  display:inline-flex; align-items:center; gap:2px; padding:3px;
+  border:1px solid #527569; border-radius:12px; background:#103b32;
+}
+.brief-language button {
+  border:0; border-radius:8px; padding:5px 10px; color:#eef3ed;
+  background:transparent; font:inherit; font-size:12px; font-weight:700; cursor:pointer;
+}
+.brief-language button[aria-pressed="true"] { background:#ead59d; color:#183b32; }
+.brief-language button:focus-visible { outline:2px solid #eef3ed; outline-offset:2px; }
+.translation-note { color:#ead59d; font-size:13px; margin:10px 0; }

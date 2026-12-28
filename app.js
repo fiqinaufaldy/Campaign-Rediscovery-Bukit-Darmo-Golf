@@ -337,6 +337,7 @@ let remoteSaveTimer = null;
 let lastRemoteSave = Promise.resolve();
 
 const state = {
+  briefLanguage: 'en',
   route: 'home',
   themeId: 'rain',
   briefId: 'b1',
@@ -946,11 +947,16 @@ function viewBrief() {
   const t = themes.find((x) => x.id === b.themeId) || themes[0];
   const siblings = getThemeBriefs(t.id);
   const statusClass = ['Ready','Published'].includes(b.status) ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
+  const copy = (field) => briefCopy(b, field, state.briefLanguage);
 
   return `
     <div class="detailbar">
       <a class="back-link" href="/" id="backToTheme">${icon('chevron-l')} Back to ${esc(t.name)}</a>
       <div class="detail-actions">
+        <div class="brief-language" role="group" aria-label="Brief description language">
+          <button type="button" data-brief-lang="en" aria-pressed="${state.briefLanguage === 'en'}">EN</button>
+          <button type="button" data-brief-lang="id" aria-pressed="${state.briefLanguage === 'id'}">ID</button>
+        </div>
         ${siblings.length > 1 ? `
           <button class="btn secondary sm" type="button" id="prevBriefBtn">‹ Prev</button>
           <button class="btn secondary sm" type="button" id="nextBriefBtn">Next ›</button>
@@ -969,26 +975,28 @@ function viewBrief() {
           <span class="pill ${statusClass}">${esc(b.status || 'Draft')}</span>
         </div>
         <h1>${esc(b.title)}</h1>
-        <div class="concept">Concept: ${esc(b.concept || '—')}</div>
+        <div class="concept">Concept: ${esc(copy('concept') || '—')}</div>
       </div>
       <div class="photo content-photo">${photoImg(b.photo)}</div>
     </section>
 
+    ${state.briefLanguage === 'id' && !['concept','hook','key','ost','cta','focus','visual','safety'].every(field => hasBriefTranslation(b, field)) ? '<p class="translation-note" role="status">Sebagian bagian masih ditampilkan dalam English karena terjemahan belum tersedia.</p>' : ''}
+
     <section class="brief-info-grid">
       <div class="panel glass brief-panel">
         <h2 class="section-heading">CONTENT SUMMARY</h2>
-        <p class="field-copy" style="margin:0">${esc(b.summary || b.concept)}</p>
+        <p class="field-copy" style="margin:0">${esc(copy('summary') || copy('concept'))}</p>
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">OBJECTIVE</h2>
-        <p class="field-copy" style="margin:0">${esc(b.objective)}</p>
+        <p class="field-copy" style="margin:0">${esc(copy('objective'))}</p>
       </div>
       <div class="panel glass brief-panel ost-block">
         <h2 class="section-heading">ON-SCREEN TEXT &amp; CTA</h2>
         <div class="field-label">On-Screen Text</div>
-        <p>“${esc(b.ost)}”</p>
+        <p>“${esc(copy('ost'))}”</p>
         <div class="field-label">Closing CTA</div>
-        <p>“${esc(b.cta)}”</p>
+        <p>“${esc(copy('cta'))}”</p>
       </div>
     </section>
 
@@ -996,24 +1004,24 @@ function viewBrief() {
       <div class="panel glass brief-panel">
         <h2 class="section-heading">HOOK &amp; KEY MESSAGE</h2>
         <div class="hook-grid">
-          <div><div class="field-label">Hook</div><div class="field-copy">“${esc(b.hook)}”</div></div>
-          <div><div class="field-label">Key Message</div><div class="field-copy">“${esc(b.key)}”</div></div>
+          <div><div class="field-label">Hook</div><div class="field-copy">“${esc(copy('hook'))}”</div></div>
+          <div><div class="field-label">Key Message</div><div class="field-copy">“${esc(copy('key'))}”</div></div>
         </div>
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">VISUAL &amp; EDITING DIRECTION</h2>
-        ${b.visual?.length ? `<ul class="gold-list">${b.visual.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
+        ${copy('visual')?.length ? `<ul class="gold-list">${copy('visual').map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
       </div>
     </section>
 
     <section class="brief-bottom-grid">
       <div class="panel glass brief-panel">
         <h2 class="section-heading">FOCUS SHOTS</h2>
-        ${b.focus?.length ? `<div class="focus-grid">${b.focus.map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
+        ${copy('focus')?.length ? `<div class="focus-grid">${copy('focus').map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">PRODUCTION &amp; SAFETY NOTES</h2>
-        ${b.safety?.length ? `<ul class="gold-list">${b.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
+        ${copy('safety')?.length ? `<ul class="gold-list">${copy('safety').map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
       </div>
     </section>
   `;
@@ -1344,6 +1352,13 @@ function stepBrief(dir) {
 }
 
 function wireView() {
+  $$('[data-brief-lang]', $('#view')).forEach((button) => {
+    button.addEventListener('click', () => {
+      state.briefLanguage = button.dataset.briefLang;
+      render();
+      $('[data-brief-lang="' + state.briefLanguage + '"]')?.focus();
+    });
+  });
   $$('[data-route]', $('#view')).forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
