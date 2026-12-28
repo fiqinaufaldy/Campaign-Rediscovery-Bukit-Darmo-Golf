@@ -2,7 +2,7 @@
 // Custom briefs can supply an optional translations.id object with the same fields.
 const BDG_BRIEF_ID = {
   'Back to the Course': ['Ikuti sekelompok pegolf di Bukit Darmo Golf saat menunggu hujan reda. Tangkap kegembiraan mereka ketika Golf Operations mengizinkan permainan berlanjut.', 'Bangkitkan antusiasme penonton untuk kembali menikmati lapangan yang terasa segar setelah hujan.'],
-  'While the Rain Falls': ['Nikmati sisi tenang Bukit Darmo Golf lewat suara gerimis di payung, langkah kaki di rumput, dan bola yang masuk ke lubang saat Golf Operations mengizinkan permainan.', 'Ajak penonton mendengar dan merasakan suasana bermain golf di tengah gerimis ketika kondisi aman.'],
+  'While the Rain Falls': ['Jelajahi sisi tenang golf di Bukit Darmo Golf melalui bunyi gerimis di payung, langkah kaki di fairway, dan suara putt saat bermain dalam gerimis ringan. Permainan dan perekaman harus mendapat persetujuan Golf Operations.', 'Tampilkan keindahan tenang pengalaman bermain golf di Bukit Darmo Golf saat gerimis ringan, setelah Golf Operations memastikan kondisi aman.'],
   "Don't Let the Rain Ruin Your Game": ['Bagikan empat kiat praktis untuk menyiapkan perlengkapan, menjaga grip tetap kering, memeriksa pijakan, dan menentukan pukulan saat lapangan basah.', 'Bekali pegolf dengan langkah praktis yang bisa diterapkan saat lapangan basah dan kondisi aman untuk bermain.'],
   'The Hands Behind the Course': ['Ikuti seorang anggota tim perawatan Bukit Darmo Golf saat memeriksa dan merawat lapangan setelah hujan. Perlihatkan bagian dari pekerjaannya yang jarang dilihat pegolf.', 'Ajak penonton menghargai orang-orang yang setiap hari merawat lapangan agar pegolf dapat menikmati permainan di Bukit Darmo Golf.'],
   'Where Does the Rain Go?': ['Ikuti perjalanan air hujan dari permukaan lapangan melalui sistem drainase Bukit Darmo Golf dengan rekaman lokasi, ilustrasi sederhana, dan penjelasan tim Golf Operations.', 'Bantu penonton memahami cara Bukit Darmo Golf mengelola air hujan dan mengapa drainase penting bagi perawatan lapangan.'],
@@ -108,10 +108,10 @@ const BDG_BRIEF_DETAILS = {
   },
   'While the Rain Falls': {
     concept: 'Indahnya Bermain Golf di Tengah Gerimis',
-    hook: 'Seperti apa suara permainan golf saat gerimis?',
+    hook: 'Seperti apa Bukit Darmo Golf saat gerimis ringan?',
     key: 'Gerimis mengubah irama permainan.',
-    ost: 'Irama Berbeda. Cinta yang Sama pada Golf.',
-    cta: 'Suara apa yang paling kamu suka di lapangan golf?',
+    ost: 'Sudut Pandang Berbeda. Kecintaan yang Sama pada Golf.',
+    cta: 'Momen apa yang paling kamu sukai di lapangan?',
     focus: [
       ['Gerimis di Payung', 'Buka dengan gambar payung dari dekat. Biarkan suara tetesan pertama terdengar jelas.'],
       ['Langkah di Fairway', 'Ikuti dua pegolf yang berjalan bersama, lalu sorot sepatu mereka saat menyentuh rumput.'],
@@ -119,9 +119,10 @@ const BDG_BRIEF_DETAILS = {
       ['Momen Bersama', 'Tahan gambar saat kedua pegolf tertawa kecil dan suara gerimis kembali terdengar.'],
     ],
     visual: [
-      'Rekam setiap bunyi secara terpisah di lokasi. Sesuaikan pergantian gambar dengan bunyi yang muncul.',
-      'Utamakan suara gerimis dan interaksi pegolf. Beri jeda agar suara pukulan putt terdengar jelas.',
-      'Gunakan warna hijau lembut, detail dari dekat, dan satu gambar lebar yang memperlihatkan Bukit Darmo Golf.',
+      'Awali dengan close-up tetes gerimis di payung dan dedaunan, lalu perlihatkan pegolf bergerak menyusuri fairway.',
+      'Tangkap tekstur rumput dan green yang basah dengan cahaya alami dan gerakan kamera yang lembut.',
+      'Beralih dari detail dekat ke satu gambar lebar yang memperlihatkan keindahan tenang dan suasana Bukit Darmo Golf.',
+      'Biarkan suara gerimis dan suasana lapangan menjadi ambience alami yang halus, mendukung visual.',
     ],
     safety: [
       'Rekam hanya saat gerimis ringan dan Golf Operations telah mengizinkan permainan sekaligus pengambilan gambar.',
