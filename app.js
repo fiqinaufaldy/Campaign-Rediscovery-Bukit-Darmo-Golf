@@ -1087,7 +1087,7 @@ function viewPlan() {
             <div class="gantt-header">
               <div class="col-name">Sequence (drag to reorder)</div>
               ${MONTHS.map((m, i) => `<div class="month-heading">${m}<span class="month-resize" data-month-resize="${i}" aria-hidden="true"></span></div>`).join('')}
-              <div class="published-heading" aria-hidden="true"></div>
+              <div class="published-heading" aria-hidden="true"><span class="divider-resize"></span></div>
             </div>
 
             <div class="gantt-rows" id="ganttRows">
@@ -1381,6 +1381,28 @@ function stepBrief(dir) {
 
 function wireView() {
   $$('.plan-grid .gantt-inner').forEach(inner => {
+    const divider = inner.querySelector('.divider-resize');
+    const savedDivider = Number(localStorage.getItem('bdg-timeline-divider-offset') || 0);
+    const setDivider = offset => inner.style.setProperty('--divider-offset', Math.max(-32, Math.min(20, offset)) + 'px');
+    setDivider(savedDivider);
+    divider?.addEventListener('pointerdown', event => {
+      if (document.body.dataset.access !== 'team' || event.button !== 0 || !matchMedia('(min-width:901px)').matches) return;
+      event.preventDefault();
+      const origin = event.clientX;
+      const initial = parseFloat(inner.style.getPropertyValue('--divider-offset')) || 0;
+      divider.setPointerCapture(event.pointerId);
+      const move = e => setDivider(initial + e.clientX - origin);
+      const finish = e => {
+        divider.removeEventListener('pointermove', move);
+        divider.removeEventListener('pointerup', finish);
+        divider.removeEventListener('pointercancel', finish);
+        if (e.type === 'pointercancel') setDivider(initial);
+        else localStorage.setItem('bdg-timeline-divider-offset', String(parseFloat(inner.style.getPropertyValue('--divider-offset')) || 0));
+      };
+      divider.addEventListener('pointermove', move);
+      divider.addEventListener('pointerup', finish);
+      divider.addEventListener('pointercancel', finish);
+    });
     const headings = [...inner.querySelectorAll('.month-heading')];
     const saved = JSON.parse(localStorage.getItem('bdg-timeline-month-widths') || 'null');
     const apply = widths => {
@@ -1392,7 +1414,7 @@ function wireView() {
       const total = widths.reduce((a, b) => a + b, 0);
       inner.style.setProperty('--calendar-width', total + 'px');
       let position = 0;
-      const lines = widths.map(width => {
+      const lines = widths.slice(0, -1).map(width => {
         position += width;
         return `linear-gradient(to right, transparent calc(${position / total * 100}% - 1px), var(--month-line) calc(${position / total * 100}% - 1px) ${position / total * 100}%, transparent ${position / total * 100}%)`;
       });
