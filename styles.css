@@ -2748,6 +2748,23 @@ body[data-access="team"] .schedule-handle {
 .schedule-handle.end::after { right:3px; }
 .schedule-dragging .gantt-bar { box-shadow:0 0 0 2px #ead59d80; cursor:grabbing; }
 .month-heading { position:relative; }
+.plan-grid .col-name { position:relative; }
+.sequence-resize { display:none; }
+@media(min-width:901px) {
+  .plan-grid .gantt-inner[style*="--sequence-width"]:not([style*="--month-columns"]) :is(.gantt-header,.gantt-row) {
+    grid-template-columns:var(--sequence-width) repeat(6,minmax(48px,1fr)) 70px;
+  }
+  .plan-grid .gantt-inner[style*="--sequence-width"]:not([style*="--month-columns"]) {
+    min-width:calc(var(--sequence-width) + 382px);
+  }
+  body[data-access="team"] .sequence-resize {
+    display:block; position:absolute; top:0; bottom:0; right:-5px; width:10px;
+    cursor:col-resize; touch-action:none; z-index:5;
+  }
+  body[data-access="team"] .sequence-resize:hover {
+    background:linear-gradient(90deg,transparent 4px,#ead59d 4px 6px,transparent 6px);
+  }
+}
 .month-resize { display:none; }
 @media(min-width:901px) {
   body[data-access="team"] .month-resize {
