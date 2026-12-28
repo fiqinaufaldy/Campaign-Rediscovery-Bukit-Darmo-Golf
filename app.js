@@ -1369,6 +1369,7 @@ function updateThemePhotoPreview() {
   preview.style.transform = `scale(${$('#themePhotoZoom')?.value ?? theme?.photoAdjust?.zoom ?? 1})`;
 }
 const photoOptions = [...document.querySelectorAll('#themePhoto option')].map(option => ({ value: option.value, label: option.textContent }));
+const briefPhotoOptions = Object.entries(PHOTO_PRESETS).map(([value, url]) => ({ value, label: value.replace(/([A-Z])/g, ' $1').replace(/([a-z])([0-9])/g, '$1 $2'), url }));
 async function photoApi(path, options = {}) {
   if (!photoServerToken) throw new Error('Start the local theme photo helper to manage project image files.');
   const response = await fetch(`http://127.0.0.1:4179${path}`, { ...options, headers: { ...(options.headers || {}), 'X-BDG-Token': photoServerToken } });
@@ -1452,7 +1453,7 @@ function updateBriefPhotoPreview() {
 function loadBriefPhotoControls(brief = {}) {
   const select = $('#briefPhotoLibrary');
   select.replaceChildren();
-  [...photoOptions, ...PHOTO_LIBRARY.map(photo => ({ value: photo.name, label: photo.label, url: photo.url }))].forEach(photo => {
+  [...briefPhotoOptions, ...PHOTO_LIBRARY.map(photo => ({ value: photo.name, label: photo.label, url: photo.url }))].forEach(photo => {
     const option = document.createElement('option'); option.value = photo.value; option.textContent = photo.label; select.append(option);
   });
   select.value = brief.photo || $('#briefPhoto').value || 'course';
