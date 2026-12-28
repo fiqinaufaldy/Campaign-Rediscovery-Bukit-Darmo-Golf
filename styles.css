@@ -2704,6 +2704,23 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   white-space:nowrap; padding:4px 7px; font-size:10px;
 }
 .plan-grid .gantt-label { min-width:0; }
+.plan-grid .gantt-header .published-heading {
+  border:0;
+}
+.plan-grid .published-cell {
+  border:0;
+  justify-self:stretch;
+  align-self:stretch;
+  display:grid;
+  place-items:center;
+  padding:0;
+}
+.plan-grid input.pub-check {
+  box-sizing:border-box;
+  margin:0;
+  justify-self:center;
+  align-self:center;
+}
 @media(max-width:900px) {
   .plan-grid .gantt-item { padding-right:36px; }
   .plan-grid .published-cell { padding:3px; }
