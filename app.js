@@ -1085,9 +1085,9 @@ function viewPlan() {
         <div class="gantt-track-wrap">
           <div class="gantt-inner">
             <div class="gantt-header">
-              <div class="col-name">Sequence (drag to reorder)<span class="sequence-resize" aria-hidden="true"></span></div>
+              <div class="col-name">Sequence (drag to reorder)</div>
               ${MONTHS.map((m, i) => `<div class="month-heading">${m}<span class="month-resize" data-month-resize="${i}" aria-hidden="true"></span></div>`).join('')}
-              <div class="published-heading" aria-hidden="true"><span class="divider-resize"></span></div>
+              <div class="published-heading" aria-hidden="true"></div>
             </div>
 
             <div class="gantt-rows" id="ganttRows">
@@ -1104,7 +1104,7 @@ function viewPlan() {
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
                         <strong>${esc(b.title)}</strong>
-                        <small><span class="timeline-pillar" data-pillar="${esc(pillar)}">${esc(pillar)}</span> <span>${esc(b.duration)}</span></small>
+                        <small><span class="timeline-pillar" data-pillar="${esc(pillar)}">${esc(pillar)}</span></small>
                       </div>
                     </div>
                     <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span};" data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${period} · ${esc(b.status || 'Draft')}">
@@ -1365,50 +1365,6 @@ function stepBrief(dir) {
 
 function wireView() {
   $$('.plan-grid .gantt-inner').forEach(inner => {
-    const sequenceHandle = inner.querySelector('.sequence-resize');
-    const savedSequence = Number(localStorage.getItem('bdg-timeline-sequence-width'));
-    const setSequence = width => inner.style.setProperty('--sequence-width', Math.max(220, Math.min(600, width)) + 'px');
-    if (savedSequence >= 220 && savedSequence <= 600) setSequence(savedSequence);
-    sequenceHandle?.addEventListener('pointerdown', event => {
-      if (document.body.dataset.access !== 'team' || event.button !== 0 || !matchMedia('(min-width:901px)').matches) return;
-      event.preventDefault();
-      const origin = event.clientX;
-      const initial = inner.querySelector('.col-name').getBoundingClientRect().width;
-      sequenceHandle.setPointerCapture(event.pointerId);
-      const move = e => setSequence(initial + e.clientX - origin);
-      const finish = e => {
-        sequenceHandle.removeEventListener('pointermove', move);
-        sequenceHandle.removeEventListener('pointerup', finish);
-        sequenceHandle.removeEventListener('pointercancel', finish);
-        if (e.type === 'pointercancel') setSequence(initial);
-        else localStorage.setItem('bdg-timeline-sequence-width', String(parseFloat(inner.style.getPropertyValue('--sequence-width')) || initial));
-      };
-      sequenceHandle.addEventListener('pointermove', move);
-      sequenceHandle.addEventListener('pointerup', finish);
-      sequenceHandle.addEventListener('pointercancel', finish);
-    });
-    const divider = inner.querySelector('.divider-resize');
-    const savedDivider = Number(localStorage.getItem('bdg-timeline-divider-offset') || 0);
-    const setDivider = offset => inner.style.setProperty('--divider-offset', Math.max(-32, Math.min(20, offset)) + 'px');
-    setDivider(savedDivider);
-    divider?.addEventListener('pointerdown', event => {
-      if (document.body.dataset.access !== 'team' || event.button !== 0 || !matchMedia('(min-width:901px)').matches) return;
-      event.preventDefault();
-      const origin = event.clientX;
-      const initial = parseFloat(inner.style.getPropertyValue('--divider-offset')) || 0;
-      divider.setPointerCapture(event.pointerId);
-      const move = e => setDivider(initial + e.clientX - origin);
-      const finish = e => {
-        divider.removeEventListener('pointermove', move);
-        divider.removeEventListener('pointerup', finish);
-        divider.removeEventListener('pointercancel', finish);
-        if (e.type === 'pointercancel') setDivider(initial);
-        else localStorage.setItem('bdg-timeline-divider-offset', String(parseFloat(inner.style.getPropertyValue('--divider-offset')) || 0));
-      };
-      divider.addEventListener('pointermove', move);
-      divider.addEventListener('pointerup', finish);
-      divider.addEventListener('pointercancel', finish);
-    });
     const headings = [...inner.querySelectorAll('.month-heading')];
     const saved = JSON.parse(localStorage.getItem('bdg-timeline-month-widths') || 'null');
     const apply = widths => {
