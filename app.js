@@ -62,10 +62,10 @@ const SEED_BRIEFS = [
     ost: 'After the Rain, the Game Goes On.',
     cta: 'Rediscover the Joy of Golf at Bukit Darmo Golf.',
     focus: [
-      ['The Wait', 'Open on black with a brief weather siren. Cut to the golfers back under shelter. From their viewpoint, show heavy rain sweeping across the empty fairway and drops splashing on the green as the rain eases.'],
-      ['The All-Clear', 'Show the course check and the moment the group gets the go-ahead from Golf Operations.'],
-      ['The First Swing Back', 'Follow the same golfer back to the ball. Hold on the first swing and the sound of impact.'],
-      ['Right Where We Left Off', 'Catch a smile between playing partners, then pull back to reveal the rain-washed fairway.'],
+      ['Siren Sends Us In', 'Open on black with a brief weather siren. Show the golfers returning from the course to shelter.'],
+      ['Rain Sweeps the Fairway', 'From shelter, show heavy rain sweeping across the empty fairway and water splashing on the green as the rain eases.'],
+      ['All Clear to Play', 'Show Golf Operations inspecting the course and giving the group the all-clear to resume play.'],
+      ['First Swing After Rain', 'Follow the same golfer back to the ball for the first swing; end on the group picking up their round.'],
     ],
     visual: [
       'Open with rain on the roof and quiet glances between the golfers.',

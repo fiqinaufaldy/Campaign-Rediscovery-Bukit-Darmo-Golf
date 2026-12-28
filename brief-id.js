@@ -91,10 +91,10 @@ const BDG_BRIEF_DETAILS = {
     ost: 'Hujan Reda, Permainan Berlanjut.',
     cta: 'Temukan Kembali Serunya Bermain di Bukit Darmo Golf.',
     focus: [
-      ['Menunggu Hujan Reda', 'Buka dengan layar gelap dan suara sirine singkat. Tampilkan para pegolf yang baru kembali ke tempat berteduh. Dari sudut pandang mereka, perlihatkan hujan deras menyapu fairway yang kosong, lalu percikan air di green saat hujan mulai reda.'],
-      ['Izin Kembali Bermain', 'Tampilkan pemeriksaan lapangan dan momen saat Golf Operations memberi izin kepada para pegolf untuk kembali bermain.'],
-      ['Ayunan Pertama', 'Ikuti pegolf yang sama kembali ke bolanya. Tahan gambar saat ia mengayun dan biarkan suara pukulan terdengar jelas.'],
-      ['Melanjutkan Permainan', 'Tangkap senyum antarteman, lalu tarik kamera menjauh untuk memperlihatkan hamparan fairway sehabis hujan.'],
+      ['Sirene, Kembali Berteduh', 'Buka dengan layar gelap dan sirene cuaca singkat. Tampilkan para pegolf kembali dari lapangan menuju tempat berteduh.'],
+      ['Hujan Menyapu Fairway', 'Dari tempat berteduh, perlihatkan hujan deras menyapu fairway yang kosong dan air memercik di green saat hujan mulai reda.'],
+      ['Lapangan Siap untuk Bermain', 'Tampilkan Golf Operations memeriksa lapangan lalu memberi izin kepada rombongan untuk melanjutkan permainan.'],
+      ['Ayunan Pertama Usai Hujan', 'Ikuti pegolf yang sama kembali ke bolanya untuk melakukan ayunan pertama; tutup dengan rombongan melanjutkan permainan.'],
     ],
     visual: [
       'Buka dengan suara hujan di atap dan tatapan antarpemain yang menunggu.',
