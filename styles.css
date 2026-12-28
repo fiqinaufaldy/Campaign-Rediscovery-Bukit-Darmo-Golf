@@ -2789,3 +2789,6 @@ body[data-access="team"] .schedule-handle {
 .page-head .page-heading-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
 .page-head .hero-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400; }
 .page-head .btn, .page-head .month-pill, .page-head .pill-tab { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; }
+
+.page-head .page-heading-title { font-size: clamp(32px, 3.5vw, 52px); line-height: 1.1; }
+.page-head .page-heading-label { color: #ead59d; margin-bottom: 8px; }
