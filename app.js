@@ -346,11 +346,45 @@ const state = {
   dragBriefId: null,
 };
 
+let saveVersion = 0;
+let noticeTimer;
+let confirmedPillars = new Map();
+
+function syncNotice(kind, message) {
+  const el = $('#syncNotice');
+  clearTimeout(noticeTimer);
+  el.dataset.kind = kind;
+  el.textContent = message;
+  el.hidden = false;
+  if (kind === 'saved') noticeTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+function pillarMap(rows) {
+  return new Map(rows.map(b => [String(b.id), String(b.pillar || '').trim()]));
+}
+
 function pushToSheet() {
   remoteSaveTimer = null;
-  lastRemoteSave = bridgeRequest('save', { data: { themes, briefs, milestones } })
-    .then((result) => { if (!result.ok) throw new Error(result.error || 'Could not save to Sheets.'); })
-    .catch((error) => showToast(error.message || 'Google Sheets save failed.'));
+  const version = saveVersion;
+  lastRemoteSave = lastRemoteSave.then(async () => {
+    if (version !== saveVersion) return;
+    const expected = pillarMap(briefs);
+    const result = await bridgeRequest('save', { data: { themes, briefs, milestones } });
+    if (!result.ok) throw new Error('Save failed');
+    const changed = [...expected].filter(([id, p]) => p !== (confirmedPillars.get(id) || ''));
+    if (changed.length) {
+      const check = await bridgeRequest('read', {});
+      if (!check.ok || !Array.isArray(check.data?.briefs)) throw new Error('Read failed');
+      confirmedPillars = pillarMap(check.data.briefs);
+      if (changed.some(([id, p]) => confirmedPillars.get(id) !== p)) {
+        if (version === saveVersion) syncNotice('error', 'Content Pillar not synced · Check Briefs → pillar');
+        return;
+      }
+    }
+    if (version === saveVersion) syncNotice('saved', '✓ Synced to Google Sheets');
+  }).catch(() => {
+    if (version === saveVersion) syncNotice('error', 'Sync unconfirmed · Saved on this device');
+  });
   return lastRemoteSave;
 }
 
@@ -370,8 +404,12 @@ function saveAll() {
   localStorage.setItem(STORAGE_KEYS.briefs, JSON.stringify(briefs));
   localStorage.setItem(STORAGE_KEYS.milestones, JSON.stringify(milestones));
   if (sheetReady) {
+    saveVersion++;
+    syncNotice('saving', 'Saving to Google Sheets…');
     clearTimeout(remoteSaveTimer);
     remoteSaveTimer = setTimeout(pushToSheet, 350);
+  } else {
+    syncNotice('error', 'Saved on this device only · Sheets disconnected');
   }
   updateNotifIndicator();
 }
@@ -433,11 +471,15 @@ function applyRemoteData(data) {
 function loadFromSheet() {
   return bridgeRequest('read', {}).then((result) => {
     if (!result.ok) throw new Error(result.error || 'Could not read Sheets.');
+    confirmedPillars = pillarMap(result.data?.briefs || []);
     sheetReady = true;
     applyRemoteData(result.data);
     updateNotifIndicator();
     render();
-  }).catch((error) => showToast(error.message || 'Google Sheets load failed.'));
+  }).catch(() => {
+    sheetReady = false;
+    syncNotice('error', 'Sheets disconnected · Changes will stay on this device');
+  });
 }
 
 function closeAccessGate(role) {
@@ -1653,12 +1695,10 @@ function initGlobal() {
     if (state.editingBriefId) {
       const b = briefs.find((x) => x.id === state.editingBriefId);
       if (b) Object.assign(b, data);
-      showToast(`Updated brief "${title}".`);
     } else {
       const created = { id: 'b' + Date.now(), themeId: state.themeId, ...data };
       briefs.push(created);
       state.briefId = created.id;
-      showToast(`Added brief "${title}".`);
     }
     saveAll();
     $('#briefModal').close();

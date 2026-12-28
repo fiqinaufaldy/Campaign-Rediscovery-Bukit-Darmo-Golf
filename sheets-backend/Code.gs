@@ -30,7 +30,7 @@ function handle_(p, nonce) {
     if (!Array.isArray(data.themes) || !data.themes.length || !Array.isArray(data.briefs) || !Array.isArray(data.milestones)) {
       return reply_({ ok: false, error: 'Campaign data is incomplete.' }, nonce);
     }
-    const lock = LockService.getDocumentLock();
+    const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
       writeTab_('Themes', data.themes);

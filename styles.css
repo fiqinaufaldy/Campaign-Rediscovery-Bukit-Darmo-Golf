@@ -2619,3 +2619,13 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
   .plan-grid .gantt-bar-wrap { margin:0 2px; min-height:44px; }
   .plan-grid .gantt-bar { font-size:clamp(10px,2.6vw,12px); }
 }
+
+#syncNotice {
+  position:fixed; top:calc(16px + env(safe-area-inset-top)); right:16px;
+  max-width:calc(100vw - 32px); z-index:100; pointer-events:none;
+  padding:11px 16px; border:1px solid currentColor; border-radius:14px;
+  background:#09372f; color:#ead59d; font-size:13px; font-weight:600;
+  box-shadow:0 6px 24px #001b1655;
+}
+#syncNotice[data-kind="saved"] { color:#a4edbe; }
+#syncNotice[data-kind="error"] { background:#462523; color:#ffd2bf; }
