@@ -1,7 +1,7 @@
 // Indonesian copy keyed by title, so it remains available when Sheet IDs change.
 // Custom briefs can supply an optional translations.id object with the same fields.
 const BDG_BRIEF_ID = {
-  'Back to the Course': ['Ikuti sekelompok pegolf di Bukit Darmo Golf saat menunggu hujan reda. Tangkap kegembiraan mereka ketika Golf Operations mengizinkan permainan berlanjut.', 'Bangkitkan antusiasme penonton untuk kembali menikmati lapangan yang terasa segar setelah hujan.'],
+  'Back to the Course': ['Hujan deras tiba-tiba menghentikan permainan. Ikuti para pegolf yang baru kembali dari lapangan, berbagi cerita sambil berteduh, lalu melanjutkan permainan di lapangan yang terasa segar setelah Golf Operations memberi izin.', 'Tangkap rasa tak sabar saat menunggu, kegembiraan saat kembali ke lapangan, dan kepuasan mengayun lagi setelah permainan mendadak tertunda oleh hujan.'],
   'While the Rain Falls': ['Nikmati sisi tenang Bukit Darmo Golf lewat suara gerimis di payung, langkah kaki di rumput, dan bola yang masuk ke lubang saat Golf Operations mengizinkan permainan.', 'Ajak penonton mendengar dan merasakan suasana bermain golf di tengah gerimis ketika kondisi aman.'],
   "Don't Let the Rain Ruin Your Game": ['Bagikan empat kiat praktis untuk menyiapkan perlengkapan, menjaga grip tetap kering, memeriksa pijakan, dan menentukan pukulan saat lapangan basah.', 'Bekali pegolf dengan langkah praktis yang bisa diterapkan saat lapangan basah dan kondisi aman untuk bermain.'],
   'The Hands Behind the Course': ['Ikuti seorang anggota tim perawatan Bukit Darmo Golf saat memeriksa dan merawat lapangan setelah hujan. Perlihatkan bagian dari pekerjaannya yang jarang dilihat pegolf.', 'Ajak penonton menghargai orang-orang yang setiap hari merawat lapangan agar pegolf dapat menikmati permainan di Bukit Darmo Golf.'],
@@ -85,25 +85,29 @@ function hasBriefTranslation(brief, field) {
 
 const BDG_BRIEF_DETAILS = {
   'Back to the Course': {
-    concept: 'Melanjutkan Permainan Setelah Hujan',
-    hook: 'Masih ingat rasanya mengayun stik pertama kali setelah hujan?',
-    key: 'Fairway yang segar, udara yang lebih sejuk, dan serunya melanjutkan permainan yang sempat tertunda.',
-    ost: 'Hujan Reda, Permainan Berlanjut.',
+    concept: 'Jeda di Tengah Permainan',
+    hook: 'Padahal, permainan lagi seru-serunya…',
+    key: 'Kadang, jeda sejenak membuat ayunan berikutnya terasa lebih memuaskan.',
+    ost: 'Jeda di Tengah Permainan. Awal yang Baru. Permainan Berlanjut.',
     cta: 'Temukan Kembali Serunya Bermain di Bukit Darmo Golf.',
     focus: [
-      ['Menunggu Hujan Reda', 'Dari tempat berteduh, ambil gambar para pegolf yang memandangi sisa tetes hujan di balik deretan tas golf.'],
-      ['Izin Kembali Bermain', 'Tampilkan pemeriksaan lapangan dan momen saat Golf Operations memberi izin kepada para pegolf untuk kembali bermain.'],
-      ['Ayunan Pertama', 'Ikuti pegolf yang sama kembali ke bolanya. Tahan gambar saat ia mengayun dan biarkan suara pukulan terdengar jelas.'],
-      ['Melanjutkan Permainan', 'Tangkap senyum antarteman, lalu tarik kamera menjauh untuk memperlihatkan hamparan fairway sehabis hujan.'],
+      ['00–04 dtk · Sirine Peringatan', 'Buka dengan layar gelap. Suara sirine peringatan cuaca memecah keheningan, disusul gemuruh hujan deras.'],
+      ['04–12 dtk · Jeda Tak Terduga', 'Para pegolf baru kembali dari lapangan dan sudah berada di tempat berteduh. Salah satunya melepas sarung tangan yang basah, mengusap wajah, lalu memandang hujan.'],
+      ['12–20 dtk · Menunggu Hujan Reda', 'Mereka bercanda sambil menikmati minuman. Seorang pegolf sesekali melirik ke arah fairway.'],
+      ['20–28 dtk · Hujan Reda', 'Beralih dari tetes air terakhir di daun ke pemeriksaan lapangan. Tampilkan saat para pegolf menerima izin bermain dari Golf Operations.'],
+      ['28–45 dtk · Kembali ke Lapangan', 'Dari sudut yang sama, sorot pegolf tadi mengenakan sarung tangan, mengambil stik, lalu kembali ke bolanya. Tahan gambar pada ayunan pertama.'],
+      ['45–55 dtk · Permainan Berlanjut', 'Ikuti bola yang bergulir di green hingga masuk ke lubang. Tangkap senyum para pegolf, lalu tutup dengan gambar lebar Bukit Darmo Golf dan ajakan bermain.'],
     ],
     visual: [
-      'Buka dengan suara hujan di atap dan tatapan antarpemain yang menunggu.',
-      'Gunakan suara pukulan pertama sebagai tanda peralihan ke gambar yang lebih cerah dan tempo yang lebih cepat.',
-      'Padukan ekspresi para pegolf dari dekat dengan gambar lebar fairway yang sama di BDG.',
+      'Tampilkan kalimat pembuka di layar gelap. Biarkan suara sirine, hujan, dan percakapan terdengar tanpa musik.',
+      'Ambil gambar saat pegolf melepas dan mengenakan kembali sarung tangan dari sudut yang sama untuk menghubungkan kedua momen.',
+      'Masukkan musik yang membangun semangat setelah izin bermain diberikan. Percepat tempo sambil menjaga suara pukulan pertama dan putt terakhir tetap jelas.',
+      'Tampilkan tiga kalimat teks layar satu per satu saat para pegolf berteduh, kembali bermain, dan menyelesaikan hole.',
     ],
     safety: [
-      'Saat alarm cuaca berbunyi, hentikan permainan dan perekaman di area terbuka. Rekam suasana menunggu hanya dari tempat berlindung.',
-      'Tampilkan izin resmi dari Golf Operations setelah pemeriksaan. Lanjutkan permainan dan perekaman di lapangan hanya setelah mendapat izin.',
+      'Tambahkan rekaman sirine yang disetujui Golf Operations saat penyuntingan. Jangan membunyikan alarm lapangan untuk syuting.',
+      'Jika peringatan sungguhan berbunyi, segera hentikan permainan dan perekaman di area terbuka. Rekam adegan menunggu hanya dari tempat berlindung yang disetujui.',
+      'Gunakan rekaman resmi pemeriksaan dan pemberian izin. Lanjutkan permainan dan syuting di lapangan hanya setelah Golf Operations memberi izin.',
     ],
   },
   'While the Rain Falls': {
