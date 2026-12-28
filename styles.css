@@ -634,6 +634,37 @@ body {
   border: 1.5px solid var(--gold-champagne);
   box-shadow: 0 0 0 2px rgba(234, 213, 157, 0.16), 0 14px 32px rgba(0, 0, 0, 0.28);
 }
+.theme-card-wrap {
+  position: relative;
+  min-width: 0;
+}
+.theme-card-edit {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgba(234, 213, 157, 0.58);
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(4, 28, 23, 0.82);
+  backdrop-filter: blur(8px);
+  font: 600 10.5px var(--font-sans);
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+.theme-card-edit:hover {
+  color: #1f2e24;
+  background: var(--gold-champagne);
+  border-color: var(--gold-champagne);
+}
+.theme-card-edit svg {
+  width: 12px;
+  height: 12px;
+}
 
 .photo {
   position: relative;

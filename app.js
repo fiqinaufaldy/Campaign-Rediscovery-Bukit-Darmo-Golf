@@ -853,16 +853,19 @@ function viewCampaigns() {
     <section class="panel glass">
       <div class="theme-select-grid">
         ${themes.map((t) => `
-          <article class="theme-card ${t.id === state.themeId ? 'selected' : ''}" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
-            <div class="photo">${themePhotoMarkup(t)}
-              <span class="month-pill">${esc(t.period)}</span>
-            </div>
-            <div class="theme-copy">
-              <h3>${esc(t.name)}</h3>
-            <p>${esc(t.desc || '')}</p>
-            </div>
-            <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
-          </article>
+          <div class="theme-card-wrap">
+            <article class="theme-card ${t.id === state.themeId ? 'selected' : ''}" data-open-theme="${esc(t.id)}" tabindex="0" role="button">
+              <div class="photo">${themePhotoMarkup(t)}
+                <span class="month-pill">${esc(t.period)}</span>
+              </div>
+              <div class="theme-copy">
+                <h3>${esc(t.name)}</h3>
+                <p>${esc(t.desc || '')}</p>
+              </div>
+              <span class="round-arrow" aria-hidden="true">${icon('arrow')}</span>
+            </article>
+            <button class="theme-card-edit team-only" type="button" data-edit-theme="${esc(t.id)}" aria-label="Edit ${esc(t.name)}">${icon('edit')}<span>Edit</span></button>
+          </div>
         `).join('')}
         <button class="add-tile" type="button" id="addThemeTile">
           <span class="plus-circle">＋</span>
@@ -1863,6 +1866,9 @@ function wireView() {
   $('#addThemeBtn')?.addEventListener('click', () => openThemeModal(null));
   $('#addThemeTile')?.addEventListener('click', () => openThemeModal(null));
   $('#editThemeBtn')?.addEventListener('click', () => openThemeModal(state.themeId));
+  $$('[data-edit-theme]', $('#view')).forEach((button) => {
+    button.addEventListener('click', () => openThemeModal(button.dataset.editTheme));
+  });
   $('#addBriefBtn')?.addEventListener('click', () => openBriefModal(null));
   $('#emptyAddBrief')?.addEventListener('click', () => openBriefModal(null));
   $('#emptyAddBrief2')?.addEventListener('click', () => openBriefModal(null));
