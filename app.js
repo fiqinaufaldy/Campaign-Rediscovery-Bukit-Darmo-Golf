@@ -1020,7 +1020,8 @@ function viewPlan() {
                 const start = clampMonth(b.startMonth);
                 const span = Math.max(1, Math.min(7 - start, Number(b.spanMonths) || 1));
                 const colStart = start + 1;
-                const barCls = b.status === 'Ready' ? 'ready' : b.status === 'In Progress' ? 'progress' : '';
+                const pillar = resolvePillar(b) || 'Belum punya pilar';
+                const period = span === 1 ? MONTHS[start - 1] : MONTHS[start - 1] + ' – ' + MONTHS[start + span - 2];
                 return `
                   ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? `<div class="timeline-theme-label">${esc(themes.find(t => t.id === b.themeId)?.name || 'Other content')}</div>` : ''}
                   <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}">
@@ -1028,15 +1029,15 @@ function viewPlan() {
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
                         <strong>${esc(b.title)}</strong>
-                        <small>${esc(b.status || 'Draft')} · ${esc(b.duration)}</small>
+                        <small><span class="timeline-pillar" data-pillar="${esc(pillar)}">${esc(pillar)}</span> <span>${esc(b.duration)}</span></small>
                       </div>
                       <div class="reorder-btns">
                         <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="-1" title="Move up" ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? 'disabled' : ''}>↑</button>
                         <button class="mini-btn" type="button" data-move="${esc(b.id)}" data-dir="1" title="Move down" ${idx === filteredBriefs.length - 1 || filteredBriefs[idx + 1].themeId !== b.themeId ? 'disabled' : ''}>↓</button>
                       </div>
                     </div>
-                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span}; " data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${MONTHS[start-1]} – ${MONTHS[start+span-2]} · ${esc(b.status || 'Draft')}">
-                      <div class="gantt-bar ${barCls}" style="width:${100 * (span - 1) / span}%">${esc(b.status || 'Draft')}</div>
+                    <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span}; " data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${period} · ${esc(b.status || 'Draft')}">
+                      <div class="gantt-bar">${period}</div>
                     </div>
                   </div>
                 `;
