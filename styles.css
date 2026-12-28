@@ -2716,6 +2716,10 @@ body[data-access="guest"] [data-toggle-ms] { display: none !important; }
 }
 .plan-grid .published-cell { position:relative; }
 .plan-grid .gantt-row::before { box-shadow:none; }
+.plan-grid .gantt-row::before { border-left:1px solid var(--month-line); }
+.plan-grid .gantt-header > .month-heading:nth-child(2) {
+  border-left:1px solid var(--month-line);
+}
 @media(max-width:900px) {
   .plan-grid .published-cell { position:absolute; }
   .plan-grid .published-cell::after { content:none; }
