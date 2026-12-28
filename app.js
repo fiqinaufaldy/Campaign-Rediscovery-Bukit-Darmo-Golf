@@ -1129,22 +1129,6 @@ function viewPlan() {
 
       ${campaignProgressPanel()}
     </section>
-    <section class="panel glass">
-        <div class="milestone-head">${icon('flag')} Milestones &amp; Ops Check</div>
-        <div class="milestone-list">
-          ${milestones.map((m) => `
-            <div class="milestone-item ${m.done ? 'done' : ''}">
-              <button class="check-circle" type="button" data-toggle-ms="${esc(m.id)}" aria-label="Toggle ${esc(m.label)}">${icon('check')}</button>
-              <span>${esc(m.label)}</span>
-              <button class="mini-btn" type="button" data-del-ms="${esc(m.id)}" title="Remove milestone">×</button>
-            </div>
-          `).join('')}
-        </div>
-        <form class="milestone-add" id="msForm">
-          <input id="msInput" placeholder="Add ops milestone…" required>
-          <button class="btn gold sm" type="submit">Add</button>
-        </form>
-    </section>
   `;
 }
 
@@ -1655,31 +1639,6 @@ function wireView() {
       render();
       showToast(`Publishing order updated.`);
     });
-  });
-
-  // Milestones
-  $$('[data-toggle-ms]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = milestones.find((x) => x.id === btn.dataset.toggleMs);
-      if (m) { m.done = !m.done; saveAll(); render(); }
-    });
-  });
-  $$('[data-del-ms]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      milestones = milestones.filter((x) => x.id !== btn.dataset.delMs);
-      saveAll();
-      render();
-    });
-  });
-  $('#msForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = $('#msInput');
-    const label = input.value.trim();
-    if (!label) return;
-    milestones.push({ id: 'm' + Date.now(), label, done: false });
-    saveAll();
-    render();
-    showToast('Milestone added.');
   });
 
   // Workspace data and backup actions
