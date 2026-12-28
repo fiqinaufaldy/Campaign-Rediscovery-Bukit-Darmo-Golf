@@ -288,10 +288,10 @@ const SEED_THEMES = [
     overview: ['Golf Experience celebrates the people, friendly competition, and shared moments that make a round memorable.'], flowIntro: 'Six social and competitive stories bring golfers together.', recommendations: ['Keep competition friendly.', 'Explain challenges clearly.', 'Coordinate access and safe play with Golf Operations.'], conclusion: ['Golf is one game with countless ways to connect.'],
   },
   {
-    id: 'more', name: 'The Things That Make Us Different', accentWord: 'The Things That', restWord: 'Make Us Different',
+    id: 'more', name: 'What Makes Bukit Darmo Golf Different?', accentWord: 'What Makes', restWord: 'Bukit Darmo Golf Different?',
     period: 'MAR – MAY', periodFull: 'March – May 2027', startMonth: 3, spanMonths: 3,
     desc: 'Nature, location, course, moments, and events that make BDG different.', tagline: 'Discover What Makes Us Different.', quote: '18 Holes. Many Ways to Experience BDG.', photo: 'differentTheme',
-    overview: ['The Things That Make Us Different explores the nature, location, course, lifestyle moments, and events that give Bukit Darmo Golf its character.'], flowIntro: 'Five stories reveal different reasons to discover BDG.', recommendations: ['Verify location, course, and event details with relevant teams.', 'Capture wildlife without disturbing it.', 'Coordinate guest access and filming consent.'], conclusion: ['Discover what makes Bukit Darmo Golf different.'],
+    overview: ['This theme explores the nature, location, course, lifestyle moments, and events that give Bukit Darmo Golf its character.'], flowIntro: 'Five stories reveal different reasons to discover BDG.', recommendations: ['Verify location, course, and event details with relevant teams.', 'Capture wildlife without disturbing it.', 'Coordinate guest access and filming consent.'], conclusion: ['Discover what makes Bukit Darmo Golf different.'],
   },
   {
     id: 'green',
