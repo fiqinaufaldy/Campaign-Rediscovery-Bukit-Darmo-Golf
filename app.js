@@ -1086,7 +1086,7 @@ function viewPlan() {
           <div class="gantt-inner">
             <div class="gantt-header">
               <div class="col-name">Sequence (drag to reorder)</div>
-              ${MONTHS.map((m) => `<div>${m}</div>`).join('')}
+              ${MONTHS.map((m, i) => `<div class="month-heading">${m}<span class="month-resize" data-month-resize="${i}" aria-hidden="true"></span></div>`).join('')}
               <div class="published-heading" aria-hidden="true"></div>
             </div>
 
@@ -1108,7 +1108,11 @@ function viewPlan() {
                       </div>
                     </div>
                     <div class="gantt-bar-wrap" style="grid-column: ${colStart} / span ${span};" data-edit-sched="${esc(b.id)}" title="${esc(b.title)} · ${period} · ${esc(b.status || 'Draft')}">
-                      <div class="gantt-bar">${period}</div>
+                      <div class="gantt-bar">
+                        <span class="schedule-handle start" data-resize="start" aria-hidden="true"></span>
+                        <span class="schedule-period">${period}</span>
+                        <span class="schedule-handle end" data-resize="end" aria-hidden="true"></span>
+                      </div>
                     </div>
                     <label class="published-cell" title="Published">
                       <input type="checkbox" class="pub-check" data-published="${esc(b.id)}" aria-label="Published — ${esc(b.title)}" ${b.status === 'Published' ? 'checked' : ''} ${document.body.dataset.access === 'team' ? '' : 'disabled'}>
@@ -1376,6 +1380,58 @@ function stepBrief(dir) {
 }
 
 function wireView() {
+  $$('.plan-grid .gantt-inner').forEach(inner => {
+    const headings = [...inner.querySelectorAll('.month-heading')];
+    const saved = JSON.parse(localStorage.getItem('bdg-timeline-month-widths') || 'null');
+    const apply = widths => {
+      if (!inner.style.getPropertyValue('--sequence-width')) {
+        const nameWidth = inner.querySelector('.col-name').getBoundingClientRect().width;
+        inner.style.setProperty('--sequence-width', Math.max(220, nameWidth) + 'px');
+      }
+      inner.style.setProperty('--month-columns', widths.map(n => n + 'px').join(' '));
+      const total = widths.reduce((a, b) => a + b, 0);
+      inner.style.setProperty('--calendar-width', total + 'px');
+      let position = 0;
+      const lines = widths.map(width => {
+        position += width;
+        return `linear-gradient(to right, transparent calc(${position / total * 100}% - 1px), var(--month-line) calc(${position / total * 100}% - 1px) ${position / total * 100}%, transparent ${position / total * 100}%)`;
+      });
+      inner.style.setProperty('--month-lines', lines.join(','));
+    };
+    if (Array.isArray(saved) && saved.length === 6 && saved.every(n => Number.isFinite(n) && n >= 48) && matchMedia('(min-width:901px)').matches) apply(saved);
+    inner.querySelectorAll('[data-month-resize]').forEach(handle => {
+      handle.addEventListener('pointerdown', event => {
+        if (document.body.dataset.access !== 'team' || event.button !== 0 || !matchMedia('(min-width:901px)').matches) return;
+        event.preventDefault();
+        const widths = headings.map(h => h.getBoundingClientRect().width);
+        const index = Number(handle.dataset.monthResize);
+        const origin = event.clientX;
+        handle.setPointerCapture(event.pointerId);
+        const move = e => {
+          widths[index] = Math.max(48, Math.min(240, headings[index].dataset.startWidth * 1 + e.clientX - origin));
+          apply(widths);
+        };
+        headings[index].dataset.startWidth = widths[index];
+        const finish = e => {
+          handle.removeEventListener('pointermove', move);
+          handle.removeEventListener('pointerup', finish);
+          handle.removeEventListener('pointercancel', finish);
+          if (e.type === 'pointercancel') {
+            inner.style.removeProperty('--month-columns');
+            inner.style.removeProperty('--month-lines');
+            inner.style.removeProperty('--sequence-width');
+            inner.style.removeProperty('--calendar-width');
+            if (Array.isArray(saved)) apply(saved);
+          } else {
+            localStorage.setItem('bdg-timeline-month-widths', JSON.stringify(widths));
+          }
+        };
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('pointerup', finish);
+        handle.addEventListener('pointercancel', finish);
+      });
+    });
+  });
   $$('[data-published]').forEach(box => {
     box.addEventListener('change', () => {
       const b = briefs.find(item => item.id === box.dataset.published);
@@ -1455,9 +1511,65 @@ function wireView() {
   });
   $('#scheduleBtn')?.addEventListener('click', () => openScheduleModal());
   $$('[data-edit-sched]').forEach((bar) => {
-    bar.addEventListener('click', () => {
-      if (document.body.dataset.access === 'guest') return;
-      openScheduleModal(bar.dataset.editSched);
+    bar.addEventListener('pointerdown', (event) => {
+      if (document.body.dataset.access !== 'team' || event.button !== 0) return;
+      const brief = briefs.find(b => b.id === bar.dataset.editSched);
+      const months = [...bar.closest('.gantt-inner').querySelectorAll('.gantt-header > div')].slice(1, 7);
+      if (!brief || months.length !== 6) return;
+      const centers = months.map(month => {
+        const rect = month.getBoundingClientRect();
+        return rect.left + rect.width / 2;
+      });
+      const row = bar.closest('.gantt-row');
+      const mode = event.target.closest('[data-resize]')?.dataset.resize || 'move';
+      const originalStart = clampMonth(brief.startMonth);
+      const originalEnd = Math.min(6, originalStart + Math.max(1, Number(brief.spanMonths) || 1) - 1);
+      const originX = event.clientX;
+      let start = originalStart, end = originalEnd, moved = false;
+      row.draggable = false;
+      bar.setPointerCapture(event.pointerId);
+      event.preventDefault();
+      const move = e => {
+        const anchor = mode === 'end' ? originalEnd : originalStart;
+        const target = centers[anchor - 1] + e.clientX - originX;
+        const nearest = centers.reduce((best, center, i) =>
+          Math.abs(center - target) < Math.abs(centers[best] - target) ? i : best, 0);
+        const delta = nearest + 1 - anchor;
+        if (Math.abs(e.clientX - originX) > 5) moved = true;
+        if (mode === 'start') {
+          start = Math.max(1, Math.min(originalEnd, originalStart + delta));
+        } else if (mode === 'end') {
+          end = Math.max(originalStart, Math.min(6, originalEnd + delta));
+        } else {
+          start = Math.max(1, Math.min(7 - (originalEnd - originalStart + 1), originalStart + delta));
+          end = start + originalEnd - originalStart;
+        }
+        if (!moved) return;
+        bar.classList.add('schedule-dragging');
+        bar.style.gridColumn = `${start + 1} / span ${end - start + 1}`;
+        bar.querySelector('.schedule-period').textContent = start === end ? MONTHS[start - 1] : MONTHS[start - 1] + ' – ' + MONTHS[end - 1];
+      };
+      const finish = e => {
+        bar.removeEventListener('pointermove', move);
+        bar.removeEventListener('pointerup', finish);
+        bar.removeEventListener('pointercancel', cancel);
+        row.draggable = true;
+        bar.classList.remove('schedule-dragging');
+        if (bar.hasPointerCapture(event.pointerId)) bar.releasePointerCapture(event.pointerId);
+        if (e.type === 'pointercancel') return render();
+        if (moved) {
+          brief.startMonth = start;
+          brief.spanMonths = end - start + 1;
+          saveAll();
+          render();
+        } else if (mode === 'move') {
+          openScheduleModal(brief.id);
+        }
+      };
+      const cancel = e => finish(e);
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', finish);
+      bar.addEventListener('pointercancel', cancel);
     });
   });
 
