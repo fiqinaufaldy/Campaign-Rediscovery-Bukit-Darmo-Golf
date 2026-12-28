@@ -296,7 +296,7 @@ const SEED_THEMES = [
     overview: ['The Driving Range Experience presents BDG as a place to practice, learn, socialize, and enjoy golf.', 'Five short videos explore the renovated facility, a golf hangout with friends, first-time golf, practical practice tips, and familiar golf-group personalities.'],
     flowIntro: 'A connected sequence from the refreshed facility to the people and moments that make practice enjoyable.',
     recommendations: ['Confirm renovation details and before footage with Operations.', 'Coordinate group and beginner shoots with range staff; avoid disrupting visitors.', 'Verify practice tips with an instructor and follow range safety rules.', 'Keep brand identity and storytelling consistent across all five videos.'],
-    conclusion: ['The driving range is more than a place to hit golf balls: it is where people learn, improve, and spend time together.'],
+    conclusion: ['From a first visit to a better swing, the driving range is where golfers learn, friends connect, and every practice has a purpose.'],
   },
   {
     id: 'perfect',

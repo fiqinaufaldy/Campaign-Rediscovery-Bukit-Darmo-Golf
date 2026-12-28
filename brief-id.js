@@ -39,7 +39,7 @@ const BDG_CAMPAIGN_ID = {
   morning: {
     overview:['Driving Range Experience memperkenalkan BDG sebagai tempat berlatih, belajar, bersosialisasi, dan menikmati golf.','Lima video pendek membahas fasilitas yang diperbarui, berkumpul dengan teman, pengalaman pemula, tips latihan, dan karakter dalam kelompok golf.'],
     recommendations:['Konfirmasi detail renovasi dan dokumentasi sebelumnya dengan tim operasional.','Koordinasikan perekaman dengan staf range dan hindari mengganggu pengunjung.','Periksa tips bersama instruktur dan ikuti aturan keselamatan range.','Jaga konsistensi identitas dan cerita kampanye.'],
-    conclusion:['Driving range menjadi tempat untuk belajar, berkembang, dan menghabiskan waktu bersama.'],
+    conclusion:['Dari kunjungan pertama hingga ayunan yang lebih baik, driving range menjadi tempat para golfer belajar, teman-teman terhubung, dan setiap sesi latihan punya tujuan.'],
     quote:'Sudut pandang baru. Pengalaman golf yang lebih baik.'
   },
   perfect: {
