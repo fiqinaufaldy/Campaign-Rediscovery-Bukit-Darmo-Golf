@@ -329,15 +329,21 @@
         <label>Closing CTA
           <input id="briefCta">
         </label>
-        <label class="span-2">Focus shots (one per line: <code>Title | Description</code>)
-          <textarea id="briefFocus" rows="3" placeholder="The Walk in the Rain | Golfers walking with umbrellas"></textarea>
-        </label>
-        <label>Visual &amp; editing direction (one bullet per line)
-          <textarea id="briefVisual" rows="3"></textarea>
-        </label>
-        <label>Production &amp; safety notes (one bullet per line)
-          <textarea id="briefSafety" rows="3"></textarea>
-        </label>
+        <section class="brief-list-section span-2">
+          <h3>Focus Shots</h3>
+          <p class="theme-form-help">Add each shot as a separate card. Open a card to edit its title and direction.</p>
+          <div class="theme-list-editor brief-list-editor" data-brief-list="focus" data-list-type="focus"><div data-list-items></div><button class="btn secondary sm" type="button" data-brief-list-add>Add focus shot</button></div>
+        </section>
+        <section class="brief-list-section span-2">
+          <h3>Visual &amp; Editing Direction</h3>
+          <p class="theme-form-help">Keep each direction in its own card so the order is easy to scan and change.</p>
+          <div class="theme-list-editor brief-list-editor" data-brief-list="visual" data-list-type="text"><div data-list-items></div><button class="btn secondary sm" type="button" data-brief-list-add>Add direction</button></div>
+        </section>
+        <section class="brief-list-section span-2">
+          <h3>Production &amp; Safety Notes</h3>
+          <p class="theme-form-help">Keep production guidance separate, ordered, and easy to update.</p>
+          <div class="theme-list-editor brief-list-editor" data-brief-list="safety" data-list-type="text"><div data-list-items></div><button class="btn secondary sm" type="button" data-brief-list-add>Add note</button></div>
+        </section>
       </div>
       <div class="modal-actions">
         <button class="btn secondary" type="button" data-close="briefModal">Cancel</button>
@@ -382,6 +388,6 @@
 
   <script src="access-config.js?v=2"></script>
   <script src="brief-id.js?v=lang13"></script>
-  <script src="app.js?v=theme-edit31"></script>
+  <script src="app.js?v=theme-edit32"></script>
 </body>
 </html>

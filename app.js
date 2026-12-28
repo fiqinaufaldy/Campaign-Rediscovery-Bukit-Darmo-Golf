@@ -1282,15 +1282,77 @@ const THEME_ID_TEXT_FIELDS = {
   tagline: 'themeIdTagline', quote: 'themeIdQuote', flowIntro: 'themeIdFlowIntro',
 };
 const THEME_LIST_FIELDS = { overview: 'overview', recommendations: 'recommendations', conclusion: 'conclusion', idOverview: 'overview', idRecommendations: 'recommendations', idConclusion: 'conclusion' };
-function addThemeListRow(key, value = '') {
-  const items = $(`[data-list-editor="${key}"] [data-list-items]`, $('#themeModal'));
-  const row = document.createElement('div');
-  row.className = 'theme-list-row';
-  const input = document.createElement('textarea');
-  input.rows = 2;
-  input.value = value;
-  input.setAttribute('aria-label', key.includes('Recommendations') || key === 'recommendations' ? 'Recommendation' : 'Paragraph');
-  row.append(input);
+function refreshListCard(row) {
+  const values = $$('[data-list-value]', row).map(input => input.value.trim()).filter(Boolean);
+  const summary = values.join(' — ') || 'New item';
+  const ordinal = pad2(row.parentElement ? [...row.parentElement.children].indexOf(row) + 1 : 1);
+  row.querySelector('.theme-list-order').textContent = ordinal;
+  row.querySelector('.theme-list-summary').textContent = summary;
+  const toggle = row.querySelector('.theme-list-toggle');
+  toggle.setAttribute('aria-label', (toggle.getAttribute('aria-expanded') === 'true' ? 'Collapse' : 'Expand') + ' item ' + ordinal + ': ' + summary);
+}
+function setListCardOpen(editor, row, open) {
+  if (open) [...editor.querySelectorAll('.theme-list-row')].forEach(item => {
+    if (item === row) return;
+    item.classList.remove('is-open');
+    item.querySelector('.theme-list-toggle').setAttribute('aria-expanded', 'false');
+    refreshListCard(item);
+  });
+  row.classList.toggle('is-open', open);
+  row.querySelector('.theme-list-toggle').setAttribute('aria-expanded', String(open));
+  refreshListCard(row);
+}
+function createListCard(editor, value = '', open = false) {
+  const kind = editor.dataset.listType || 'text';
+  const row = document.createElement('article');
+  row.className = 'theme-list-row' + (open ? ' is-open' : '');
+  row.dataset.listType = kind;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'theme-list-toggle';
+  toggle.setAttribute('aria-expanded', String(open));
+  const order = document.createElement('span');
+  order.className = 'theme-list-order';
+  const summary = document.createElement('span');
+  summary.className = 'theme-list-summary';
+  const chevron = document.createElement('span');
+  chevron.className = 'theme-list-chevron';
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.textContent = '⌄';
+  toggle.append(order, summary, chevron);
+  const body = document.createElement('div');
+  body.className = 'theme-list-card-body';
+  if (kind === 'focus') {
+    const [titleValue, descriptionValue] = Array.isArray(value)
+      ? value
+      : String(value || '').split(/\s*\|\s*/, 2);
+    const titleLabel = document.createElement('label');
+    titleLabel.className = 'theme-list-field';
+    titleLabel.append('Shot title');
+    const titleInput = document.createElement('input');
+    titleInput.type = 'text';
+    titleInput.dataset.listValue = 'title';
+    titleInput.value = titleValue || '';
+    titleInput.setAttribute('aria-label', 'Focus shot title');
+    titleLabel.append(titleInput);
+    const descriptionLabel = document.createElement('label');
+    descriptionLabel.className = 'theme-list-field';
+    descriptionLabel.append('Direction');
+    const descriptionInput = document.createElement('textarea');
+    descriptionInput.rows = 2;
+    descriptionInput.dataset.listValue = 'description';
+    descriptionInput.value = descriptionValue || '';
+    descriptionInput.setAttribute('aria-label', 'Focus shot direction');
+    descriptionLabel.append(descriptionInput);
+    body.append(titleLabel, descriptionLabel);
+  } else {
+    const input = document.createElement('textarea');
+    input.rows = 2;
+    input.dataset.listValue = 'text';
+    input.value = String(value ?? '');
+    input.setAttribute('aria-label', kind === 'recommendation' ? 'Recommendation' : 'Paragraph');
+    body.append(input);
+  }
   const actions = document.createElement('div');
   actions.className = 'theme-list-actions';
   [['up', '↑', 'Move up'], ['down', '↓', 'Move down'], ['remove', '×', 'Remove item']].forEach(([action, label, title]) => {
@@ -1302,9 +1364,17 @@ function addThemeListRow(key, value = '') {
     button.setAttribute('aria-label', title);
     actions.append(button);
   });
-  row.append(actions);
-  items.append(row);
-  return input;
+  body.append(actions);
+  row.append(toggle, body);
+  refreshListCard(row);
+  return row;
+}
+function addThemeListRow(key, value = '', open = false) {
+  const editor = document.querySelector('#themeModal [data-list-editor="' + key + '"]');
+  const row = createListCard(editor, value, open);
+  $('[data-list-items]', editor).append(row);
+  refreshListCard(row);
+  return row.querySelector('[data-list-value]');
 }
 function setThemeList(key, values) {
   const editor = $(`[data-list-editor="${key}"]`, $('#themeModal'));
@@ -1317,24 +1387,69 @@ function setThemeList(key, values) {
 function readThemeList(key) {
   return $$(`[data-list-editor="${key}"] [data-list-items] textarea`, $('#themeModal')).map(input => input.value.trim()).filter(Boolean);
 }
-function initThemeListEditors() {
-  $$('[data-list-editor]', $('#themeModal')).forEach(editor => {
-    editor.addEventListener('input', () => { editor.dataset.touched = 'true'; });
-    editor.addEventListener('click', event => {
-      const key = editor.dataset.listEditor;
-      editor.dataset.touched = 'true';
-      if (event.target.closest('[data-list-add]')) return addThemeListRow(key).focus();
-      const action = event.target.closest('[data-list-action]')?.dataset.listAction;
-      const row = event.target.closest('.theme-list-row');
-      if (!action || !row) return;
-      if (action === 'remove') return row.remove();
-      const sibling = action === 'up' ? row.previousElementSibling : row.nextElementSibling;
-      if (!sibling) return;
-      if (action === 'up') row.parentElement.insertBefore(row, sibling);
-      else row.parentElement.insertBefore(sibling, row);
-      row.querySelector('textarea').focus();
-    });
+function setBriefList(key, values) {
+  const editor = document.querySelector('#briefModal [data-brief-list="' + key + '"]');
+  const items = $('[data-list-items]', editor);
+  items.replaceChildren();
+  const list = Array.isArray(values) ? values : (typeof values === 'string' ? values.split('\n') : []);
+  list.forEach(value => {
+    const row = createListCard(editor, value);
+    items.append(row);
   });
+  [...items.children].forEach(refreshListCard);
+}
+function readBriefList(key) {
+  const editor = document.querySelector('#briefModal [data-brief-list="' + key + '"]');
+  const rows = [...editor.querySelectorAll('.theme-list-row')];
+  if (key === 'focus') {
+    const values = rows.map(row => [
+      row.querySelector('[data-list-value="title"]').value.trim(),
+      row.querySelector('[data-list-value="description"]').value.trim(),
+    ]).filter(([title, description]) => title || description);
+    return values.map(([title, description]) => [title || 'Shot', description]);
+  }
+  return rows.map(row => row.querySelector('[data-list-value="text"]').value.trim()).filter(Boolean);
+}
+function initCollapsibleListEditor(editor, markTouched = false) {
+  editor.addEventListener('input', event => {
+    if (markTouched) editor.dataset.touched = 'true';
+    const row = event.target.closest('.theme-list-row');
+    if (row) refreshListCard(row);
+  });
+  editor.addEventListener('click', event => {
+    if (markTouched) editor.dataset.touched = 'true';
+    const addButton = event.target.closest('[data-list-add], [data-brief-list-add]');
+    if (addButton) {
+      const row = createListCard(editor, editor.dataset.listType === 'focus' ? ['', ''] : '', true);
+      $('[data-list-items]', editor).append(row);
+      refreshListCard(row);
+      row.querySelector('[data-list-value]').focus();
+      return;
+    }
+    const row = event.target.closest('.theme-list-row');
+    if (!row) return;
+    if (event.target.closest('.theme-list-toggle')) {
+      setListCardOpen(editor, row, row.querySelector('.theme-list-toggle').getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    const action = event.target.closest('[data-list-action]')?.dataset.listAction;
+    if (!action) return;
+    if (action === 'remove') {
+      row.remove();
+      [...editor.querySelectorAll('.theme-list-row')].forEach(refreshListCard);
+      return;
+    }
+    const sibling = action === 'up' ? row.previousElementSibling : row.nextElementSibling;
+    if (!sibling) return;
+    if (action === 'up') row.parentElement.insertBefore(row, sibling);
+    else row.parentElement.insertBefore(sibling, row);
+    [...editor.querySelectorAll('.theme-list-row')].forEach(refreshListCard);
+    row.querySelector('[data-list-value]').focus();
+  });
+}
+function initThemeListEditors() {
+  $$('[data-list-editor]', $('#themeModal')).forEach(editor => initCollapsibleListEditor(editor, true));
+  $$('[data-brief-list]', $('#briefModal')).forEach(editor => initCollapsibleListEditor(editor));
   $('#themePhoto').addEventListener('change', updateThemePhotoPreview);
   $('#themePhotoUpload').addEventListener('change', async event => {
     try { await uploadThemePhotos([...event.target.files]); }
@@ -1554,9 +1669,6 @@ function openBriefModal(editId = null) {
     $('#briefObjective').value = b.objective || '';
     $('#briefOst').value = b.ost || '';
     $('#briefCta').value = b.cta || '';
-    $('#briefFocus').value = (b.focus || []).map((f) => `${f[0]} | ${f[1]}`).join('\n');
-    $('#briefVisual').value = (b.visual || []).join('\n');
-    $('#briefSafety').value = (b.safety || []).join('\n');
   } else {
     const list = getThemeBriefs(state.themeId);
     $('#briefModalTitle').textContent = 'Add Brief';
@@ -1565,6 +1677,9 @@ function openBriefModal(editId = null) {
     $('#briefStartMonth').value = clampMonth((themes.find((t) => t.id === state.themeId)?.startMonth) || 1);
     $('#briefSpanMonths').value = 1;
   }
+  setBriefList('focus', editingBrief?.focus || []);
+  setBriefList('visual', editingBrief?.visual || []);
+  setBriefList('safety', editingBrief?.safety || []);
   loadBriefPhotoControls(editingBrief || { photo: $('#briefPhoto').value });
   $('#briefModal').showModal();
 }
@@ -2069,15 +2184,6 @@ function initGlobal() {
     if (document.body.dataset.access !== 'team') return;
     const title = $('#briefName').value.trim();
     if (!title) return;
-    const focusLines = $('#briefFocus').value
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => {
-        const parts = line.split('|');
-        return [parts[0]?.trim() || 'Shot', parts[1]?.trim() || ''];
-      });
-
     const data = {
       title,
       cat: $('#briefCategory').value.trim() || 'Video Content',
@@ -2097,9 +2203,9 @@ function initGlobal() {
       objective: $('#briefObjective').value.trim(),
       ost: $('#briefOst').value.trim(),
       cta: $('#briefCta').value.trim(),
-      focus: focusLines,
-      visual: $('#briefVisual').value.split('\n').map((s) => s.trim()).filter(Boolean),
-      safety: $('#briefSafety').value.split('\n').map((s) => s.trim()).filter(Boolean),
+      focus: readBriefList('focus'),
+      visual: readBriefList('visual'),
+      safety: readBriefList('safety'),
     };
 
     if (state.editingBriefId) {
