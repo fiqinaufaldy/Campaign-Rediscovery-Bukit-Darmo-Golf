@@ -774,8 +774,8 @@ function viewCampaigns() {
   return `
     <section class="page-head">
       <div>
-        <div class="eyebrow">CAMPAIGN BRIEF</div>
-        <h1 class="hero-title"><em>Select a</em><br>Campaign Theme</h1>
+        <div class="eyebrow page-heading-label">CAMPAIGN BRIEF</div>
+        <h1 class="hero-title page-heading-title">Campaign Themes</h1>
         <p class="hero-sub">Choose a theme to view its content briefs and creative direction.</p>
       </div>
       <button class="btn gold" type="button" id="addThemeBtn">${icon('plus')} Add Theme</button>
@@ -1066,7 +1066,8 @@ function viewPlan() {
     <section class="page-head">
       <div>
         <div class="hero-welcome">WELCOME TO</div>
-        <h1 class="hero-title"><em>Plan &amp;</em> Timeline</h1>
+        <div class="eyebrow page-heading-label">PRODUCTION SCHEDULE</div>
+        <h1 class="hero-title page-heading-title">Plan &amp; Timeline</h1>
         <p class="hero-sub">Flexible publishing sequence &amp; production milestones</p>
       </div>
     </section>
