@@ -217,11 +217,11 @@ const SEED_BRIEFS = [
   { id:'r203', themeId:'morning', order:3, title:'Every Golfer Starts Somewhere', cat:'Golf Introduction / Beginner Experience', duration:'30–60 SEC', status:'Ready', startMonth:2, spanMonths:2, storyFocus:'A welcoming first range session, from basic setup to a first swing.', summary:'Follow a beginner through a first range visit: learn a simple setup, receive one clear tip, try a first swing, and enjoy a small step forward.', concept:'Everyone Has a First Swing', hook:'Trying golf for the first time? Start with one swing.', key:'A welcoming first session makes golf easier to try.', objective:'Make first-time practice feel approachable through simple steps and patient instructor support.', ost:'Your First Swing Starts Here.', cta:'Visit Bukit Darmo Golf and try your first swing.', focus:[['First Visit','Introduce the beginner and the range in a welcoming way.'],['Set Up Simply','Show equipment basics and one easy setup cue.'],['The First Swing','Capture the attempt and a clear instructor tip.'],['A Small Step Forward','End with genuine progress or enjoyment, not a perfect-shot promise.']], visual:['Keep instructions short, practical, and easy for a first-timer to follow.','Show genuine reactions and the instructor’s guidance without staging a perfect result.','Use clear close-ups of setup and a wide shot that establishes the range.'], safety:['Have an instructor supervise and verify all golf guidance.','Use an approved bay, follow range rules, and protect nearby visitors from the swing area.'], photo:'range3' },
   { id:'r204', themeId:'morning', order:4, title:'Make Every Swing Count', cat:'Golf Education / Practice Tips', duration:'45–60 SEC', status:'Ready', startMonth:2, spanMonths:2, storyFocus:'Simple steps for a more focused range session.', summary:'Turn a range visit into a focused routine: warm up, choose a target, repeat a manageable shot, and review one takeaway.', concept:'Practice with a Clear Plan', hook:'Do you arrive at the range with a plan?', key:'A clear target and repeatable routine make practice more intentional.', objective:'Share practical, instructor-verified tips golfers can use during a safe and focused practice session.', ost:'Practice with a Purpose.', cta:'Save this routine for your next range visit.', focus:[['Warm Up First','Start with easy swings and prepare for the session.'],['Pick a Target','Choose one visible target before each set of shots.'],['Repeat the Routine','Use the same simple setup and focus on solid contact.'],['Keep One Takeaway','Finish by noting one thing to carry into the next session.']], visual:['Number each tip and show the action before adding a short label.','Use one instructor to demonstrate each step in a clear, consistent frame.','Keep the advice practical; avoid promising a guaranteed score or distance improvement.'], safety:['Have a golf professional verify every tip and demonstration.','Film in an approved bay, follow range rules, and keep equipment and participants clear of active swings.'], photo:'range4' },
   { id:'r205', themeId:'morning', order:5, title:'Every Golf Group Has One', cat:'Golf Entertainment / Relatable Comedy', duration:'25–45 SEC', status:'Ready', startMonth:2, spanMonths:2, storyFocus:'Four playful characters bring a familiar golf group to life.', summary:'A light, affectionate sketch of four familiar range personalities: the Perfectionist, Power Hitter, Coach, and Chill One. Invite viewers to choose which one feels like them.', concept:'Every Group Has Its Characters', hook:'Which one shows up in your golf group?', key:'Different personalities make a shared range session more fun.', objective:'Create relatable entertainment that invites comments without putting any golfer down.', ost:'Which Golfer Are You?', cta:'Tag your golf group and pick your type.', focus:[['The Perfectionist','Adjusts the setup, tries again, and checks one more time.'],['The Power Hitter','Gets most excited when a shot flies long.'],['The Coach','Offers a tip after checking that it is welcome.'],['The Chill One','Enjoys the session without tracking every shot.'],['All Together','Bring the group together for a warm, playful finish.']], visual:['Keep the humor affectionate and based on familiar habits, never on a person’s appearance or ability.','Use brief character labels, quick transitions, and natural reactions.','End with a simple audience prompt asking which character they recognize.'], safety:['Use consenting participants and keep all character actions clearly staged and safe.','Film only in approved bays; never stage a swing across another person or into a restricted area.'], photo:'range5' },
-  { id:'g301', themeId:'perfect', order:1, title:'Friendly Rivalry, Real Bragging Rights', cat:'Golfer Circle / Golf Lifestyle / Entertainment', duration:'30–60 SEC', status:'Ready', startMonth:4, spanMonths:2, storyFocus:'A friendly competition between golf buddies.', summary:'Follow a golf circle as friendly banter turns into a scorecard rivalry, ending with shared laughs.', concept:'A Friendly Competition Among Golfing Friends', hook:'Your golf buddies are your friends... until the scorecard comes out.', key:'Friends on the course; rivals on the leaderboard.', objective:'Show the social connection and fun competition of playing together.', ost:'Friends on the Course. Rivals on the Leaderboard.', cta:'Bring Your Golf Circle to Bukit Darmo Golf.', focus:[['The Circle Comes Together','Friends arrive and warm up.'],['The Competition Begins','A friendly challenge gets underway.'],['Friendly Rivalry, Real Reactions','Capture banter and reactions.'],['The Final Score, The Last Laugh','Reveal the result and end together.']], visual:['Keep the rivalry playful, social, and authentic.','Balance golf action with reactions and group moments.'], safety:['Coordinate participants and filming with Golf Operations.'], photo:'golfBrief1' },
-  { id:'g302', themeId:'perfect', order:2, title:'Two Golfers vs. One Pro', cat:'Golf Challenge / Competitive Entertainment', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:2, storyFocus:'Two BA golfers challenge one professional.', summary:'A team-versus-pro golf challenge with clear rules, key shots, and a final winner.', concept:'Can Two BA Golfers Beat One Professional?', hook:'Can two BA golfers beat one professional golfer?', key:'Teamwork and professional skill go head to head.', objective:'Create an engaging golf challenge with a clear outcome.', ost:'Two Golfers vs. One Pro. Who Wins?', cta:'Who Would You Put Your Money On?', focus:[['Meet the Competitors','Introduce both sides and the rules.'],['The Challenge Begins','Show the opening shots.'],['Teamwork vs. Professional Skill','Build the matchup through key shots.'],['The Final Hole','Capture the deciding moment.'],['Who Takes the Win?','Reveal the result and reactions.']], visual:['Explain challenge rules early.','Mix action, reactions, and scoreboard updates.'], safety:['Confirm participants, rules, and safe play with Golf Operations.'], photo:'golfBrief2' },
-  { id:'g303', themeId:'perfect', order:3, title:'Can You Guess the Distance?', cat:'Golf Challenge / Golf Knowledge / Entertainment', duration:'30–45 SEC', status:'Ready', startMonth:4, spanMonths:2, storyFocus:'Estimate distance, then reveal the actual yardage.', summary:'Players guess a golf distance before measuring and finding out who came closest.', concept:'How Well Can You Estimate the Distance?', hook:'How good are you at guessing distances?', key:'A good estimate takes observation and golf knowledge.', objective:'Make golf knowledge fun and invite viewers to guess along.', ost:'Can You Guess the Distance?', cta:"What's Your Guess? Comment Below!", focus:[['The Challenge Begins','Set up the target and rules.'],['Make Your Guess','Each golfer calls a distance.'],["What's the Actual Distance?",'Reveal the measured yardage.'],['Who Got It Closest?','Compare guesses and celebrate.']], visual:['Keep the target and distance reveal easy to follow.','Use quick reactions and clear on-screen numbers.'], safety:['Verify measured distance and follow range/course rules.'], photo:'golfBrief3' },
-  { id:'g304', themeId:'perfect', order:4, title:'Risk It or Play It Safe?', cat:'Golf Challenge / Course Strategy / Competitive Entertainment', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:2, storyFocus:'Compare a bold route with a safer strategy.', summary:'Two players take different strategies on one hole, then compare the outcomes.', concept:'The Risk vs. Reward Challenge', hook:'Would you risk it or play it safe?', key:'Every shot has a decision: risk or reward.', objective:'Show how course strategy changes a golf challenge.', ost:'Risk It or Play It Safe?', cta:'Would You Take the Risk or Play It Safe?', focus:[['Two Strategies, One Hole','Introduce the options.'],['The Decision — Risk or Safe?','Players commit to a route.'],['The Outcome of Each Shot','Show both attempts.'],['The Final Result','Compare scores and reactions.']], visual:['Explain each strategy before the shot.','Intercut decisions, shots, and outcomes.'], safety:['Confirm challenge setup and safe play with Golf Operations.'], photo:'golfBrief4' },
-  { id:'g305', themeId:'perfect', order:5, title:'Mystery Club Challenge', cat:'Golf Challenge / Entertainment / Skill Competition', duration:'45–60 SEC', status:'Ready', startMonth:4, spanMonths:2, storyFocus:'Use one randomly selected club for an unexpected challenge.', summary:'Three golfers use the same approved mystery club, target, and number of attempts.', concept:"You Don't Get to Choose Your Club", hook:"What if you had to play with a club you didn't choose?", key:'Adaptability makes the challenge.', objective:'Test golfer adaptability through an entertaining challenge.', ost:'NO CHOICE. JUST ONE CLUB.', cta:'What Club Would You Choose?', focus:[['The Mystery Club Selection','Reveal the selected club.'],['No Choice. Just Play.','Explain the shared club and rules.'],['The First Attempt','Capture each golfer’s first shot.'],['One More Chance','Show the second attempt.'],['Who Handles the Mystery Club Best?','Reveal the winner.']], visual:['Build suspense around the club reveal.','Keep rules and target clear on screen.'], safety:['Have Golf Operations approve the club, target, and rules.'], photo:'golfBrief5' },
+  { id:'g301', themeId:'perfect', order:1, title:'Friendly Rivalry, Real Bragging Rights', cat:'Golfer Circle / Golf Lifestyle / Entertainment', duration:'30–60 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Friendly rivalry and banter among friends.', summary:'A little banter turns into a contest as friends compare scorecards. The final score decides who gets bragging rights until the next round.', concept:'A Friendly Competition Among Golfing Friends', hook:'Your golf buddies are your friends... until the scorecard comes out.', key:'Friends on the course; rivals on the leaderboard.', objective:'Show the social connection and fun competition of playing together.', ost:'Friends on the Course. Rivals on the Leaderboard.', cta:'Bring Your Golf Circle to Bukit Darmo Golf.', focus:[['The Circle Comes Together','Friends arrive and warm up.'],['The Competition Begins','A friendly challenge gets underway.'],['Friendly Rivalry, Real Reactions','Capture banter and reactions.'],['The Final Score, The Last Laugh','Reveal the result and end together.']], visual:['Keep the rivalry playful, social, and authentic.','Balance golf action with reactions and group moments.'], safety:['Coordinate participants and filming with Golf Operations.'], photo:'golfBrief1' },
+  { id:'g302', themeId:'perfect', order:2, title:'Two Golfers vs. One Pro', cat:'Golf Challenge / Competitive Entertainment', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Two golfers put their teamwork to the test against a pro.', summary:'Two golfers take on a professional as a team. Follow the key shots and the changing score until the final hole decides the winner.', concept:'Can Two Golfers Beat One Professional?', hook:'Can two golfers beat a pro if they play as a team?', key:'Teamwork and professional skill go head to head.', objective:'Create an engaging golf challenge with a clear outcome.', ost:'Two Golfers vs. One Pro. Who Wins?', cta:'Who Would You Put Your Money On?', focus:[['Meet the Competitors','Introduce both sides and the rules.'],['The Challenge Begins','Show the opening shots.'],['Teamwork vs. Professional Skill','Build the matchup through key shots.'],['The Final Hole','Capture the deciding moment.'],['Who Takes the Win?','Reveal the result and reactions.']], visual:['Explain challenge rules early.','Mix action, reactions, and scoreboard updates.'], safety:['Confirm participants, rules, and safe play with Golf Operations.'], photo:'golfBrief2' },
+  { id:'g303', themeId:'perfect', order:3, title:'Can You Guess the Distance?', cat:'Golf Challenge / Golf Knowledge / Entertainment', duration:'30–45 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'How accurately can golfers judge distance?', summary:'Players estimate the distance to a target. Invite viewers to guess along before revealing the measurement and the closest guess.', concept:'How Well Can You Estimate the Distance?', hook:'How good are you at guessing distances?', key:'A good estimate takes observation and golf knowledge.', objective:'Make golf knowledge fun and invite viewers to guess along.', ost:'Guess the Yardage.', cta:"What's Your Guess? Comment Below!", focus:[['The Challenge Begins','Set up the target and rules.'],['Make Your Guess','Each golfer calls a distance.'],["What's the Actual Distance?",'Reveal the measured yardage.'],['Who Got It Closest?','Compare guesses and celebrate.']], visual:['Keep the target and distance reveal easy to follow.','Use quick reactions and clear on-screen numbers.'], safety:['Verify measured distance and follow range/course rules.'], photo:'golfBrief3' },
+  { id:'g304', themeId:'perfect', order:4, title:'Risk It or Play It Safe?', cat:'Golf Challenge / Course Strategy / Competitive Entertainment', duration:'60–90 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Two strategies for playing the same hole.', summary:'One golfer takes a chance while the other chooses a safer route. Follow both shots and compare their scores at the end of the hole.', concept:'The Risk vs. Reward Challenge', hook:'Would you risk it or play it safe?', key:'Every shot has a decision: risk or reward.', objective:'Show how course strategy changes a golf challenge.', ost:'Risk It or Play It Safe?', cta:'Would You Take the Risk or Play It Safe?', focus:[['Two Strategies, One Hole','Introduce the options.'],['The Decision — Risk or Safe?','Players commit to a route.'],['The Outcome of Each Shot','Show both attempts.'],['The Final Result','Compare scores and reactions.']], visual:['Explain each strategy before the shot.','Intercut decisions, shots, and outcomes.'], safety:['Confirm challenge setup and safe play with Golf Operations.'], photo:'golfBrief4' },
+  { id:'g305', themeId:'perfect', order:5, title:'Mystery Club Challenge', cat:'Golf Challenge / Entertainment / Skill Competition', duration:'45–60 SEC', status:'Ready', startMonth:4, spanMonths:1, storyFocus:'Adapting to a mystery club.', summary:'Three golfers draw one mystery club to share. With the same target and the same number of attempts, who adapts best?', concept:"You Don't Get to Choose Your Club", hook:"What if you had to play with a club you didn't choose?", key:'Adaptability makes the challenge.', objective:'Test golfer adaptability through an entertaining challenge.', ost:'NO CHOICE. JUST ONE CLUB.', cta:'What Club Would You Choose?', focus:[['The Mystery Club Selection','Reveal the selected club.'],['No Choice. Just Play.','Explain the shared club and rules.'],['The First Attempt','Capture each golfer’s first shot.'],['One More Chance','Show the second attempt.'],['Who Handles the Mystery Club Best?','Reveal the winner.']], visual:['Build suspense around the club reveal.','Keep rules and target clear on screen.'], safety:['Have Golf Operations approve the club, target, and rules.'], photo:'golfBrief5' },
   { id:'f401', themeId:'green', order:1, title:'A Day at Bukit Darmo Golf', cat:'Golf Experience / Customer Journey / Brand Showcase', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:2, storyFocus:'The complete experience on and off the course.', summary:'Follow the guest journey from arrival and registration to preparation, the course, the clubhouse, and dining.', concept:'The Complete Golf Experience at Bukit Darmo Golf', hook:'Think a golf experience starts and ends on the course?', key:'Bukit Darmo Golf offers more than what you see on the course.', objective:'Show the full guest experience at BDG.', ost:'A DAY AT BUKIT DARMO GOLF.', cta:'Experience More at Bukit Darmo Golf.', focus:[['The Arrival & Registration','Welcome and check-in.'],['Getting Ready for the Game','Prepare for the round.'],['The Golf Course Experience','Show play and course moments.'],['After the Round','Capture the post-round pause.'],['The Dining Experience','Close on food and company.']], visual:['Follow a natural guest journey with polished, cinematic coverage.'], safety:['Coordinate access with club teams and guests.'], photo:'course' },
   { id:'f402', themeId:'green', order:2, title:'Always Another Reason to Play', cat:'Golf Experience / Educational Storytelling / Entertainment', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:2, storyFocus:'The rewarding loop of challenge and progress.', summary:'Explore the small wins, new challenges, and progress that keep golfers coming back.', concept:'Understanding the Endless Attraction of Golf', hook:'Why do we keep coming back to a game we can never fully master?', key:'There is always a new challenge and another reason to play.', objective:'Show why golfers enjoy returning to the game.', ost:'ALWAYS ANOTHER REASON TO PLAY.', cta:"There's Always Another Reason to Play.", focus:[['The Satisfaction of a Good Shot','Celebrate a satisfying shot.'],['A Game You Can Never Fully Master','Show the next challenge.'],['The Joy of Progress','Capture practice and improvement.'],['More Than Just the Game','End with a shared moment.']], visual:['Use playful game-style progress callouts.'], safety:['Keep claims about performance grounded in the filmed story.'], photo:'ball' },
   { id:'f403', themeId:'green', order:3, title:"It's Never Just a Game", cat:'Golf Lifestyle / Emotional Storytelling / Human Interest', duration:'45–60 SEC', status:'Ready', startMonth:5, spanMonths:2, storyFocus:'Connections, challenges, and growth through golf.', summary:'A human story about the friendships, personal challenges, and moments around the game.', concept:'Discover What Golf Means Beyond the Game', hook:"It's never just about hitting a ball. It's everything that happens along the way.", key:'Golf brings connection and growth beyond the score.', objective:'Show the emotional and social meaning golf can hold.', ost:"IT'S NEVER JUST A GAME.", cta:'Experience Everything Beyond the Game at Bukit Darmo Golf.', focus:[['The Connections','Show genuine time together.'],['The Challenges','Capture effort and setbacks.'],['The Personal Growth','Show learning and progress.'],['The Moments Beyond the Game','End on a meaningful shared moment.']], visual:['Use intimate documentary moments and natural sound.'], safety:['Get participant consent for personal stories.'], photo:'cart' },
@@ -301,9 +301,23 @@ const SEED_THEMES = [
   {
     id: 'perfect',
     name: 'Golf Experience', accentWord: 'Golf', restWord: 'Experience',
-    period: 'APR – MAY', periodFull: 'April – May 2027', startMonth: 4, spanMonths: 2,
-    desc: 'One game. Countless connections.', tagline: 'One Game. Countless Connections.', quote: 'One Game. Countless Connections.', photo: 'golfExperience',
-    overview: ['Golf Experience celebrates the people, friendly competition, and shared moments that make a round memorable.'], flowIntro: 'Six social and competitive stories bring golfers together.', recommendations: ['Keep competition friendly.', 'Explain challenges clearly.', 'Coordinate access and safe play with Golf Operations.'], conclusion: ['Golf is one game with countless ways to connect.'],
+    period: 'APRIL 2027', periodFull: 'April 2027', startMonth: 4, spanMonths: 1,
+    desc: 'One game. Countless connections.', tagline: 'One Game. Countless Connections.', photo: 'golfExperience',
+    quote: 'Every challenge brings a little competition, a lot of laughter, and another reason to play together.',
+    overview: [
+      'Golf Experience explores the fun of playing together at Bukit Darmo Golf, where friendly rivalries, unexpected challenges, and shared moments make every round memorable.',
+      'Across five short videos, golfers put their skills, instincts, and strategies to the test, from competing against a professional to taking on a mystery club challenge.',
+    ],
+    flowIntro: 'Five stories explore the social and competitive sides of golf through friendly rivalries, skill-based challenges, and playful surprises.',
+    recommendations: [
+      'Explain the rules, the goal, and how the winner is decided before each challenge begins.',
+      'Capture spontaneous reactions, friendly banter, and natural interactions between players.',
+      'Use on-screen graphics to show scores, distances, and results so viewers can follow the action.',
+      'Give every participant a fair chance within the format of each challenge.',
+      'Coordinate filming locations, timing, and safety with Golf Operations to avoid disrupting other golfers.',
+    ],
+    conclusion: ['From friendly rivalries to unexpected challenges, Golf Experience celebrates the moments that bring golfers closer together. At Bukit Darmo Golf, every round is a chance to compete, laugh, and create memories with friends.'],
+    translations: { id: BDG_CAMPAIGN_ID.perfect },
   },
   {
     id: 'more', name: 'What Makes Bukit Darmo Golf Different?', accentWord: 'What Makes', restWord: 'Bukit Darmo Golf Different?',
@@ -345,7 +359,31 @@ function loadJSON(key, fallback) {
   }
 }
 
-let themes = loadJSON(STORAGE_KEYS.themes, SEED_THEMES);
+// A month entered in Sheets may arrive as midnight in the spreadsheet's time zone.
+function normalizeThemePeriods(theme) {
+  for (const [copy, locale] of [[theme, 'en-GB'], [theme.translations?.id, 'id-ID']]) {
+    for (const field of ['period', 'periodFull']) {
+      const value = copy?.[field];
+      if (!/^\d{4}-\d{2}-\d{2}(?:T[\d:.]+(?:Z|[+-]\d{2}:?\d{2}))?$/.test(value)) continue;
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) continue;
+      const label = date.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+      copy[field] = field === 'period' ? label.toUpperCase() : label;
+    }
+  }
+  return theme;
+}
+
+function themeForSheet(theme) {
+  // Sheets strips the text prefix on read. Keep it out of the editor and JSON backup.
+  const row = { ...theme };
+  for (const field of ['period', 'periodFull']) {
+    if (/^[a-z]+\s+\d{4}$/i.test(row[field])) row[field] = "'" + row[field];
+  }
+  return row;
+}
+
+let themes = loadJSON(STORAGE_KEYS.themes, SEED_THEMES).map(normalizeThemePeriods);
 const storedThemeDirtyIds = loadJSON(STORAGE_KEYS.themeDirtyIds, []);
 let themeDirtyIds = new Set(Array.isArray(storedThemeDirtyIds) ? storedThemeDirtyIds.map(String) : []);
 let briefs = loadJSON(STORAGE_KEYS.briefs, SEED_BRIEFS);
@@ -417,7 +455,7 @@ function pushToSheet() {
     const pendingThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), themeSnapshot(t)]));
     const expectedBriefPhotos = briefPhotoMap(briefs);
     const changedBriefPhotos = [...expectedBriefPhotos].filter(([id, snapshot]) => confirmedBriefPhotos.get(id) !== snapshot);
-    const result = await bridgeRequest('save', { data: { themes, briefs, milestones } });
+    const result = await bridgeRequest('save', { data: { themes: themes.map(themeForSheet), briefs, milestones } });
     if (!result.ok || !(Number(result.schemaVersion) >= 2)) throw new Error('Save failed or bridge schema is outdated');
     const changed = [...expected].filter(([id, p]) => p !== (confirmedPillars.get(id) || ''));
     if (changed.length || pendingThemes.size || changedBriefPhotos.length) {
@@ -525,7 +563,7 @@ function applyRemoteData(data) {
     return;
   }
   const pendingLocalThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), t]));
-  themes = data.themes.map(t => pendingLocalThemes.get(String(t.id)) || t);
+  themes = data.themes.map(t => pendingLocalThemes.get(String(t.id)) || normalizeThemePeriods(t));
   pendingLocalThemes.forEach((t, id) => {
     if (!themes.some(remote => String(remote.id) === id)) themes.push(t);
   });
@@ -768,7 +806,7 @@ function getPillarStats(videos) {
   return { totalVideos, pillars: buckets.filter((b) => b.name), untagged };
 }
 
-const videoLabel = (n) => `${n} ${n === 1 ? 'Video' : 'Videos'}`;
+const videoLabel = (n, language = 'en') => `${n} ${language === 'id' || n === 1 ? 'Video' : 'Videos'}`;
 
 function pillarSection({ totalVideos, pillars, untagged }) {
   return `
@@ -931,7 +969,7 @@ function viewTheme() {
         ${quote ? `<div class="quote-box">“${esc(quote)}”</div>` : ''}
       </div>
       <div class="photo hero-cover">${themePhotoMarkup(t)}
-        <span class="count-pill">${list.length} Content</span>
+        <span class="count-pill">${videoLabel(list.length, state.briefLanguage)}</span>
       </div>
     </section>
 
@@ -966,7 +1004,7 @@ function viewTheme() {
                   <tr data-open-brief="${esc(b.id)}">
                     <td><span class="order-chip">${pad2(b.order)}</span></td>
                     <td class="title-cell">${esc(b.title)}</td>
-                    <td>${esc(state.briefLanguage === 'id' ? briefCopy(b, 'summary', 'id') || b.storyFocus : b.storyFocus || b.concept || b.summary)}</td>
+                    <td>${esc(briefStoryFocus(b, state.briefLanguage))}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1028,6 +1066,21 @@ function viewTheme() {
   `;
 }
 
+function briefStoryFocus(brief, language) {
+  if (language === 'id' && !hasBriefTranslation(brief, 'storyFocus')) {
+    return briefCopy(brief, 'summary', language) || brief.storyFocus || brief.concept;
+  }
+  return briefCopy(brief, 'storyFocus', language) || briefCopy(brief, 'concept', language) || briefCopy(brief, 'summary', language);
+}
+
+// Older rows can store a single note as plain text instead of a list.
+function briefListItems(field, value) {
+  const items = Array.isArray(value) ? value : typeof value === 'string' ? value.split(/\r?\n/) : [];
+  const filled = items.filter(item => item != null && String(item).trim());
+  if (field !== 'focus') return filled;
+  return filled.map(item => Array.isArray(item) ? item : String(item).split(/\s*\|\s*/, 2));
+}
+
 function viewBrief() {
   const b = briefs.find((x) => x.id === state.briefId) || briefs[0];
   if (!b) return viewTheme();
@@ -1035,6 +1088,9 @@ function viewBrief() {
   const siblings = getThemeBriefs(t.id);
   const statusClass = b.status === 'Ready' ? 'status-ready' : b.status === 'In Progress' ? 'status-progress' : 'status-draft';
   const copy = field => briefCopy(b, field, state.briefLanguage);
+  const visual = briefListItems('visual', copy('visual'));
+  const focus = briefListItems('focus', copy('focus'));
+  const safety = briefListItems('safety', copy('safety'));
 
   return `
     <div class="detailbar">
@@ -1092,18 +1148,18 @@ function viewBrief() {
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">VISUAL &amp; EDITING DIRECTION</h2>
-        ${copy('visual')?.length ? `<ul class="gold-list">${copy('visual').map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
+        ${visual.length ? `<ul class="gold-list">${visual.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : '<p class="summary-copy">No visual notes added yet.</p>'}
       </div>
     </section>
 
     <section class="brief-bottom-grid">
       <div class="panel glass brief-panel">
         <h2 class="section-heading">FOCUS SHOTS</h2>
-        ${copy('focus')?.length ? `<div class="focus-grid">${copy('focus').map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
+        ${focus.length ? `<div class="focus-grid">${focus.map((f, i) => `<div class="focus-item"><span class="n">${pad2(i + 1)}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>` : '<p class="summary-copy">No focus shots listed yet. Click Edit Brief to add shot directions.</p>'}
       </div>
       <div class="panel glass brief-panel">
         <h2 class="section-heading">PRODUCTION &amp; SAFETY NOTES</h2>
-        ${copy('safety')?.length ? `<ul class="gold-list">${copy('safety').map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
+        ${safety.length ? `<ul class="gold-list">${safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="summary-copy">Confirm safety clearance with Golf Operations.</p>'}
       </div>
     </section>
   `;
@@ -1419,7 +1475,7 @@ function setBriefList(key, values) {
   const editor = document.querySelector('#briefModal [data-brief-list="' + key + '"]');
   const items = $('[data-list-items]', editor);
   items.replaceChildren();
-  const list = Array.isArray(values) ? values : (typeof values === 'string' ? values.split('\n') : []);
+  const list = briefListItems(key, values);
   list.forEach(value => {
     const row = createListCard(editor, value);
     items.append(row);
@@ -2058,7 +2114,7 @@ function wireView() {
         const parsed = JSON.parse(String(reader.result));
         if (document.body.dataset.access !== 'team') return;
         if (Array.isArray(parsed.themes) && Array.isArray(parsed.briefs)) {
-          themes = parsed.themes;
+          themes = parsed.themes.map(normalizeThemePeriods);
           briefs = parsed.briefs;
           if (Array.isArray(parsed.milestones)) milestones = parsed.milestones;
           markThemesPending(themes.map(theme => theme.id));
