@@ -1065,7 +1065,6 @@ function viewPlan() {
   return `
     <section class="page-head">
       <div>
-        <div class="hero-welcome">WELCOME TO</div>
         <div class="eyebrow page-heading-label">PRODUCTION SCHEDULE</div>
         <h1 class="hero-title page-heading-title">Plan &amp; Timeline</h1>
         <p class="hero-sub">Track publishing sequences, monthly targets, and campaign milestones.</p>
