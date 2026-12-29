@@ -322,8 +322,14 @@ const SEED_THEMES = [
   {
     id: 'more', name: 'What Makes Bukit Darmo Golf Different?', accentWord: 'What Makes', restWord: 'Bukit Darmo Golf Different?',
     period: 'MAR – MAY', periodFull: 'March – May 2027', startMonth: 3, spanMonths: 3,
-    desc: 'Nature, location, course, moments, and events that make BDG different.', tagline: 'Discover What Makes Us Different.', quote: '18 Holes. Many Ways to Experience BDG.', photo: 'differentTheme',
-    overview: ['This theme explores the nature, location, course, lifestyle moments, and events that give Bukit Darmo Golf its character.'], flowIntro: 'Five stories reveal different reasons to discover BDG.', recommendations: ['Verify location, course, and event details with relevant teams.', 'Capture wildlife without disturbing it.', 'Coordinate guest access and filming consent.'], conclusion: ['Discover what makes Bukit Darmo Golf different.'],
+    desc: "Explore the wildlife, city views, 18 holes, photo spots and golf events that give BDG its character.",
+    tagline: "A Closer Look at What Makes Bukit Darmo Golf Different.",
+    quote: "Discover More Than the Game at Bukit Darmo Golf.",
+    overview: ["What makes Bukit Darmo Golf different? Five films in the Rediscover Bukit Darmo Golf 2027 campaign explore the course and its place in West Surabaya.","Start with wildlife along the fairways and ponds. Follow the roads connecting the club to nearby destinations, then return to explore the character of the 18 holes and the facilities where golfers practice.","The last two films look at how people make the place their own, from finding a favorite photo spot to bringing a community or company together for a golf event."],
+    flowIntro: "From March to May 2027, the series moves from nature and the surrounding city to the playing experience, photography and events. Each film gives viewers a different reason to visit.",
+    recommendations: ["Scout the course and nearby locations. Confirm which features, facilities and activities can be filmed.","01 · Observe wildlife before filming. Verify species and keep enough distance to avoid disturbing animals.","02 · Check public access routes, nearby landmarks and filming permissions. Confirm the golf cart route and arrangements with Fairway Nine Mall before showing the trip.","03 · Walk selected holes with course staff and a golf professional. Check par values, playing surfaces and practice facilities.","04 · Scout photo spots at the planned shooting time to check light, backgrounds and angles.","05 · Clear footage from past gatherings, tournaments and themed events. Verify available formats, facilities and support before promoting them.","Review The Rain Story and driving range renovation footage to avoid repeating scenes. Schedule shared locations and participants across shoots.","Obtain participant, organizer and property permissions. Verify factual claims and keep branding and color consistent across all five films."],
+    conclusion: ["A bird beside a pond, a skyline beyond the fairway and a choice of shots from the tee each reveal a different side of Bukit Darmo Golf.","Those same spaces become backdrops for photographs and meeting places for friends, communities and companies. Together, the five films show what visitors can discover, play and organize here."],
+    photo: "differentTheme",
   },
   {
     id: 'green',

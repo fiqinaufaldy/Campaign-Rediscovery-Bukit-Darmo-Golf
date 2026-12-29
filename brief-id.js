@@ -63,14 +63,34 @@ const BDG_CAMPAIGN_ID = {
     conclusion: ['Dari persaingan antarteman hingga tantangan tak terduga, Golf Experience merayakan momen yang membuat para golfer semakin akrab. Di Bukit Darmo Golf, setiap putaran menjadi kesempatan untuk berkompetisi, tertawa, dan menciptakan kenangan bersama teman.'],
   },
   more: {
-    period: 'MAR – MEI', periodFull: 'Maret – Mei 2027',
-    desc: 'Dari kehidupan alam hingga acara golf, kenali lima sisi khas Bukit Darmo Golf.',
-    tagline: 'Temukan keunikan Bukit Darmo Golf.',
-    flowIntro: 'Lima video mengajak penonton mengenal alam, kawasan sekitar, karakter lapangan, lokasi foto, dan acara golf di BDG.',
-    overview:['Apa yang membuat Bukit Darmo Golf berbeda? Ikuti perjalanan dari pepohonan di tepi fairway ke kawasan Surabaya Barat, lalu kembali ke lapangan untuk melihat tantangan tiap hole, sudut foto, dan keseruan acara golf.'],
-    recommendations:['Verifikasi detail lokasi, lapangan, dan acara dengan tim terkait.','Rekam satwa tanpa mengganggunya.','Koordinasikan akses tamu dan izin perekaman.'],
-    conclusion:['Temukan hal yang membuat Bukit Darmo Golf berbeda.'],
-    quote:'18 hole. Banyak cara menikmati BDG.'
+    "name": "What Makes Bukit Darmo Golf Different?",
+    "accentWord": "What Makes",
+    "restWord": "Bukit Darmo Golf Different?",
+    "period": "MAR – MEI",
+    "periodFull": "Maret – Mei 2027",
+    "desc": "Kenali satwa, panorama kota, 18 hole, spot foto, dan acara golf yang memberi BDG ciri khasnya.",
+    "tagline": "Melihat Lebih Dekat Keunikan Bukit Darmo Golf.",
+    "quote": "Temukan Lebih dari Sekadar Permainan di Bukit Darmo Golf.",
+    "overview": [
+      "Apa yang membuat Bukit Darmo Golf berbeda? Lima film dalam kampanye Rediscover Bukit Darmo Golf 2027 mengajak penonton mengenal lapangan ini dan kawasan Surabaya Barat di sekitarnya.",
+      "Perjalanan dimulai dengan mengamati satwa di tepi fairway dan kolam. Telusuri jalan yang menghubungkan klub dengan destinasi sekitar, lalu kembali untuk mengenal karakter 18 hole dan fasilitas latihan pegolf.",
+      "Dua film terakhir memperlihatkan cara pengunjung menikmati BDG, mulai dari mencari sudut foto favorit hingga menggelar acara golf bersama komunitas atau perusahaan."
+    ],
+    "flowIntro": "Sepanjang Maret–Mei 2027, seri ini beranjak dari alam dan suasana kota menuju pengalaman bermain, fotografi, dan acara golf. Setiap film menawarkan alasan berbeda untuk berkunjung.",
+    "recommendations": [
+      "Survei lapangan dan lokasi sekitar. Pastikan fasilitas, aktivitas, dan objek yang bisa direkam.",
+      "01 · Amati satwa sebelum syuting. Pastikan jenisnya dan jaga jarak agar aktivitasnya tidak terganggu.",
+      "02 · Periksa akses publik, penanda lokasi, dan izin rekam. Konfirmasikan rute serta pengaturan golf cart dengan pihak Fairway Nine Mall sebelum menampilkan perjalanan.",
+      "03 · Tinjau hole pilihan bersama staf lapangan dan pegolf profesional. Periksa nilai par, kondisi permukaan, dan fasilitas latihan.",
+      "04 · Survei spot foto pada jam syuting yang direncanakan untuk menilai cahaya, latar, dan sudut pengambilan gambar.",
+      "05 · Pastikan izin penggunaan arsip gobar, turnamen, dan acara bertema. Periksa format acara, fasilitas, dan dukungan yang tersedia sebelum mempromosikannya.",
+      "Tinjau rekaman The Rain Story dan renovasi driving range agar adegan tidak berulang. Atur jadwal bersama untuk lokasi dan peserta yang sama.",
+      "Minta izin peserta, penyelenggara, dan pengelola lokasi. Periksa kebenaran informasi serta jaga konsistensi identitas merek dan warna di kelima film."
+    ],
+    "conclusion": [
+      "Burung di tepi kolam, gedung kota di balik fairway, dan pilihan pukulan dari tee memperlihatkan sisi yang berbeda dari Bukit Darmo Golf.",
+      "Tempat yang sama juga menjadi latar foto dan ruang berkumpul bagi teman, komunitas, serta perusahaan. Kelima film ini memperlihatkan apa saja yang bisa pengunjung jelajahi, mainkan, dan selenggarakan di BDG."
+    ]
   },
   green: {
     "period": "MEI – JUN",
