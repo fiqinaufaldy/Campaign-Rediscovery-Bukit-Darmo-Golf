@@ -1278,6 +1278,39 @@ function campaignProgressPanel() {
   </aside>`;
 }
 
+let mobilePlanMonth = 1;
+
+function planThemeRange(theme) {
+  if (!theme) return '';
+  const start = clampMonth(theme.startMonth);
+  const end = Math.min(6, start + Math.max(1, Number(theme.spanMonths) || 1) - 1);
+  return start === end ? MONTHS[start - 1] : MONTHS[start - 1] + ' – ' + MONTHS[end - 1];
+}
+
+function applyMobilePlanMonth() {
+  const grid = document.getElementById('ganttRows');
+  if (!grid) return;
+  const mobile = window.matchMedia('(max-width: 720px)').matches;
+  const visibleThemes = new Set();
+  let count = 0;
+  grid.querySelectorAll('.gantt-row[data-plan-start]').forEach(row => {
+    const visible = !mobile || (Number(row.dataset.planStart) <= mobilePlanMonth && mobilePlanMonth <= Number(row.dataset.planEnd));
+    row.hidden = !visible;
+    if (visible) { visibleThemes.add(row.dataset.themeId); count++; }
+  });
+  grid.querySelectorAll('.timeline-theme-label[data-theme-id]').forEach(label => {
+    label.hidden = mobile && !visibleThemes.has(label.dataset.themeId);
+  });
+  document.querySelectorAll('[data-plan-month]').forEach(button => {
+    const active = Number(button.dataset.planMonth) === mobilePlanMonth;
+    button.setAttribute('aria-pressed', String(active));
+  });
+  const empty = document.getElementById('planMonthEmpty');
+  if (empty) empty.hidden = !mobile || count > 0;
+}
+
+window.addEventListener('resize', applyMobilePlanMonth);
+
 function viewPlan() {
 
   const matchingBriefs = briefs.filter((b) => {
@@ -1296,7 +1329,15 @@ function viewPlan() {
         <h1 class="hero-title page-heading-title">Plan &amp; Timeline</h1>
         <p class="hero-sub">Track publishing sequences, monthly targets, and campaign milestones.</p>
       </div>
+      <div class="plan-mobile-actions">
+        <button class="plan-mobile-add" type="button" id="mobileScheduleBtn" aria-label="Add schedule" title="Add schedule">${icon('plus')}</button>
+        <button class="plan-mobile-account" type="button" id="planMobileAccountBtn" aria-label="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}" title="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}">${icon('logout')}</button>
+      </div>
     </section>
+
+    <div class="plan-mobile-months glass" role="group" aria-label="Filter by month">
+      ${MONTHS.map((month, index) => `<button type="button" data-plan-month="${index + 1}" aria-pressed="${mobilePlanMonth === index + 1}">${month.toUpperCase()}</button>`).join('')}
+    </div>
 
     <div class="filter-bar">
       <div class="pill-tabs glass" role="tablist" aria-label="Filter timeline">
@@ -1305,6 +1346,19 @@ function viewPlan() {
         <button class="pill-tab ${state.planFilter === 'draft' ? 'active' : ''}" type="button" data-plan-filter="draft">Draft</button>
       </div>
       <button class="btn gold" type="button" id="scheduleBtn">${icon('plus')} Schedule</button>
+    </div>
+
+    <div class="plan-mobile-filterbar">
+      <label class="plan-mobile-select-wrap">Filter:
+        <select id="planMobileFilter" aria-label="Filter themes">
+          <option value="all" ${state.planFilter === 'all' ? 'selected' : ''}>All Themes</option>
+          ${themes.map(theme => `<option value="theme:${esc(theme.id)}" ${state.planFilter === 'theme:' + theme.id ? 'selected' : ''}>${esc(theme.name)}</option>`).join('')}
+          <option value="draft" ${state.planFilter === 'draft' ? 'selected' : ''}>Draft</option>
+        </select>
+      </label>
+      <span class="plan-mobile-status ${document.body.dataset.access === 'guest' ? 'is-guest' : sheetReady && !['error','retry'].includes(document.getElementById('syncNotice')?.dataset.kind) ? 'is-synced' : 'is-local'}">
+        ${document.body.dataset.access === 'guest' ? 'Guest Mode' : sheetReady && !['error','retry'].includes(document.getElementById('syncNotice')?.dataset.kind) ? 'Synced' : 'Local Mode'}
+      </span>
     </div>
 
     <section class="plan-grid">
@@ -1325,8 +1379,8 @@ function viewPlan() {
                 const pillar = resolvePillar(b) || 'Belum punya pilar';
                 const period = span === 1 ? MONTHS[start - 1] : MONTHS[start - 1] + ' – ' + MONTHS[start + span - 2];
                 return `
-                  ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? `<div class="timeline-theme-label">${esc(themes.find(t => t.id === b.themeId)?.name || 'Other content')}</div>` : ''}
-                  <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}">
+                  ${idx === 0 || filteredBriefs[idx - 1].themeId !== b.themeId ? `<div class="timeline-theme-label" data-theme-id="${esc(b.themeId)}">${esc(themes.find(t => t.id === b.themeId)?.name || 'Other content')}<span class="plan-theme-period"> · ${esc(planThemeRange(themes.find(t => t.id === b.themeId)))}</span></div>` : ''}
+                  <div class="gantt-row" draggable="true" data-brief-row="${esc(b.id)}" data-theme-id="${esc(b.themeId)}" data-plan-start="${start}" data-plan-end="${start + span - 1}">
                     <div class="gantt-item">
                       <span class="drag-handle" title="Drag to reorder">${icon('grip')}</span>
                       <div class="gantt-label" data-open-brief="${esc(b.id)}">
@@ -1344,12 +1398,14 @@ function viewPlan() {
                     <label class="published-cell" title="Published">
                       <input type="checkbox" class="pub-check" data-published="${esc(b.id)}" aria-label="Published — ${esc(b.title)}" ${b.status === 'Published' ? 'checked' : ''} ${document.body.dataset.access === 'team' ? '' : 'disabled'}>
                     </label>
+                    <span class="plan-readonly-status" data-status="${esc(b.status || 'Draft')}">${b.status === 'Published' ? 'Published' : b.status === 'Ready' ? 'Ready' : 'Planned'}</span>
                   </div>
                 `;
               }).join('') || `<div class="empty-state"><p>No items match this filter.</p></div>`}
 
 
             </div>
+            <p class="plan-month-empty" id="planMonthEmpty" hidden>No content scheduled for this month.</p>
           </div>
         </div>
       </div>
@@ -2073,6 +2129,20 @@ function wireView() {
     });
   });
   $('#scheduleBtn')?.addEventListener('click', () => openScheduleModal());
+  $('#mobileScheduleBtn')?.addEventListener('click', () => openScheduleModal());
+  $('#planMobileAccountBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access === 'guest') location.reload();
+    else logout();
+  });
+  $('#planMobileFilter')?.addEventListener('change', event => {
+    const button = [...$$('[data-plan-filter]')].find(item => item.dataset.planFilter === event.target.value);
+    button?.click();
+  });
+  $$('[data-plan-month]').forEach(button => button.addEventListener('click', () => {
+    mobilePlanMonth = Number(button.dataset.planMonth);
+    applyMobilePlanMonth();
+  }));
+  applyMobilePlanMonth();
   $$('[data-edit-sched]').forEach((bar) => {
     bar.addEventListener('pointerdown', (event) => {
       if (document.body.dataset.access !== 'team' || event.button !== 0) return;
