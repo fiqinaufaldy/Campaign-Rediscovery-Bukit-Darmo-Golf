@@ -506,7 +506,7 @@ const BDG_BRIEF_DETAILS = {
       "Bangun rasa penasaran sebelum undian, lalu sorot reaksi pemain.",
       "Pastikan sasaran terlihat dan tampilkan kedua hasil berdampingan. Sorot hasil terbaik setiap pemain."
     ],
-    "safety": ["Gunakan titik awal, sasaran, dan metode pengukuran yang sama untuk semua pemain.","Jauhkan kru kamera dari jalur pukulan aktif dan sepakati aturan penentu jika hasilnya seri sebelum syuting."]
+    "safety": ["Gunakan titik awal, sasaran, jenis bola, dan metode pengukuran yang sama untuk semua pemain.","Beri setiap pegolf dua kesempatan dan hitung pukulan yang paling dekat dengan sasaran. Jika hasil seri, setiap pemain yang seri mendapat satu pukulan tambahan dari titik awal yang sama. Pukulan terdekat menang.","Undi stik misteri dari pilihan stik yang aman dan dapat digunakan oleh semua peserta."]
   },
   'A Fresh Look for Your Next Practice': {
     concept: 'Wajah Baru untuk Berlatih',
