@@ -554,7 +554,7 @@ function bridgeRequest(action, payload) {
     const onMessage = (event) => {
       // Apps Script membalas dari iframe bersarang di *.googleusercontent.com,
       // jadi event.source bukan iframe.contentWindow.
-      if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(event.origin)) return;
+      if (!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+\.googleusercontent\.com)$/.test(event.origin)) return;
       if (event.data?.source !== 'bdg-sheets-bridge' || event.data?.nonce !== nonce) return;
       finish(resolve, event.data);
     };
