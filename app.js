@@ -421,6 +421,8 @@ const state = {
 };
 
 let saveVersion = 0;
+let teamPin = '';
+let sheetReadPending = false;
 let noticeTimer;
 let confirmedPillars = new Map();
 let confirmedBriefPhotos = new Map();
@@ -508,11 +510,12 @@ async function logout() {
 }
 
 function saveAll() {
+  if (!teamPin) return;
   localStorage.setItem(STORAGE_KEYS.themes, JSON.stringify(themes));
   localStorage.setItem(STORAGE_KEYS.briefs, JSON.stringify(briefs));
   localStorage.setItem(STORAGE_KEYS.milestones, JSON.stringify(milestones));
+  saveVersion++;
   if (sheetReady) {
-    saveVersion++;
     syncNotice('saving', 'Saving to Google Sheets…');
     clearTimeout(remoteSaveTimer);
     remoteSaveTimer = setTimeout(pushToSheet, 350);
@@ -522,7 +525,31 @@ function saveAll() {
   updateNotifIndicator();
 }
 
-function bridgeRequest(action, payload) {
+// Use the site's own endpoint on Vercel. A static local preview still uses Apps Script directly.
+async function bridgeRequest(action, payload) {
+  if (action === 'save' && !teamPin) throw new Error('Admin access required.');
+  if (location.protocol !== 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    return iframeBridgeRequest(action, payload);
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch('/api/sheets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      redirect: 'error',
+      body: JSON.stringify({ action, payload, pin: action === 'save' ? teamPin : undefined }),
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error('Sheets request failed (' + response.status + ')');
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function iframeBridgeRequest(action, payload) {
   const endpoint = String(window.BDG_SHEETS_BRIDGE_URL || '').trim();
   if (!endpoint) return Promise.reject(new Error('Team PIN access is not connected to Google Sheets yet.'));
   return new Promise((resolve, reject) => {
@@ -566,36 +593,67 @@ function bridgeRequest(action, payload) {
 }
 
 function applyRemoteData(data) {
-  // Spreadsheet masih kosong: pertahankan data lokal lalu unggah sebagai isi awal.
-  if (!data?.themes?.length) {
-    saveAll();
-    return;
-  }
-  const pendingLocalThemes = new Map(themes.filter(t => themeDirtyIds.has(String(t.id))).map(t => [String(t.id), t]));
+  const pendingLocalThemes = new Map(themes.filter(t => teamPin && themeDirtyIds.has(String(t.id))).map(t => [String(t.id), t]));
   themes = data.themes.map(t => pendingLocalThemes.get(String(t.id)) || normalizeThemePeriods(t));
   pendingLocalThemes.forEach((t, id) => {
     if (!themes.some(remote => String(remote.id) === id)) themes.push(t);
   });
   briefs = data.briefs;
   milestones = data.milestones;
-  if (pendingLocalThemes.size) saveAll();
+  return pendingLocalThemes.size > 0;
 }
 
-function loadFromSheet() {
-  return bridgeRequest('read', {}).then((result) => {
-    if (!result.ok) throw new Error(result.error || 'Could not read Sheets.');
-    if (!(Number(result.schemaVersion) >= 2)) throw new Error('Google Sheets bridge must be updated before theme sync.');
-    confirmedPillars = pillarMap(result.data?.briefs || []);
-    confirmedBriefPhotos = briefPhotoMap(result.data?.briefs || []);
+function showSheetRetry() {
+  syncNotice('retry', teamPin ? 'Sheets unavailable · Edits will stay on this device.' : 'Showing local data · Sheets unavailable.');
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = 'Retry';
+  retry.addEventListener('click', loadFromSheet);
+  $('#syncNotice').append(retry);
+}
+
+async function loadFromSheet() {
+  // Never replace local edits with a late read or automatically replay a save.
+  if (sheetReadPending || sheetReady || saveVersion) return;
+  sheetReadPending = true;
+  const notice = $('#syncNotice');
+  if (notice.dataset.kind === 'retry') syncNotice('retry', 'Reconnecting to Google Sheets…');
+  let result;
+  try {
+    result = await bridgeRequest('read', {});
+    if (!result.ok) throw new Error('Sheets read failed.');
+  } catch (error) {
+    console.warn('Sheets read failed', error);
+    if (!saveVersion) showSheetRetry();
+    return;
+  } finally {
+    sheetReadPending = false;
+  }
+  if (saveVersion) return;
+  const data = result.data;
+  if (!(Number(result.schemaVersion) >= 2) || !Array.isArray(data?.themes) || !data.themes.length ||
+      !Array.isArray(data.briefs) || !Array.isArray(data.milestones)) {
+    syncNotice('error', 'Incomplete Sheets data · Local data kept');
+    return;
+  }
+  notice.hidden = true;
+  try {
+    confirmedPillars = pillarMap(data.briefs);
+    confirmedBriefPhotos = briefPhotoMap(data.briefs);
+    const hasPendingThemes = applyRemoteData(data);
     sheetReady = true;
-    applyRemoteData(result.data);
     updateNotifIndicator();
     render();
-  }).catch(() => {
-    sheetReady = false;
-    syncNotice('error', 'Sheets disconnected · Changes will stay on this device');
-  });
+    if (hasPendingThemes) saveAll();
+  } catch (error) {
+    console.error('Could not display campaign data', error);
+    syncNotice('error', 'Sheets responded · Could not display campaign data');
+  }
 }
+
+window.addEventListener('online', () => {
+  if ($('#syncNotice').dataset.kind === 'retry') loadFromSheet();
+});
 
 function closeAccessGate(role) {
   document.body.dataset.access = role;
@@ -658,6 +716,8 @@ function initAccessGate() {
       updateUnlock();
       return;
     }
+    teamPin = pin;
+    $('#backButton').disabled = true;
     unlock.disabled = true;
     unlock.textContent = 'Loading data…';
     error.textContent = '';
