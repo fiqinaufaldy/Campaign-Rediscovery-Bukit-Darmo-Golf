@@ -440,9 +440,7 @@ const BDG_BRIEF_DETAILS = {
       "Bandingkan setiap tebakan dengan hasil pengukuran dalam yard."
     ],
     "safety": [
-      "Gunakan titik awal dan sasaran yang sama untuk semua pemain. Periksa hasil ukur dan gunakan yard sepanjang video.",
-      "Rahasiakan hasil pengukuran sampai semua selesai menebak. Ikuti aturan lapangan."
-    ]
+      "Gunakan titik awal dan sasaran yang sama untuk semua pemain. Verifikasi hasil rangefinder dan gunakan yard secara konsisten.", "Rahasiakan jarak sebenarnya sampai semua pemain dan penonton mendapat waktu untuk menebak.", "Pastikan pemain dan kru kamera berada di luar jalur pukulan aktif serta tetap di area permainan yang diizinkan."]
   },
     'Risk It or Play It Safe?': {
     "storyFocus": "Dua strategi berbeda dalam menghadapi satu hole.",
