@@ -1417,33 +1417,68 @@ function viewPlan() {
 
 function viewAbout() {
   const doneMs = milestones.filter((m) => m.done).length;
+  const progress = milestones.length ? Math.round(doneMs * 100 / milestones.length) : 0;
+  const ambassadors = [
+    ['Kiradech W.', '@kiradech.w', 'https://instagram.com/kiradech.w'],
+    ['Annette Ariella', '@annetteariella', 'https://instagram.com/annetteariella'],
+    ['Giwen', '@giwen_gg', 'https://instagram.com/giwen_gg'],
+    ['Annabel Farah', '@annabel_farah31', 'https://instagram.com/annabel_farah31'],
+    ['Roberts', '@robertszz0', 'https://instagram.com/robertszz0'],
+    ['Ezra Soetopo', '@ezra_soetopo', 'https://instagram.com/ezra_soetopo'],
+  ];
   return `
-    <section class="page-head">
-      <div>
-        <div class="eyebrow">BUKIT DARMO GOLF</div>
-        <h1 class="hero-title"><em>Creative</em> Design</h1>
+    <section class="page-head creative-head">
+      <div class="creative-head-copy">
+        <div class="eyebrow page-heading-label">BUKIT DARMO GOLF</div>
+        <h1 class="hero-title page-heading-title">Creative <span>Design</span></h1>
         <p class="hero-sub">Central creative workspace for the Rediscover Bukit Darmo Golf 2027 campaign.</p>
       </div>
-    </section>
-
-    <section class="stats-grid">
-      <div class="panel glass stat-card"><div class="val">${themes.length}</div><div class="lbl">Campaign Themes</div></div>
-      <div class="panel glass stat-card"><div class="val">${briefs.length}</div><div class="lbl">Content Briefs</div></div>
-      <div class="panel glass stat-card"><div class="val">${doneMs}/${milestones.length}</div><div class="lbl">Milestones Cleared</div></div>
-    </section>
-
-    <section class="panel glass">
-      <h2 class="section-heading">QUICK ACCESS</h2>
-      <div class="quick-grid">
-        <button class="quick-btn" type="button" data-open-theme="rain">${icon('brief')} <span>Open The Rain Story</span></button>
-        <button class="quick-btn" type="button" data-route="campaigns">${icon('layers')} <span>Browse All Themes</span></button>
-        <button class="quick-btn" type="button" data-route="plan">${icon('calendar')} <span>Adjust Publishing Order</span></button>
+      <div class="creative-head-tools">
+        <span class="creative-save-pill"><span aria-hidden="true" class="creative-save-dot"></span>Auto-saved · Local Storage</span>
+        <button class="creative-mobile-account" id="creativeMobileAccountBtn" type="button" aria-label="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}" title="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}">${icon('logout')}</button>
       </div>
     </section>
-    <section class="panel glass workspace-backup-panel">
-      <h2 class="section-heading">WORKSPACE DATA &amp; BACKUP</h2>
-      <p class="summary-copy" style="margin-bottom:14px">Edits are saved automatically in your browser’s localStorage. Export a JSON snapshot to back up or share with your team.</p>
-      <div class="data-actions">
+
+    <section class="stats-grid creative-stats" aria-label="Campaign metrics">
+      <article class="panel glass stat-card creative-stat">
+        <span class="creative-stat-icon">${icon('layers')}</span>
+        <div class="val">${themes.length}</div>
+        <div class="lbl">Campaign Themes</div>
+        <span class="creative-stat-pill">+&nbsp; 6-Month Plan</span>
+      </article>
+      <article class="panel glass stat-card creative-stat">
+        <span class="creative-stat-icon">${icon('brief')}</span>
+        <div class="val">${briefs.length}</div>
+        <div class="lbl">Content Briefs</div>
+        <span class="creative-stat-pill">${PILLARS.length} Content Pillars</span>
+      </article>
+      <article class="panel glass stat-card creative-stat creative-stat-milestones">
+        <span class="creative-stat-icon">${icon('target')}</span>
+        <div class="val">${doneMs}/${milestones.length}</div>
+        <div class="lbl">Milestones Cleared</div>
+        <div class="creative-stat-progress" role="progressbar" aria-label="Milestones cleared" aria-valuenow="${doneMs}" aria-valuemin="0" aria-valuemax="${milestones.length}" style="--creative-progress:${progress}%"><span></span></div>
+      </article>
+    </section>
+
+    <section class="creative-ba" aria-labelledby="baInstagramHeading">
+      <h2 class="section-heading" id="baInstagramHeading">${icon('instagram')} BA INSTAGRAM</h2>
+      <div class="creative-ba-grid">
+        ${ambassadors.map(([name, handle, profile]) => `
+          <article class="glass creative-ba-card">
+            <span class="creative-ba-icon">${icon('instagram')}</span>
+            <div class="creative-ba-copy"><strong>${esc(name)}</strong><span>${esc(handle)}</span></div>
+            <a class="creative-ba-link" href="${esc(profile)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(name)} on Instagram"><span>View Profile</span><b aria-hidden="true">↗</b></a>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="panel glass workspace-backup-panel creative-backup">
+      <div class="creative-backup-copy">
+        <h2 class="section-heading">WORKSPACE DATA &amp; BACKUP</h2>
+        <p class="summary-copy">Edits are saved automatically in your browser’s localStorage.<br>Export a JSON snapshot to back up or share.</p>
+      </div>
+      <div class="data-actions creative-backup-actions">
         <button class="btn gold sm" type="button" id="exportJsonBtn">${icon('download')} Export JSON Backup</button>
         <label class="btn secondary sm team-only" style="cursor:pointer">
           ${icon('upload')} Import JSON
@@ -2089,6 +2124,10 @@ function wireView() {
   // Theme / Campaign actions
   $('#addThemeBtn')?.addEventListener('click', () => openThemeModal(null));
   $('#addThemeTile')?.addEventListener('click', () => openThemeModal(null));
+  $('#creativeMobileAccountBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access === 'guest') location.reload();
+    else logout();
+  });
   $('#mobileAccountBtn')?.addEventListener('click', () => {
     if (document.body.dataset.access === 'guest') location.reload();
     else logout();
