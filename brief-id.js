@@ -25,7 +25,7 @@ const BDG_BRIEF_ID = {
   "Always Another Reason to Play": ["Pembawa acara mencoba kembali putt yang sulit. Dari percobaan yang meleset, sedikit penyesuaian, hingga bola yang berhenti lebih dekat, kita melihat alasan pegolf ingin mencoba lagi.","Tunjukkan kepuasan saat kemampuan meningkat sedikit demi sedikit, bahkan bagi pegolf baru."],
   "It's Never Just a Game": ["Ikuti dua sahabat yang rutin meluangkan waktu untuk bermain golf. Pukulan yang meleset, dukungan singkat, dan candaan mereka memperlihatkan arti kebersamaan itu.","Ajak penonton mengingat sahabat mereka lewat cara kedua pemain saling mendukung."],
   "What Brings You Back?": ["Minta empat atau lima pemain rutin menceritakan satu momen yang membuat mereka kembali ke BDG. Perlihatkan tempat, orang, atau detail yang disebut masing-masing pemain.","Bantu calon pengunjung mengenali daya tarik BDG langsung dari pengalaman para pemain."],
-  "This Is Bukit Darmo Golf": ["Mulai dari hujan di lapangan. Ikuti persiapan tim, ayunan pertama di driving range, pemandangan khas, dan persaingan antarteman. Hadirkan kembali wajah-wajah itu dalam ajakan penutup untuk menemukan kembali BDG.","Tutup kampanye dengan mempertemukan kembali orang dan tempat yang sudah akrab bagi penonton."],
+  "This Is Bukit Darmo Golf": ["Tutup kampanye Rediscover Bukit Darmo Golf 2027 dengan perjalanan sinematik dari hamparan fairway dan fasilitas klub hingga orang-orang yang menghidupkannya. Padukan cuplikan di balik layar dan momen pilihan dari seluruh kampanye untuk merangkai kisah tentang ayunan pertama, persaingan seru, dan persahabatan yang tumbuh di luar lapangan.","Tinggalkan kesan mendalam tentang keunikan Bukit Darmo Golf melalui satu film penutup yang menyatukan keindahan lapangan, peran tim, dan pengalaman bersama para pegolf."],
 };
 
 const BDG_CAMPAIGN_ID = {
@@ -322,27 +322,47 @@ const BDG_BRIEF_DETAILS = {
     ],
   },
   "This Is Bukit Darmo Golf": {
-    storyFocus: "Film penutup yang menyatukan lima tema",
-    concept: "Lima Cerita, Satu Lapangan",
-    hook: "Masih ingat suara hujan di lapangan ini?",
-    key: "Orang yang kita temui dan momen yang kita bagi memberi lapangan ini ciri khasnya.",
-    ost: "Inilah Bukit Darmo Golf",
-    cta: "Temukan kembali Bukit Darmo Golf.",
-    focus: [
-      ["Seusai Hujan Reda","Hadirkan kembali tetes hujan dari The Rain Story lalu buka gambar ke fairway."],
-      ["Persiapan di Lapangan","Sambungkan tangan staf yang bekerja dengan tangan pemula menggenggam stik di driving range."],
-      ["Pemandangan Khas BDG","Ikuti ayunan menuju pemandangan pepohonan, kolam, dan gedung kota."],
-      ["Merayakan Momen Bersama","Bangun ketegangan lewat putt penentu, lanjutkan dengan tawa bersama, lalu sisipkan penggalan testimoni yang tenang."],
-      ["Pandangan Terakhir ke Lapangan","Kembali ke fairway pembuka. Tahan logo BDG dan slogan kampanye pada gambar terakhir."],
+    "storyFocus": "Film penutup tentang lapangan, orang-orang, dan cerita yang membentuk karakter Bukit Darmo Golf.",
+    "concept": "Merayakan Segala Hal yang Membuat Bukit Darmo Golf Istimewa",
+    "hook": "Setiap lapangan golf punya cerita. Inilah cerita kami.",
+    "key": "Lebih dari sekadar lapangan golf. Di sinilah tak terhitung banyaknya cerita bertemu.",
+    "ost": "INILAH BUKIT DARMO GOLF.",
+    "cta": "Temukan kembali Bukit Darmo Golf.",
+    "focus": [
+      [
+        "Pesona Lapangan",
+        "Buka dengan gambar udara Bukit Darmo Golf. Susuri fairway, green, dan fasilitas klub, lalu sorot detail yang menjadi ciri khas lapangan."
+      ],
+      [
+        "Tim di Balik Layar",
+        "Ikuti tim saat menyiapkan lapangan dan fasilitas sebelum pegolf datang. Hadirkan kembali sosok yang pernah muncul dalam kampanye dan tunjukkan ketelitian mereka saat bekerja."
+      ],
+      [
+        "Serunya Bermain Golf",
+        "Sambungkan ayunan latihan di driving range dengan pukulan dari tee, approach, dan putt penentu. Tangkap kepuasan saat pukulan membaik dan serunya bersaing dengan teman."
+      ],
+      [
+        "Momen Kebersamaan",
+        "Tetap ikuti para pegolf setelah putt terakhir. Rekam tawa, obrolan dalam perjalanan kembali, dan waktu yang mereka habiskan bersama seusai bermain."
+      ],
+      [
+        "Inilah Bukit Darmo Golf",
+        "Rangkai gambar terbaik lapangan, fasilitas, tim, dan pegolf. Tampilkan “INILAH BUKIT DARMO GOLF.” Tutup dengan logo dan slogan “18 HOLES, COUNTLESS STORIES.”"
+      ]
     ],
-    visual: [
-      "Sambungkan suara hujan ke ayunan pertama. Tingkatkan tempo hingga adegan perayaan, lalu beri ruang untuk suara pemain terakhir dan suasana lapangan.",
+    "visual": [
+      "Buka dengan gambar udara dan panorama lapangan yang tenang. Dekatkan kamera ke tangan yang bekerja, ekspresi wajah, dan detail permainan.",
+      "Hubungkan cuplikan dari seluruh kampanye lewat kesamaan gerak dan transisi halus. Gunakan perubahan kecepatan dan gerak lambat seperlunya.",
+      "Tingkatkan tempo penyuntingan dan intensitas musik menuju penutup yang emosional. Pertahankan suara langkah, ayunan stik, benturan bola, dan suasana lapangan.",
+      "Jaga konsistensi warna dan batasi teks di layar. Sampaikan ajakan sebelum logo dan slogan penutup muncul."
     ],
-    safety: [
-      "Kumpulkan cuplikan dari semua tema dan pastikan izin penggunaannya. Tambahkan gambar udara atau lapangan bila perlu.",
-      "Hindari pengulangan gambar dan pastikan logo serta slogan terbaca.",
-      "Verifikasi detail dengan tim terkait, minta izin peserta, dan patuhi arahan keselamatan Golf Operations.",
-    ],
+    "safety": [
+      "Kelompokkan rekaman sesuai tema kampanye. Pastikan izin penggunaan ulang dan persetujuan peserta.",
+      "Pilih momen khas dari setiap tema dan hindari pengulangan gambar yang berlebihan.",
+      "Rencanakan pengambilan gambar udara, fasilitas, aktivitas tim, dan pegolf untuk melengkapi bagian yang masih kurang.",
+      "Periksa ketepatan informasi bersama tim yang ditampilkan. Patuhi aturan akses dan keselamatan lapangan selama syuting.",
+      "Samakan rasio gambar, kualitas visual, dan warna antarklip. Pastikan logo dan slogan penutup terbaca jelas."
+    ]
   },
     'Friendly Rivalry, Real Bragging Rights': {
     "storyFocus": "Persaingan seru dan candaan antarteman.",

@@ -1,4 +1,4 @@
-# Project context — Campaign Rediscovery Bukit Darmo Golf 2027
+# Project context — Campaign Rediscover Bukit Darmo Golf 2027
 
 Audited 2026-12-28 against the local working tree. This describes the website code and bundled default data, not the current contents of a deployed spreadsheet or the status of campaign production.
 
