@@ -665,7 +665,12 @@ body {
 .theme-card-edit svg {
   width: 12px;
   height: 12px;
+  color: #eef3ed;
+  fill: none;
+  stroke: currentColor;
+  transition: color var(--transition);
 }
+.theme-card-edit:hover svg { color: #101d18; }
 
 .photo {
   position: relative;
@@ -3106,6 +3111,7 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
   }
   body[data-access="guest"] .page-head:has(+ .plan-mobile-months) .page-heading-label::after { display: inline-block; }
   .plan-mobile-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 6px; margin-top: 2px; }
+  .plan-mobile-actions { margin-right: 44px; }
   .plan-mobile-actions button {
     display: grid; place-items: center; width: 35px; height: 35px; padding: 0;
     border: 1px solid rgba(234,213,157,.4); border-radius: 50%;
@@ -3301,7 +3307,10 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
     width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8;
     stroke-linecap:round; stroke-linejoin:round;
   }
-  .creative-mobile-account { position:absolute; top:5px; right:0; }
+  .home-mobile-account, .campaign-mobile-account, .plan-mobile-account, .creative-mobile-account {
+    position:fixed; top:calc(10px + env(safe-area-inset-top, 0px));
+    right:calc(12px + env(safe-area-inset-right, 0px)); z-index:60;
+  }
   .campaign-head { position:relative; align-items:flex-start; margin-bottom:12px; }
   .campaign-heading-copy { flex:1 1 auto; min-width:0; }
   .campaign-head .campaign-head-topline .page-heading-label { margin-bottom:0; }
