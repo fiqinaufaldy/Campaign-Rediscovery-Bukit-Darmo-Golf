@@ -471,10 +471,7 @@ const BDG_BRIEF_DETAILS = {
       "Gambarkan kedua jalur dengan warna berbeda dan beri label pada masing-masing strategi.",
       "Gunakan layar terbagi untuk membandingkan posisi bola setelah pukulan penting."
     ],
-    "safety": [
-      "Konfirmasikan hole, jalur permainan, dan posisi kamera dengan Golf Operations.",
-      "Sajikan hasil sebagai satu contoh. Hindari menyimpulkan bahwa satu strategi selalu unggul."
-    ]
+    "safety": ["Pastikan titik awal, kedua jalur, dan cara membandingkan skor sebelum tantangan dimulai.","Jauhkan pemain dan kru kamera dari jalur pukulan aktif. Jangan meminta pemain mencoba jalur yang mereka anggap tidak aman.","Sajikan hasil sebagai satu contoh. Jangan menyatakan bahwa salah satu strategi selalu menang."]
   },
     'Mystery Club Challenge': {
     "storyFocus": "Menguji kemampuan beradaptasi dengan stik misteri.",
@@ -509,10 +506,7 @@ const BDG_BRIEF_DETAILS = {
       "Bangun rasa penasaran sebelum undian, lalu sorot reaksi pemain.",
       "Pastikan sasaran terlihat dan tampilkan kedua hasil berdampingan. Sorot hasil terbaik setiap pemain."
     ],
-    "safety": [
-      "Konfirmasikan pilihan stik dan sasaran dengan Golf Operations sebelum syuting.",
-      "Gunakan metode pengukuran yang sama untuk setiap percobaan dan sepakati aturan penentu pemenang jika hasilnya seri sebelum bermain."
-    ]
+    "safety": ["Gunakan titik awal, sasaran, dan metode pengukuran yang sama untuk semua pemain.","Jauhkan kru kamera dari jalur pukulan aktif dan sepakati aturan penentu jika hasilnya seri sebelum syuting."]
   },
   'A Fresh Look for Your Next Practice': {
     concept: 'Wajah Baru untuk Berlatih',
