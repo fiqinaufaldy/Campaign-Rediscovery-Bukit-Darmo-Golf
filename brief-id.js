@@ -370,7 +370,7 @@ const BDG_BRIEF_DETAILS = {
       "Pertahankan suara candaan dan beri waktu untuk melihat reaksi kelompok setelah pukulan penting."
     ],
     "safety": [
-      "Koordinasikan peserta dan pengambilan gambar dengan Golf Operations."
+      "Pastikan aturan skor dan cara menentukan pemenang sebelum syuting.", "Jaga persaingan tetap seru dan alami. Jangan mengarahkan ayunan yang berbahaya atau menekan peserta."
     ]
   },
     'Two Golfers vs. One Pro': {
@@ -407,7 +407,7 @@ const BDG_BRIEF_DETAILS = {
       "Perbarui papan skor setelah setiap hole. Selang-selingkan diskusi tim dan reaksi sang profesional."
     ],
     "safety": [
-      "Konfirmasikan format scramble, jumlah hole, penghitungan skor, aturan seri, dan posisi kamera dengan Golf Operations sebelum syuting."
+      "Pastikan format scramble, jumlah hole, sistem skor, dan aturan seri.", "Jauhkan kru kamera dari jalur pukulan aktif dan hentikan syuting jika permainan atau kondisi lapangan menjadi tidak aman."
     ]
   },
     'Can You Guess the Distance?': {
