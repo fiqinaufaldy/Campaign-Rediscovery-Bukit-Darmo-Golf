@@ -152,8 +152,8 @@ const BDG_BRIEF_DETAILS = {
     concept: "Dari Jalan Kota ke Tee Pertama dan Kembali Lagi",
     hook: "Jadwal tee off sudah ada. Mau ke mana lagi hari ini?",
     key: "Satu putaran di BDG bisa jadi awal menjelajahi Surabaya Barat.",
-    ost: "Main Golf Dulu. Lalu ke Mana?",
-    cta: "Setelah bermain, kamu pilih makan siang atau jalan-jalan ke mal?",
+    ost: "Lebih dari Sekadar Satu Putaran Golf di Surabaya Barat.",
+    cta: "Jelajahi tempat-tempat di sekitar setelah bermain.",
     focus: [
       ["Menuju Bukit Darmo Golf","Cocokkan penanda jalan di peta dengan gambar menuju pintu masuk klub."],
       ["Dari Jalan ke Green","Beralih dari lalu lintas kota ke pukulan pertama mereka dengan latar gedung."],
@@ -165,6 +165,10 @@ const BDG_BRIEF_DETAILS = {
     ],
     safety: [
       "Periksa rute, nama tempat, dan izin rekam. Hindari klaim waktu tempuh atau akses langsung yang belum terverifikasi.",
+      "Susun produksi dengan berpegang pada empat unsur utama penceritaan: aksesibilitas, keterpaduan golf dengan pusat perbelanjaan, destinasi di sekitar, dan pengalaman jeda dari suasana perkotaan.",
+      "Sebelum produksi, siapkan peta lokasi syuting untuk menentukan urutan pengambilan gambar yang paling efisien.",
+      "Tentukan titik pengambilan gambar yang sesuai di sekitar Fairway Nine Mall dan The Adhiwangsa untuk memperlihatkan lingkungan perkotaan di sekitarnya.",
+      "Ambil B-roll tambahan berupa jalan dan gedung di sekitar, eksterior mal, lanskap lapangan golf, serta transisi visual dari suasana kota ke area hijau.",
     ],
   },
   "Discover the Full Course Experience": {
