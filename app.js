@@ -1460,7 +1460,7 @@ function viewAbout() {
         <span class="creative-stat-icon">${icon('globe')}</span>
         <div class="val">4</div>
         <div class="lbl">Publishing Platforms</div>
-        <span class="creative-stat-pill">3 Social + Website</span>
+        <span class="creative-stat-pill">3 Social Media + Website</span>
       </article>
     </section>
 
