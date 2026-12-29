@@ -2886,3 +2886,29 @@ body[data-access="team"] .schedule-handle {
  .layout .sidebar .nav-link svg { width:18px; height:18px; flex-basis:18px; }
  .layout .sidebar .sidebar-foot,.layout .sidebar > #logoutBtn { flex-basis:50px; width:50px; }
 }
+@media (max-width: 720px) {
+  .layout > .sidebar { width:min(360px,calc(100% - 18px)); gap:6px; }
+  .layout .sidebar .nav-list { flex:1 1 auto; min-width:0; gap:3px; }
+  .layout .sidebar .nav-link { min-width:0; }
+  .layout .sidebar .nav-list .nav-link span {
+    max-width:64px; white-space:normal; text-align:center;
+    text-wrap:balance; overflow-wrap:anywhere;
+  }
+  .layout .sidebar .sidebar-foot { flex:0 0 48px; width:48px; height:54px; border-radius:16px; }
+  .layout .sidebar .sidebar-foot .nav-link { width:100%; }
+  .layout .sidebar .sidebar-foot .nav-link span,
+  .layout .sidebar > #logoutBtn span {
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+  .layout .sidebar > #logoutBtn { flex:0 0 48px; width:48px; height:54px; border-radius:16px; }
+  .layout .sidebar .sidebar-foot .nav-link svg,
+  .layout .sidebar > #logoutBtn svg { width:21px; height:21px; }
+}
+@media (max-width: 380px) {
+  .layout > .sidebar { width:calc(100% - 14px); gap:5px; }
+  .layout .sidebar .nav-link { padding-inline:1px; font-size:8px; }
+  .layout .sidebar .sidebar-foot,
+  .layout .sidebar > #logoutBtn { flex-basis:44px; width:44px; }
+  .layout .sidebar .nav-list .nav-link span { max-width:58px; }
+}
