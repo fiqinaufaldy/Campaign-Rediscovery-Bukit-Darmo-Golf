@@ -12,10 +12,10 @@ const BDG_BRIEF_ID = {
   'Make Every Swing Count': ['Susun sesi latihan yang terarah: lakukan pemanasan, pilih target, ulangi pukulan dengan rutinitas yang nyaman, lalu catat satu hal untuk sesi berikutnya.', 'Bagikan tips praktis yang sudah diverifikasi instruktur untuk sesi latihan yang aman dan fokus.'],
   'Every Golf Group Has One': ['Sketsa ringan dan akrab tentang empat karakter di driving range: si Perfeksionis, si Pengincar Jarak, si Pelatih, dan si Santai. Ajak penonton memilih karakter yang paling mirip dengan mereka.', 'Buat hiburan yang terasa dekat dan mengajak penonton berkomentar tanpa merendahkan golfer.'],
   "Friendly Rivalry, Real Bragging Rights": ["Tampilkan bagaimana permainan santai berubah jadi persaingan saat para sahabat mulai mencatat skor. Ikuti candaan, ketegangan saat melakukan putt penentu, dan hasil akhir yang bisa dibanggakan sampai putaran berikutnya.","Tampilkan keakraban, persaingan seru, dan reaksi spontan yang membuat satu putaran bersama teman begitu berkesan."],
-  "Two Golfers vs. One Pro": ["Dua golfer bermain sebagai tim dalam format scramble melawan satu pegolf profesional. Ikuti keputusan, pukulan terbaik, dan skor akhir untuk melihat apakah kerja sama tim mampu mengungguli keahlian individu.","Bangun ketegangan lewat adu strategi tim melawan keahlian pegolf profesional."],
-  "Can You Guess the Distance?": ["Ajak golfer dan penonton menaksir jarak ke sasaran sebelum mengungkap hasil pengukuran dengan rangefinder.","Ajak penonton ikut menebak sambil menguji kejelian golfer dalam memperkirakan jarak."],
-  "Risk It or Play It Safe?": ["Dua golfer memainkan hole yang sama dengan strategi berbeda. Satu memilih jalur agresif untuk mencari keunggulan, sementara yang lain memilih jalur yang lebih aman. Ikuti keputusan mereka dan bandingkan hasilnya.","Tunjukkan bagaimana pilihan strategi di lapangan memengaruhi hasil permainan pada satu hole."],
-  "Mystery Club Challenge": ["Tiga golfer mengundi satu stik untuk digunakan bergantian. Setiap pemain mendapat dua kesempatan untuk memukul bola sedekat mungkin ke sasaran yang sama. Pukulan terdekat menang.","Tampilkan kreativitas, kemampuan beradaptasi, dan hasil tak terduga lewat tantangan golf yang seru."],
+  "Two Golfers vs. One Pro": ["Dua pegolf bekerja sama menghadapi seorang profesional. Dalam format scramble, keduanya memukul lalu memilih posisi bola terbaik untuk pukulan berikutnya. Ikuti skor hingga hasil akhir.","Bangun ketegangan lewat adu strategi tim melawan keahlian pegolf profesional."],
+  "Can You Guess the Distance?": ["Para pegolf menebak jarak ke satu sasaran, lalu penonton ikut menebak sebelum hasil alat pengukur jarak ditampilkan.","Ajak penonton ikut menebak sambil menguji kejelian golfer dalam memperkirakan jarak."],
+  "Risk It or Play It Safe?": ["Dua pegolf menghadapi hole yang sama dengan pilihan jalur berbeda. Ikuti keputusan dan pukulan masing-masing, lalu bandingkan pengaruh kedua strategi terhadap sisa permainan di hole tersebut.","Tunjukkan bagaimana pilihan strategi di lapangan memengaruhi hasil permainan pada satu hole."],
+  "Mystery Club Challenge": ["Satu stik misteri diundi untuk dipakai bersama oleh tiga pegolf. Setiap pemain mendapat dua kesempatan menuju sasaran yang sama. Pukulan terdekat menentukan pemenang.","Tampilkan kreativitas, kemampuan beradaptasi, dan hasil tak terduga lewat tantangan golf yang seru."],
   "Little Wonders of Bukit Darmo Golf": ["Seorang pegolf berhenti sejenak di tepi fairway. Ikuti gemerisik daun, bayangan di rumput, dan riak kolam sebelum kembali ke pukulan berikutnya.","Ajak penonton memperhatikan satwa dan detail alam yang sering terlewat saat bermain di Bukit Darmo Golf."],
   "More to Explore Around BDG": ["Ikuti perjalanan sekelompok teman dari salah satu penanda kawasan Surabaya Barat ke BDG. Seusai bermain, mereka memilih antara makan siang dan mampir ke pusat perbelanjaan.","Bantu pengunjung menyusun agenda sehari sesuai jadwal tee off."],
   "Discover the Full Course Experience": ["Ikuti seorang pegolf dari pemanasan hingga putt terakhir. Di dua hole BDG yang berbeda, dengarkan bagaimana pandangan dari tee dan posisi bola memengaruhi pilihan pukulannya.","Bantu penonton mengenali unsur lapangan yang membuat tantangan tiap hole berbeda."],
@@ -343,8 +343,8 @@ const BDG_BRIEF_DETAILS = {
     'Friendly Rivalry, Real Bragging Rights': {
     "storyFocus": "Persaingan seru dan candaan antarteman.",
     "concept": "Saat Teman Jadi Lawan",
-    "hook": "Awalnya semua akrab. Begitu skor mulai dihitung, siapa yang paling serius?",
-    "key": "Sedikit persaingan membuat setiap putaran bersama teman makin berkesan.",
+    "hook": "Permainan santai berubah serius begitu skor mulai dihitung. Siapa yang bakal unggul?",
+    "key": "Persaingan kecil membuat setiap putaran bersama teman semakin seru.",
     "ost": "Teman di Lapangan. Saingan di Kartu Skor.",
     "cta": "Tandai teman yang selalu mengubah permainan santai jadi pertandingan.",
     "focus": [
@@ -377,7 +377,7 @@ const BDG_BRIEF_DETAILS = {
     "storyFocus": "Kerja sama dua golfer menghadapi keahlian seorang profesional.",
     "concept": "Kerja Sama Tim vs. Keahlian Profesional",
     "hook": "Dua golfer. Satu profesional. Bisakah kerja sama tim membawa kemenangan?",
-    "key": "Kadang, keunggulan terbesar datang dari rekan setim.",
+    "key": "Kerja sama tim bisa memberi pilihan pukulan lebih baik, tetapi hasilnya tetap ditentukan di lapangan.",
     "ost": "2 vs. 1 — Kerja Sama vs. Keahlian",
     "cta": "Siapa yang kamu ajak satu tim untuk melawan pegolf profesional?",
     "focus": [
@@ -414,9 +414,9 @@ const BDG_BRIEF_DETAILS = {
     "storyFocus": "Menguji ketepatan dalam memperkirakan jarak.",
     "concept": "Percaya pada Matamu",
     "hook": "Tanpa alat ukur, cukup pakai mata. Berapa jaraknya?",
-    "key": "Menaksir jarak adalah bagian dari membaca kondisi lapangan.",
+    "key": "Menaksir jarak membantu pegolf membaca lapangan dan menentukan pukulan.",
     "ost": "Berapa Yard?",
-    "cta": "Selisih berapa yard dari tebakanmu? Tulis di komentar!",
+    "cta": "Seberapa dekat tebakanmu dengan jarak sebenarnya? Tulis di komentar!",
     "focus": [
       [
         "Temukan Titik Sasaran",
@@ -447,10 +447,10 @@ const BDG_BRIEF_DETAILS = {
     'Risk It or Play It Safe?': {
     "storyFocus": "Dua strategi berbeda dalam menghadapi satu hole.",
     "concept": "Dua Strategi, Satu Hole",
-    "hook": "Hole yang sama, dua strategi berbeda. Siapa yang mencatat skor lebih baik?",
-    "key": "Pilihan pukulan terbaik bergantung pada kemampuanmu, posisi bola, dan tantangan di depan.",
+    "hook": "Hole yang sama, dua jalur berbeda. Kamu akan memilih yang mana?",
+    "key": "Pilihan yang tepat dimulai dengan membaca hole, posisi bola, dan pukulan yang mampu kamu lakukan.",
     "ost": "Agresif vs. Main Aman",
-    "cta": "Strategi mana yang kamu pilih untuk hole ini?",
+    "cta": "Kamu akan mengambil jalur berisiko atau memilih cara yang lebih aman?",
     "focus": [
       [
         "Baca Kondisi Hole",
@@ -481,10 +481,10 @@ const BDG_BRIEF_DETAILS = {
     'Mystery Club Challenge': {
     "storyFocus": "Menguji kemampuan beradaptasi dengan stik misteri.",
     "concept": "Satu Stik. Tiga Golfer. Dua Kesempatan.",
-    "hook": "Tiga golfer. Satu stik misteri. Siapa yang paling dekat dengan sasaran?",
-    "key": "Tantangan tak terduga memancing kreativitas di lapangan.",
+    "hook": "Tiga pegolf. Satu stik misteri. Siapa yang bisa paling dekat?",
+    "key": "Stik yang berbeda dapat mengubah cara setiap pegolf menghadapi pukulan yang sama.",
     "ost": "Satu Stik. Dua Kesempatan. Terdekat Menang.",
-    "cta": "Stik apa yang harus kami masukkan ke tantangan berikutnya?",
+    "cta": "Stik apa yang ingin kamu lihat diundi untuk tantangan berikutnya?",
     "focus": [
       [
         "Undi Stik Misteri",
