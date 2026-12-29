@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=theme-edit35">
+  <link rel="stylesheet" href="styles.css?v=mobile-layout36">
   <link rel="stylesheet" href="home-fx.css?v=4">
 </head>
 <body>
@@ -111,16 +111,13 @@
         <img src="assets/logo-bdg.webp" alt="Bukit Darmo Golf Surabaya" class="brand-logo">
       </a>
       <div class="sidebar-rule"></div>
-      <button id="mobileBack" class="mobile-back" type="button" aria-label="Back" title="Back" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
       <nav class="nav-list">
         <button class="nav-link active" type="button" data-route="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
-        <button class="nav-link" type="button" data-route="campaigns"><svg><use href="#i-brief"/></svg><span>Campaign Brief</span></button>
-        <button class="nav-link" type="button" data-route="plan"><svg><use href="#i-calendar"/></svg><span>Plan &amp; Timeline</span></button>
+        <button class="nav-link" type="button" data-route="campaigns"><svg><use href="#i-brief"/></svg><span class="nav-label-full">Campaign Brief</span><span class="nav-label-mobile">Brief</span></button>
+        <button class="nav-link" type="button" data-route="plan"><svg><use href="#i-calendar"/></svg><span class="nav-label-full">Plan &amp; Timeline</span><span class="nav-label-mobile">Timeline</span></button>
       </nav>
       <div class="sidebar-foot">
-        <button class="nav-link" type="button" data-route="about"><svg><use href="#i-user"/></svg><span>Creative Design</span></button>
+        <button class="nav-link" type="button" data-route="about"><svg><use href="#i-user"/></svg><span class="nav-label-full">Creative Design</span><span class="nav-label-mobile">Design</span></button>
       </div>
       <button class="nav-link" type="button" id="logoutBtn" title="Logout"><svg><use href="#i-logout"/></svg><span>Logout</span></button>
     </aside>
@@ -392,6 +389,6 @@
 
   <script src="access-config.js?v=3"></script>
   <script src="brief-id.js?v=lang33"></script>
-  <script src="app.js?v=theme-edit56"></script>
+  <script src="app.js?v=mobile-layout57"></script>
 </body>
 </html>

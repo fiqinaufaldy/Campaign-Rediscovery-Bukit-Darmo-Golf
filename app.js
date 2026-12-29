@@ -1020,10 +1020,19 @@ function viewTheme() {
   const quote = copy('quote');
 
   return `
-    <div class="detailbar">
-      <a class="back-link" href="/" data-route="campaigns">${icon('chevron-l')} Back to Campaign Themes</a>
-      <div class="detail-actions">
-        ${languageButtons()}
+    <div class="detailbar theme-detailbar">
+      <div class="theme-topline">
+        <a class="back-link" href="/" data-route="campaigns">
+          <span class="theme-back-icon">${icon('chevron-l')}</span>
+          <span class="theme-back-desktop">Back to Campaign Themes</span>
+          <span class="theme-back-mobile">CAMPAIGN THEMES</span>
+        </a>
+        <div class="theme-top-controls">
+          ${languageButtons()}
+          <button class="mobile-account" type="button" id="mobileAccountBtn" aria-label="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}" title="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}">${icon('logout')}</button>
+        </div>
+      </div>
+      <div class="detail-actions theme-actionbar">
         <span class="month-pill inline">${esc(copy('periodFull') || copy('period'))}</span>
         <button class="btn secondary sm" type="button" id="editThemeBtn">${icon('edit')} Edit Theme</button>
         <button class="btn gold sm" type="button" id="addBriefBtn">${icon('plus')} Add Brief</button>
@@ -1040,6 +1049,7 @@ function viewTheme() {
       <div class="photo hero-cover">${themePhotoMarkup(t)}
         <span class="count-pill">${videoLabel(list.length, state.briefLanguage)}</span>
       </div>
+      <span class="hero-period-mobile">${esc(copy('periodFull') || copy('period'))}</span>
     </section>
 
     <section class="overview-flow-grid">
@@ -1054,9 +1064,10 @@ function viewTheme() {
         ` : ''}
       </div>
 
-      <div class="panel glass">
+      <div class="panel glass flow-panel">
         <h2 class="section-heading">CONTENT FLOW &amp; PUBLISHING ORDER</h2>
         <div class="flow-sub">Campaign Period: ${esc(copy('periodFull') || copy('period'))}</div>
+        <p class="flow-mobile-intro">Recommended publishing order for a connected storytelling experience.</p>
         ${copy('flowIntro') ? `<p class="flow-intro">${esc(copy('flowIntro'))}</p>` : ''}
         ${list.length ? `
           <div class="flow-table-wrap">
@@ -1078,6 +1089,20 @@ function viewTheme() {
                 `).join('')}
               </tbody>
             </table>
+          </div>
+          <div class="flow-mobile-timeline" role="list">
+            ${list.map((b) => `
+              <article class="flow-mobile-item" role="listitem">
+                <div class="flow-mobile-card" data-open-brief="${esc(b.id)}" role="button" tabindex="0" aria-label="Open ${esc(b.title)}">
+                  <span class="flow-mobile-number">${pad2(b.order)}</span>
+                  <span class="flow-mobile-copy">
+                    <strong>${esc(b.title)}</strong>
+                    <small>STORY FOCUS</small>
+                    <span>${esc(briefStoryFocus(b, state.briefLanguage))}</span>
+                  </span>
+                </div>
+              </article>
+            `).join('')}
           </div>
         ` : `
           <div class="empty-state">
@@ -2008,6 +2033,10 @@ function wireView() {
   // Theme / Campaign actions
   $('#addThemeBtn')?.addEventListener('click', () => openThemeModal(null));
   $('#addThemeTile')?.addEventListener('click', () => openThemeModal(null));
+  $('#mobileAccountBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access === 'guest') location.reload();
+    else logout();
+  });
   $('#editThemeBtn')?.addEventListener('click', () => openThemeModal(state.themeId));
   $$('[data-edit-theme]', $('#view')).forEach((button) => {
     button.addEventListener('click', () => openThemeModal(button.dataset.editTheme));
