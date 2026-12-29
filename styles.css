@@ -430,6 +430,7 @@ body {
   margin: 0 0 8px;
   color: #eef3ed;
 }
+.hero-home .hero-title { font-family: 'Outfit', sans-serif; font-style: normal; }
 .hero-title em {
   color: var(--gold-champagne);
   font-style: italic;
@@ -2233,7 +2234,7 @@ body {
 .access-brand-mark { height: 88px; display: grid; place-items: center; margin-bottom: 12px; }
 .access-brand-mark img { display: block; width: min(170px, 70%); max-height: 84px; object-fit: contain; }
 .access-eyebrow { margin: 0 0 7px; color: #ead59d; font-size: 12px; font-weight: 600; letter-spacing: .18em; }
-.access-card h1 { margin: 0; color: #eef3ed; font-size: clamp(25px, 5vw, 31px); line-height: 1.13; letter-spacing: -.035em; font-weight: 700; }
+.access-card h1 { margin: 0; color: #eef3ed; font: 700 clamp(25px, 5vw, 31px)/1.13 'Outfit', sans-serif; letter-spacing: -.035em; }
 .access-copy { max-width: 280px; margin: 12px auto 19px; color: rgba(238, 243, 237, .72); font-size: 14px; line-height: 1.45; }
 .pin-entry { display: flex; justify-content: center; gap: 9px; margin: 0 auto 13px; }
 .pin-digit { width: 40px; height: 42px; border: 1px solid rgba(221, 237, 225, .25); border-radius: 9px; outline: none; background: rgba(226, 240, 231, .08); color: #f7e2a3; font-size: 21px; font-weight: 700; text-align: center; caret-color: #ead59d; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease; }
