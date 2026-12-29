@@ -1416,8 +1416,6 @@ function viewPlan() {
 }
 
 function viewAbout() {
-  const doneMs = milestones.filter((m) => m.done).length;
-  const progress = milestones.length ? Math.round(doneMs * 100 / milestones.length) : 0;
   const ambassadors = [
     ['Kiradech W.', '@kiradech.w', 'https://instagram.com/kiradech.w'],
     ['Annette Ariella', '@annetteariella', 'https://instagram.com/annetteariella'],
@@ -1452,11 +1450,11 @@ function viewAbout() {
         <div class="lbl">Content Briefs</div>
         <span class="creative-stat-pill">${PILLARS.length} Content Pillars</span>
       </article>
-      <article class="panel glass stat-card creative-stat creative-stat-milestones">
-        <span class="creative-stat-icon">${icon('target')}</span>
-        <div class="val">${doneMs}/${milestones.length}</div>
-        <div class="lbl">Milestones Cleared</div>
-        <div class="creative-stat-progress" role="progressbar" aria-label="Milestones cleared" aria-valuenow="${doneMs}" aria-valuemin="0" aria-valuemax="${milestones.length}" style="--creative-progress:${progress}%"><span></span></div>
+      <article class="panel glass stat-card creative-stat creative-stat-platforms">
+        <span class="creative-stat-icon">${icon('globe')}</span>
+        <div class="val">4</div>
+        <div class="lbl">Publishing Platforms</div>
+        <span class="creative-stat-pill">3 Social + Website</span>
       </article>
     </section>
 
@@ -1467,7 +1465,7 @@ function viewAbout() {
           <article class="glass creative-ba-card">
             <span class="creative-ba-icon">${icon('instagram')}</span>
             <div class="creative-ba-copy"><strong>${esc(name)}</strong><span>${esc(handle)}</span></div>
-            <a class="creative-ba-link" href="${esc(profile)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(name)} on Instagram"><span>View Profile</span><b aria-hidden="true">↗</b></a>
+            <a class="creative-ba-link" href="${esc(profile)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(name)} on Instagram"><span>View Profile</span>${icon('profile-filled')}</a>
           </article>
         `).join('')}
       </div>

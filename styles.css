@@ -3258,8 +3258,6 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
 .creative-stat-icon { position:absolute; top:18px; right:18px; display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(234,213,157,.32); border-radius:50%; background:rgba(234,213,157,.14); color:#ead59d; }
 .creative-stat-icon svg,.creative-ba-icon svg,.creative-ba .section-heading svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .creative-stat-pill { display:inline-block; margin-top:15px; padding:4px 9px; border:1px solid rgba(234,213,157,.24); border-radius:999px; background:rgba(234,213,157,.14); color:#ead59d; font:600 10px 'Plus Jakarta Sans',sans-serif; }
-.creative-stat-progress { height:7px; margin-top:21px; border-radius:999px; background:rgba(210,229,217,.18); overflow:hidden; }
-.creative-stat-progress span { display:block; width:var(--creative-progress); height:100%; border-radius:inherit; background:#ead59d; box-shadow:0 0 10px rgba(234,213,157,.5); }
 .creative-ba { margin-bottom:28px; }
 .creative-ba .section-heading { display:flex; align-items:center; gap:7px; margin-bottom:13px; font-family:'Plus Jakarta Sans',sans-serif; }
 .creative-ba .section-heading svg { width:15px; height:15px; }
@@ -3272,7 +3270,7 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
 .creative-ba-copy > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#b9cec5; font:400 10px 'Plus Jakarta Sans',sans-serif; }
 .creative-ba-link { display:inline-flex; align-items:center; justify-content:center; gap:5px; flex:0 0 auto; margin-left:auto; padding:5px 9px; border:1px solid rgba(234,213,157,.35); border-radius:999px; background:rgba(234,213,157,.12); color:#ead59d; text-decoration:none; font:600 10px 'Plus Jakarta Sans',sans-serif; }
 .creative-ba-link:hover,.creative-ba-link:focus-visible { border-color:#ead59d; background:rgba(234,213,157,.22); outline:none; }
-.creative-ba-link b { font:700 14px/1 'Plus Jakarta Sans',sans-serif; }
+.creative-ba-link svg { display:block; width:14px; height:14px; flex:0 0 14px; fill:currentColor; stroke:none; }
 .creative-backup { display:flex; justify-content:space-between; align-items:center; gap:22px; padding:19px 20px; border:1px solid rgba(234,213,157,.3); border-top-color:rgba(234,213,157,.58); background:rgba(8,46,36,.77); }
 .creative-backup .section-heading { margin-bottom:7px; }
 .creative-backup .summary-copy { color:#b9cec5; font:400 11px/1.5 'Plus Jakarta Sans',sans-serif; }
@@ -3299,8 +3297,8 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
   .creative-stat-icon { top:12px; right:10px; width:29px; height:29px; }
   .creative-stat-icon svg { width:16px; height:16px; }
   .creative-stat-pill { margin-top:10px; padding:3px 6px; font-size:8px; }
-  .creative-stat-milestones { grid-column:1 / -1; min-height:97px; }
-  .creative-stat-progress { margin-top:13px; }
+  .creative-stat-platforms { grid-column:1 / -1; min-height:97px; }
+  .creative-stat-platforms .creative-stat-pill { margin-top:10px; }
   .creative-ba { margin-bottom:17px; }
   .creative-ba .section-heading { margin-bottom:9px; font-size:10px; }
   .creative-ba-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
@@ -3312,7 +3310,7 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
   .creative-ba-copy > span { font-size:8px; }
   .creative-ba-link { width:23px; height:23px; flex-basis:23px; padding:0; margin-left:auto; }
   .creative-ba-link span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  .creative-ba-link b { font-size:13px; }
+  .creative-ba-link svg { width:13px; height:13px; flex-basis:13px; }
   .creative-backup { display:block; padding:13px 12px; }
   .creative-backup .section-heading { font-size:10px; }
   .creative-backup .summary-copy { font-size:10px; }
@@ -3326,6 +3324,7 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
   .creative-ba-icon { flex-basis: 25px; width: 25px; height: 25px; }
   .creative-ba-icon svg { width: 15px; height: 15px; }
   .creative-ba-link { flex-basis: 20px; width: 20px; height: 20px; }
+  .creative-ba-link svg { width: 12px; height: 12px; flex-basis: 12px; }
   .creative-ba-copy strong { font-size: 8px; }
   .creative-ba-copy > span { font-size: 7.5px; }
 }
