@@ -1448,7 +1448,7 @@ function viewAbout() {
         <span class="creative-stat-icon">${icon('layers')}</span>
         <div class="val">${themes.length}</div>
         <div class="lbl">Campaign Themes</div>
-        <span class="creative-stat-pill">+&nbsp; 6-Month Plan</span>
+        <span class="creative-stat-pill">+&nbsp; 6 Month Plan</span>
       </article>
       <article class="panel glass stat-card creative-stat">
         <span class="creative-stat-icon">${icon('brief')}</span>
