@@ -14,7 +14,7 @@ const BDG_BRIEF_ID = {
   "Friendly Rivalry, Real Bragging Rights": ["Tampilkan bagaimana permainan santai berubah jadi persaingan saat para sahabat mulai mencatat skor. Ikuti candaan, ketegangan saat melakukan putt penentu, dan hasil akhir yang bisa dibanggakan sampai putaran berikutnya.","Tampilkan keakraban, persaingan seru, dan reaksi spontan yang membuat satu putaran bersama teman begitu berkesan."],
   "Two Golfers vs. One Pro": ["Dua pegolf bekerja sama menghadapi seorang profesional. Dalam format scramble, keduanya memukul lalu memilih posisi bola terbaik untuk pukulan berikutnya. Ikuti skor hingga hasil akhir.","Bangun ketegangan lewat adu strategi tim melawan keahlian pegolf profesional."],
   "Can You Guess the Distance?": ["Para pegolf menebak jarak ke satu sasaran, lalu penonton ikut menebak sebelum hasil alat pengukur jarak ditampilkan.","Ajak penonton ikut menebak sambil menguji kejelian golfer dalam memperkirakan jarak."],
-  "Risk It or Play It Safe?": ["Dua pegolf menghadapi hole yang sama dengan pilihan jalur berbeda. Ikuti keputusan dan pukulan masing-masing, lalu bandingkan pengaruh kedua strategi terhadap sisa permainan di hole tersebut.","Tunjukkan bagaimana pilihan strategi di lapangan memengaruhi hasil permainan pada satu hole."],
+  "Risk It or Play It Safe?": ["Dua pegolf dengan kemampuan seimbang memainkan satu hole dari tee yang sama dengan bola masing-masing. Satu memilih jalur agresif agar pukulan ke green lebih pendek. Lawannya mengincar bagian fairway yang lebih aman. Skor terendah menang. Jika skor sama, hasilnya seri.","Tunjukkan bagaimana pilihan strategi di lapangan memengaruhi hasil permainan pada satu hole."],
   "Mystery Club Challenge": ["Satu stik misteri diundi untuk dipakai bersama oleh tiga pegolf. Setiap pemain mendapat dua kesempatan menuju sasaran yang sama. Pukulan terdekat menentukan pemenang.","Tampilkan kreativitas, kemampuan beradaptasi, dan hasil tak terduga lewat tantangan golf yang seru."],
   "Little Wonders of Bukit Darmo Golf": ["Seorang pegolf berhenti sejenak di antara pukulan untuk memperhatikan tanda-tanda kehidupan di sekitar lapangan: daun yang bergemerisik, burung di tepi kolam, dan riak air.","Ajak penonton memperhatikan satwa dan detail alam yang sering terlewat saat bermain di Bukit Darmo Golf."],
   "More to Explore Around BDG": ["Telusuri jalur menuju Bukit Darmo Golf, lalu ikuti pegolf ke Fairway Nine Mall seusai bermain. Tampilkan perjalanan dengan golf cart hanya jika diizinkan. Sorot The Adhiwangsa dan destinasi sekitar sebelum kembali ke fairway yang tenang.","Perkenalkan Bukit Darmo Golf sebagai destinasi golf yang mudah dijangkau di Surabaya Barat. Tampilkan koneksi ke Fairway Nine Mall, pilihan aktivitas di sekitar, dan kontras antara kesibukan kota dan hijaunya lapangan."],
@@ -639,26 +639,32 @@ const BDG_BRIEF_DETAILS = {
     "focus": [
       [
         "Baca Kondisi Hole",
-        "Tampilkan sasaran, rintangan, dan kedua jalur dari posisi awal."
+        "Dari tee, perlihatkan green, rintangan, dan area sasaran untuk masing-masing jalur."
       ],
       [
         "Tentukan Strategi Bermain",
-        "Minta setiap golfer menjelaskan keuntungan dan risiko jalur pilihannya."
+        "Minta satu pegolf menjelaskan peluang memotong tikungan fairway dan lawannya menjelaskan alasan memilih jalur aman meski jarak ke green lebih jauh."
       ],
       [
         "Dua Jalur Berbeda",
-        "Ikuti kedua pukulan dan tandai posisi akhir setiap bola."
+        "Ikuti kedua pukulan pertama. Tandai posisi akhir bola, lalu bandingkan jarak dan sudut pukulan menuju green."
       ],
       [
         "Bandingkan Hasil Permainan",
-        "Bandingkan skor dan tanyakan bagaimana keputusan awal memengaruhi pukulan berikutnya."
+        "Ikuti keduanya sampai bola masuk lubang. Tampilkan skor akhir dan tanyakan bagaimana pukulan pertama memengaruhi sisa permainan."
       ]
     ],
     "visual": [
       "Gambarkan kedua jalur dengan warna berbeda dan beri label pada masing-masing strategi.",
-      "Gunakan layar terbagi untuk membandingkan posisi bola setelah pukulan penting."
+      "Gunakan layar terbagi untuk membandingkan posisi bola setelah pukulan penting.",
+      "Perbarui jumlah pukulan tiap pemain setelah setiap pukulan. Tampilkan penalti secara terpisah dan masukkan ke total akhir. Tunjukkan pemenang atau hasil seri."
     ],
-    "safety": ["Pastikan titik awal, kedua jalur, dan cara membandingkan skor sebelum tantangan dimulai.","Jauhkan pemain dan kru kamera dari jalur pukulan aktif. Jangan meminta pemain mencoba jalur yang mereka anggap tidak aman.","Sajikan hasil sebagai satu contoh. Jangan menyatakan bahwa salah satu strategi selalu menang."]
+    "safety": [
+      "Pilih dua pegolf dengan kemampuan seimbang dan satu hole dengan dua jalur yang aman dimainkan. Utamakan par 4 dengan tikungan (dogleg). Sesuaikan grafis dengan bentuk hole sebenarnya.",
+      "Mulai dari tee yang sama. Setiap pegolf memainkan bolanya sendiri sampai masuk lubang. Hitung seluruh pukulan dan penalti. Total terendah menang. Jika sama, pertandingan berakhir seri.",
+      "Jauhkan pemain dan kru kamera dari jalur pukulan aktif. Jangan meminta pemain mencoba jalur yang mereka anggap tidak aman.",
+      "Sajikan hasil sebagai satu contoh. Jangan menyatakan bahwa salah satu strategi selalu menang."
+    ]
   },
     'Mystery Club Challenge': {
     "storyFocus": "Menguji kemampuan beradaptasi dengan stik misteri.",
