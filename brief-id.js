@@ -11,11 +11,11 @@ const BDG_BRIEF_ID = {
   'Every Golfer Starts Somewhere': ['Ikuti pemula dalam kunjungan pertamanya ke driving range: mengenal posisi dasar, menerima satu arahan sederhana, mencoba ayunan pertama, dan menikmati kemajuan kecil.', 'Membuat latihan pertama terasa nyaman melalui langkah sederhana dan bimbingan instruktur yang sabar.'],
   'Make Every Swing Count': ['Susun sesi latihan yang terarah: lakukan pemanasan, pilih target, ulangi pukulan dengan rutinitas yang nyaman, lalu catat satu hal untuk sesi berikutnya.', 'Bagikan tips praktis yang sudah diverifikasi instruktur untuk sesi latihan yang aman dan fokus.'],
   'Every Golf Group Has One': ['Sketsa ringan dan akrab tentang empat karakter di driving range: si Perfeksionis, si Pengincar Jarak, si Pelatih, dan si Santai. Ajak penonton memilih karakter yang paling mirip dengan mereka.', 'Buat hiburan yang terasa dekat dan mengajak penonton berkomentar tanpa merendahkan golfer.'],
-  'Friendly Rivalry, Real Bragging Rights': ['Candaan berubah jadi persaingan saat para sahabat mulai membandingkan skor. Siapa yang berhak membanggakan kemenangannya sampai putaran berikutnya?', 'Tampilkan keakraban dan serunya bersaing saat bermain golf bersama teman.'],
-  'Two Golfers vs. One Pro': ['Dua golfer bekerja sama menghadapi satu pegolf profesional. Ikuti pukulan penting dan perubahan skor hingga penentuan pemenang di hole terakhir.', 'Sajikan tantangan seru dengan hasil akhir yang jelas.'],
-  'Can You Guess the Distance?': ['Para pemain menebak jarak ke sasaran. Ajak penonton ikut menebak sebelum jarak sebenarnya dan tebakan terdekat diumumkan.', 'Ajak penonton menguji pengetahuan golf dengan ikut menebak jarak.'],
-  'Risk It or Play It Safe?': ['Satu golfer berani mengambil risiko, sementara lawannya memilih jalur aman. Ikuti pukulan keduanya dan bandingkan skor mereka di akhir hole.', 'Tunjukkan bagaimana strategi bermain memengaruhi hasil tantangan.'],
-  'Mystery Club Challenge': ['Tiga golfer bergantian memakai satu stik hasil undian. Dengan sasaran dan jumlah kesempatan yang sama, siapa yang paling cepat beradaptasi?', 'Uji kemampuan beradaptasi melalui tantangan yang menghibur.'],
+  "Friendly Rivalry, Real Bragging Rights": ["Tampilkan bagaimana permainan santai berubah jadi persaingan saat para sahabat mulai mencatat skor. Ikuti candaan, ketegangan saat melakukan putt penentu, dan hasil akhir yang bisa dibanggakan sampai putaran berikutnya.","Tampilkan keakraban, persaingan seru, dan reaksi spontan yang membuat satu putaran bersama teman begitu berkesan."],
+  "Two Golfers vs. One Pro": ["Dua golfer bermain sebagai tim dalam format scramble melawan satu pegolf profesional. Ikuti keputusan, pukulan terbaik, dan skor akhir untuk melihat apakah kerja sama tim mampu mengungguli keahlian individu.","Bangun ketegangan lewat adu strategi tim melawan keahlian pegolf profesional."],
+  "Can You Guess the Distance?": ["Ajak golfer dan penonton menaksir jarak ke sasaran sebelum mengungkap hasil pengukuran dengan rangefinder.","Ajak penonton ikut menebak sambil menguji kejelian golfer dalam memperkirakan jarak."],
+  "Risk It or Play It Safe?": ["Dua golfer memainkan hole yang sama dengan strategi berbeda. Satu memilih jalur agresif untuk mencari keunggulan, sementara yang lain memilih jalur yang lebih aman. Ikuti keputusan mereka dan bandingkan hasilnya.","Tunjukkan bagaimana pilihan strategi di lapangan memengaruhi hasil permainan pada satu hole."],
+  "Mystery Club Challenge": ["Tiga golfer mengundi satu stik untuk digunakan bergantian. Setiap pemain mendapat dua kesempatan untuk memukul bola sedekat mungkin ke sasaran yang sama. Pukulan terdekat menang.","Tampilkan kreativitas, kemampuan beradaptasi, dan hasil tak terduga lewat tantangan golf yang seru."],
   'Little Wonders of Bukit Darmo Golf': ['Tampilkan pepohonan, burung, tupai, air, dan momen kecil kehidupan alam di sekitar lapangan.', 'Perkenalkan keindahan alam di sekitar BDG.'],
   'More to Explore Around BDG': ['Tunjukkan lokasi BDG yang mudah dijangkau serta hubungan dengan destinasi dan fasilitas di sekitarnya.', 'Soroti lokasi dan pengalaman yang tersedia di sekitar BDG.'],
   'Discover the Full Course Experience': ['Jelajahi permukaan lapangan, karakter setiap hole, fasilitas, dan tantangan satu putaran penuh.', 'Perkenalkan beragam pengalaman di lapangan.'],
@@ -98,102 +98,181 @@ function hasBriefTranslation(brief, field) {
 }
 
 const BDG_BRIEF_DETAILS = {
-  'Friendly Rivalry, Real Bragging Rights': {
-    storyFocus: 'Persaingan seru dan candaan antarteman.',
-    concept: 'Persaingan Seru Antarteman di Lapangan Golf',
-    hook: 'Teman satu grup masih kompak sampai kartu skor keluar. Siapa yang langsung serius?',
-    key: 'Teman di lapangan, saingan di papan skor.',
-    ost: 'Teman di Lapangan. Saingan di Papan Skor.',
-    cta: 'Ajak teman-teman golfmu bermain di Bukit Darmo Golf.',
-    focus: [
-      ['Berkumpul di Lapangan', 'Rekam para sahabat saat tiba dan melakukan pemanasan.'],
-      ['Persaingan Pun Dimulai', 'Tampilkan awal pertandingan persahabatan mereka.'],
-      ['Candaan di Sela Permainan', 'Tangkap candaan dan reaksi spontan antarpemain.'],
-      ['Skor Akhir, Tawa Bersama', 'Ungkap hasil akhir dan tutup dengan tawa bersama.'],
+    'Friendly Rivalry, Real Bragging Rights': {
+    "storyFocus": "Persaingan seru dan candaan antarteman.",
+    "concept": "Saat Teman Jadi Lawan",
+    "hook": "Awalnya semua akrab. Begitu skor mulai dihitung, siapa yang paling serius?",
+    "key": "Sedikit persaingan membuat setiap putaran bersama teman makin berkesan.",
+    "ost": "Teman di Lapangan. Saingan di Kartu Skor.",
+    "cta": "Tandai teman yang selalu mengubah permainan santai jadi pertandingan.",
+    "focus": [
+      [
+        "Putaran Santai Bersama Teman",
+        "Rekam para sahabat saat tiba, pemanasan, dan bercanda sebelum pukulan pertama."
+      ],
+      [
+        "Tantangan Pun Dimulai",
+        "Tangkap momen ketika seorang pemain mengajak temannya beradu skor."
+      ],
+      [
+        "Setiap Pukulan Berarti",
+        "Padukan putt penting dengan ekspresi tegang dan godaan teman."
+      ],
+      [
+        "Tawa di Akhir Permainan",
+        "Tampilkan skor akhir, selebrasi, dan candaan soal tanding ulang."
+      ]
     ],
-    visual: [
-      'Jaga agar persaingan terasa akrab, seru, dan alami.',
-      'Seimbangkan adegan bermain golf dengan reaksi pemain dan momen kebersamaan.',
+    "visual": [
+      "Beralih dari pemanasan santai ke detail kartu skor saat persaingan memanas.",
+      "Pertahankan suara candaan dan beri waktu untuk melihat reaksi kelompok setelah pukulan penting."
     ],
-    safety: ['Koordinasikan peserta dan proses pengambilan gambar dengan Golf Operations.'],
+    "safety": [
+      "Koordinasikan peserta dan pengambilan gambar dengan Golf Operations."
+    ]
   },
-  'Two Golfers vs. One Pro': {
-    storyFocus: 'Kerja sama dua golfer menghadapi keahlian seorang profesional.',
-    concept: 'Bisakah Dua Golfer Mengalahkan Seorang Profesional?',
-    hook: 'Kalau bermain sebagai tim, bisakah dua golfer mengalahkan seorang profesional?',
-    key: 'Kerja sama tim diuji saat menghadapi keahlian seorang pegolf profesional.',
-    ost: 'Dua Golfer vs. Satu Profesional. Siapa yang Menang?',
-    cta: 'Siapa jagoanmu?',
-    focus: [
-      ['Kenali Para Pemain', 'Perkenalkan kedua pihak dan jelaskan aturan mainnya.'],
-      ['Tantangan Pun Dimulai', 'Tampilkan pukulan pembuka dari kedua pihak.'],
-      ['Kerja Sama vs. Keahlian', 'Sorot pukulan penting yang memperlihatkan kerja sama tim dan keahlian sang profesional.'],
-      ['Hole Penentu Kemenangan', 'Rekam momen penentu di hole terakhir.'],
-      ['Siapa yang Menang?', 'Umumkan pemenang dan tampilkan reaksi para pemain.'],
+    'Two Golfers vs. One Pro': {
+    "storyFocus": "Kerja sama dua golfer menghadapi keahlian seorang profesional.",
+    "concept": "Kerja Sama Tim vs. Keahlian Profesional",
+    "hook": "Dua golfer. Satu profesional. Bisakah kerja sama tim membawa kemenangan?",
+    "key": "Kadang, keunggulan terbesar datang dari rekan setim.",
+    "ost": "2 vs. 1 — Kerja Sama vs. Keahlian",
+    "cta": "Siapa yang kamu ajak satu tim untuk melawan pegolf profesional?",
+    "focus": [
+      [
+        "Kenali Para Pemain",
+        "Perkenalkan kedua rekan setim dan pegolf profesional yang mereka hadapi."
+      ],
+      [
+        "Kenali Aturan Main",
+        "Keduanya memukul lalu memilih posisi bola terbaik. Keduanya memukul lagi dari sana. Sang profesional memainkan bolanya sendiri. Skor terendah menang."
+      ],
+      [
+        "Saat Tim Beraksi",
+        "Rekam diskusi tim saat memilih bola, lalu tampilkan respons sang profesional."
+      ],
+      [
+        "Pukulan Penentu Hasil",
+        "Tampilkan skor sebelum pukulan penting dan ikuti bola hingga berhenti."
+      ],
+      [
+        "Skor Akhir Pertandingan",
+        "Bandingkan total skor dan rekam reaksi kedua pihak."
+      ]
     ],
-    visual: [
-      'Jelaskan aturan tantangan sejak awal.',
-      'Selang-selingkan adegan permainan, reaksi, dan perubahan skor.',
+    "visual": [
+      "Tandai bola pilihan tim dan tunjukkan posisi pukulan berikutnya.",
+      "Perbarui papan skor setelah setiap hole. Selang-selingkan diskusi tim dan reaksi sang profesional."
     ],
-    safety: ['Konfirmasikan peserta, aturan, dan keamanan permainan dengan Golf Operations.'],
+    "safety": [
+      "Konfirmasikan format scramble, jumlah hole, penghitungan skor, aturan seri, dan posisi kamera dengan Golf Operations sebelum syuting."
+    ]
   },
-  'Can You Guess the Distance?': {
-    storyFocus: 'Menguji ketepatan dalam memperkirakan jarak.',
-    concept: 'Seberapa Tepat Tebakan Jarakmu?',
-    hook: 'Seberapa jeli kamu menaksir jarak di lapangan golf?',
-    key: 'Ketepatan menaksir jarak bergantung pada kejelian mengamati lapangan dan pemahaman tentang golf.',
-    ost: 'Berapa Jaraknya dalam Yard?',
-    cta: 'Berapa tebakanmu? Tulis di kolom komentar!',
-    focus: [
-      ['Tantangan Pun Dimulai', 'Tunjukkan sasaran dan jelaskan aturan mainnya.'],
-      ['Saatnya Menebak Jarak', 'Rekam tebakan jarak dari setiap pemain.'],
-      ['Berapa Jarak Sebenarnya?', 'Tampilkan hasil pengukuran jarak dalam yard.'],
-      ['Siapa yang Paling Dekat?', 'Bandingkan tebakan dan rayakan hasilnya bersama.'],
+    'Can You Guess the Distance?': {
+    "storyFocus": "Menguji ketepatan dalam memperkirakan jarak.",
+    "concept": "Percaya pada Matamu",
+    "hook": "Tanpa alat ukur, cukup pakai mata. Berapa jaraknya?",
+    "key": "Menaksir jarak adalah bagian dari membaca kondisi lapangan.",
+    "ost": "Berapa Yard?",
+    "cta": "Selisih berapa yard dari tebakanmu? Tulis di komentar!",
+    "focus": [
+      [
+        "Temukan Titik Sasaran",
+        "Tunjukkan posisi pemain dan tandai sasaran dari sudut pandang mereka."
+      ],
+      [
+        "Saatnya Menebak Jarak",
+        "Rekam tebakan setiap pemain dalam yard."
+      ],
+      [
+        "Sekarang Giliran Kamu",
+        "Tahan gambar sasaran selama tiga detik agar penonton bisa menebak."
+      ],
+      [
+        "Ungkap Jarak Sebenarnya",
+        "Tampilkan hasil rangefinder dan sorot tebakan terdekat."
+      ]
     ],
-    visual: [
-      'Pastikan sasaran dan hasil pengukuran mudah dikenali.',
-      'Tampilkan reaksi singkat dan angka yang jelas di layar.',
+    "visual": [
+      "Pertahankan sudut pandang yang sama dan tampilkan hitung mundur tiga detik sebelum jawaban muncul.",
+      "Bandingkan setiap tebakan dengan hasil pengukuran dalam yard."
     ],
-    safety: ['Periksa hasil pengukuran jarak dan ikuti aturan di driving range atau lapangan.'],
+    "safety": [
+      "Gunakan titik awal dan sasaran yang sama untuk semua pemain. Periksa hasil ukur dan gunakan yard sepanjang video.",
+      "Rahasiakan hasil pengukuran sampai semua selesai menebak. Ikuti aturan lapangan."
+    ]
   },
-  'Risk It or Play It Safe?': {
-    storyFocus: 'Dua strategi berbeda dalam menghadapi satu hole.',
-    concept: 'Menimbang Risiko dan Peluang',
-    hook: 'Kamu pilih ambil risiko atau main aman?',
-    key: 'Setiap pukulan mengharuskan pemain menimbang risiko dan peluang.',
-    ost: 'Ambil Risiko atau Main Aman?',
-    cta: 'Kalau kamu, berani ambil risiko atau pilih main aman?',
-    focus: [
-      ['Dua Strategi, Satu Hole', 'Perkenalkan dua jalur yang bisa dipilih pemain.'],
-      ['Saatnya Menentukan Pilihan', 'Tampilkan jalur yang dipilih masing-masing pemain.'],
-      ['Hasil dari Setiap Pukulan', 'Ikuti pukulan kedua pemain dan tunjukkan posisi akhir bolanya.'],
-      ['Membandingkan Hasil Akhir', 'Bandingkan skor dan tampilkan reaksi kedua pemain.'],
+    'Risk It or Play It Safe?': {
+    "storyFocus": "Dua strategi berbeda dalam menghadapi satu hole.",
+    "concept": "Dua Strategi, Satu Hole",
+    "hook": "Hole yang sama, dua strategi berbeda. Siapa yang mencatat skor lebih baik?",
+    "key": "Pilihan pukulan terbaik bergantung pada kemampuanmu, posisi bola, dan tantangan di depan.",
+    "ost": "Agresif vs. Main Aman",
+    "cta": "Strategi mana yang kamu pilih untuk hole ini?",
+    "focus": [
+      [
+        "Baca Kondisi Hole",
+        "Tampilkan sasaran, rintangan, dan kedua jalur dari posisi awal."
+      ],
+      [
+        "Tentukan Strategi Bermain",
+        "Minta setiap golfer menjelaskan keuntungan dan risiko jalur pilihannya."
+      ],
+      [
+        "Dua Jalur Berbeda",
+        "Ikuti kedua pukulan dan tandai posisi akhir setiap bola."
+      ],
+      [
+        "Bandingkan Hasil Permainan",
+        "Bandingkan skor dan tanyakan bagaimana keputusan awal memengaruhi pukulan berikutnya."
+      ]
     ],
-    visual: [
-      'Jelaskan setiap strategi sebelum pemain memukul bola.',
-      'Sunting bergantian antara keputusan pemain, pukulan, dan hasilnya.',
+    "visual": [
+      "Gambarkan kedua jalur dengan warna berbeda dan beri label pada masing-masing strategi.",
+      "Gunakan layar terbagi untuk membandingkan posisi bola setelah pukulan penting."
     ],
-    safety: ['Konfirmasikan pengaturan tantangan dan keamanan permainan dengan Golf Operations.'],
+    "safety": [
+      "Konfirmasikan hole, jalur permainan, dan posisi kamera dengan Golf Operations.",
+      "Sajikan hasil sebagai satu contoh. Hindari menyimpulkan bahwa satu strategi selalu unggul."
+    ]
   },
-  'Mystery Club Challenge': {
-    storyFocus: 'Menguji kemampuan beradaptasi dengan stik misteri.',
-    concept: 'Saat Stik Ditentukan Undian',
-    hook: 'Bagaimana kalau kamu harus bermain dengan stik yang dipilihkan untukmu?',
-    key: 'Tantangannya ada pada kemampuan beradaptasi dengan stik yang didapat.',
-    ost: 'Satu Stik. Tanpa Pilihan.',
-    cta: 'Kalau boleh memilih, stik apa yang kamu pilih?',
-    focus: [
-      ['Mengungkap Stik Misteri', 'Tampilkan stik yang terpilih lewat undian.'],
-      ['Satu Stik untuk Semua', 'Jelaskan aturan dan tunjukkan stik yang akan dipakai bergantian.'],
-      ['Giliran Pukulan Pertama', 'Rekam percobaan pertama setiap golfer.'],
-      ['Satu Kesempatan Lagi', 'Tampilkan percobaan kedua para pemain.'],
-      ['Siapa yang Paling Adaptif?', 'Umumkan pemenang tantangan.'],
+    'Mystery Club Challenge': {
+    "storyFocus": "Menguji kemampuan beradaptasi dengan stik misteri.",
+    "concept": "Satu Stik. Tiga Golfer. Dua Kesempatan.",
+    "hook": "Tiga golfer. Satu stik misteri. Siapa yang paling dekat dengan sasaran?",
+    "key": "Tantangan tak terduga memancing kreativitas di lapangan.",
+    "ost": "Satu Stik. Dua Kesempatan. Terdekat Menang.",
+    "cta": "Stik apa yang harus kami masukkan ke tantangan berikutnya?",
+    "focus": [
+      [
+        "Undi Stik Misteri",
+        "Tampilkan hasil undian stik dan reaksi spontan para pemain."
+      ],
+      [
+        "Tentukan Titik Sasaran",
+        "Tunjukkan sasaran yang sama dan jelaskan bahwa hanya pukulan terbaik dari dua percobaan yang dihitung."
+      ],
+      [
+        "Percobaan Pertama Setiap Pemain",
+        "Tampilkan pukulan pertama setiap golfer dan jarak bola dari sasaran."
+      ],
+      [
+        "Satu Kesempatan Terakhir",
+        "Tampilkan penyesuaian setiap pemain pada percobaan kedua."
+      ],
+      [
+        "Pukulan Terdekat Menang",
+        "Bandingkan jarak terbaik setiap pemain dan umumkan pemenangnya."
+      ]
     ],
-    visual: [
-      'Bangun rasa penasaran sebelum mengungkap stik pilihan.',
-      'Tampilkan aturan dan sasaran dengan jelas di layar.',
+    "visual": [
+      "Bangun rasa penasaran sebelum undian, lalu sorot reaksi pemain.",
+      "Pastikan sasaran terlihat dan tampilkan kedua hasil berdampingan. Sorot hasil terbaik setiap pemain."
     ],
-    safety: ['Minta Golf Operations menyetujui stik, sasaran, dan aturan tantangan.'],
+    "safety": [
+      "Konfirmasikan pilihan stik dan sasaran dengan Golf Operations sebelum syuting.",
+      "Gunakan metode pengukuran yang sama untuk setiap percobaan dan sepakati aturan penentu pemenang jika hasilnya seri sebelum bermain."
+    ]
   },
   'A Fresh Look for Your Next Practice': {
     concept: 'Wajah Baru untuk Berlatih',
