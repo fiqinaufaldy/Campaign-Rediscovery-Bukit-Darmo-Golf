@@ -1704,7 +1704,7 @@ function openThemeModal(editId = null) {
     $('#themeQuote').value = t.quote || '';
     $('#themeFlowIntro').value = t.flowIntro || '';
     ['overview', 'recommendations', 'conclusion'].forEach(key => setThemeList(key, t[key]));
-    const idCopy = t.translations?.id || {};
+    const idCopy = themeIndonesianCopy(t);
     Object.entries(THEME_ID_TEXT_FIELDS).forEach(([field, inputId]) => {
       $(`#${inputId}`).value = idCopy[field] ?? '';
     });
@@ -2209,16 +2209,18 @@ function initGlobal() {
     if (!name) return;
     const existing = state.editingThemeId ? themes.find(t => t.id === state.editingThemeId) : null;
     const idCopy = { ...(existing?.translations?.id || {}) };
+    // An explicit blank keeps the English fallback after saving a bundled theme.
+    const keepBlank = existing?.id === 'more' || existing?.id === 'green';
     Object.entries(THEME_ID_TEXT_FIELDS).forEach(([field, inputId]) => {
       const input = $(`#${inputId}`);
       const value = input.value.trim();
-      if (value) idCopy[field] = value;
+      if (value || keepBlank) idCopy[field] = value;
       else delete idCopy[field];
     });
     ['overview', 'recommendations', 'conclusion'].forEach(field => {
       const key = `id${field[0].toUpperCase()}${field.slice(1)}`;
       const values = readThemeList(key);
-      if (values.length) idCopy[field] = values;
+      if (values.length || keepBlank) idCopy[field] = values;
       else delete idCopy[field];
     });
     const translations = { ...(existing?.translations || {}) };

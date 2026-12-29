@@ -63,22 +63,50 @@ const BDG_CAMPAIGN_ID = {
     conclusion: ['Dari persaingan antarteman hingga tantangan tak terduga, Golf Experience merayakan momen yang membuat para golfer semakin akrab. Di Bukit Darmo Golf, setiap putaran menjadi kesempatan untuk berkompetisi, tertawa, dan menciptakan kenangan bersama teman.'],
   },
   more: {
-    overview:['The Things That Make Us Different menjelajahi alam, lokasi, lapangan, momen gaya hidup, dan acara yang membentuk karakter Bukit Darmo Golf.'],
+    period: 'MAR – MEI', periodFull: 'Maret – Mei 2027',
+    desc: 'Dari kehidupan alam hingga acara golf, kenali lima sisi khas Bukit Darmo Golf.',
+    tagline: 'Temukan keunikan Bukit Darmo Golf.',
+    flowIntro: 'Lima video mengajak penonton mengenal alam, kawasan sekitar, karakter lapangan, lokasi foto, dan acara golf di BDG.',
+    overview:['Apa yang membuat Bukit Darmo Golf berbeda? Ikuti perjalanan dari pepohonan di tepi fairway ke kawasan Surabaya Barat, lalu kembali ke lapangan untuk melihat tantangan tiap hole, sudut foto, dan keseruan acara golf.'],
     recommendations:['Verifikasi detail lokasi, lapangan, dan acara dengan tim terkait.','Rekam satwa tanpa mengganggunya.','Koordinasikan akses tamu dan izin perekaman.'],
     conclusion:['Temukan hal yang membuat Bukit Darmo Golf berbeda.'],
     quote:'18 hole. Banyak cara menikmati BDG.'
   },
   green: {
-    overview:['The Finale menutup Rediscover Bukit Darmo Golf 2027 dengan merangkum pengalaman, cerita, dan nilai yang membentuk BDG.','Lima video bergerak dari perjalanan seorang golfer menuju daya tarik golf, hubungan antarmanusia, alasan untuk kembali, dan film penutup merek.'],
+    period: 'MEI – JUN', periodFull: 'Mei – Juni 2027',
+    desc: 'Setiap kunjungan menyimpan cerita dan alasan untuk kembali.',
+    tagline: 'Setiap pengalaman punya cerita. Setiap pemain punya alasan untuk kembali.',
+    flowIntro: 'Lima video penutup berawal dari satu hari bersama pegolf, lalu mengungkap daya tarik permainan, persahabatan, dan alasan pemain kembali sebelum seluruh cerita bertemu di film terakhir.',
+    overview:['The Finale menutup Rediscover Bukit Darmo Golf 2027 dengan merangkum pengalaman, cerita, dan nilai yang membentuk BDG.','Lima video bergerak dari perjalanan seorang golfer menuju daya tarik golf, hubungan antarmanusia, alasan untuk kembali, dan film penutup kampanye.'],
     recommendations:['Jaga kesinambungan perjalanan golfer dari registrasi hingga makan setelah bermain.','Gunakan presenter dan grafis pixel art yang konsisten untuk Always Another Reason to Play.','Utamakan momen alami dan testimoni golfer.','Kumpulkan cuplikan dari semua tema untuk film penutup.','Verifikasi fasilitas, dapatkan izin peserta, dan koordinasikan dengan Golf Operations.'],
     conclusion:['The Finale merangkum pengalaman, emosi, dan cerita yang membuat Bukit Darmo Golf layak ditemukan kembali.','18 hole, tak terhitung cerita. Setiap pengalaman punya kisah.'],
-    quote:'18 hole, tak terhitung cerita.'
+    quote:'18 hole, tak terhitung cerita. Setiap pengalaman memberi kita alasan untuk kembali.'
   }
 };
 
+// Older Sheets rows may contain only part of the bundled Indonesian copy.
+function themeIndonesianCopy(theme) {
+  const saved = theme.translations?.id || {};
+  if (theme.id !== 'more' && theme.id !== 'green') return saved;
+  const seed = SEED_THEMES.find(item => item.id === theme.id);
+  const copy = { ...saved };
+  for (const [field, value] of Object.entries(BDG_CAMPAIGN_ID[theme.id])) {
+    if (field in copy) continue;
+    const source = theme[field];
+    const legacyFinale = theme.id === 'green' && field === 'recommendations'
+      && JSON.stringify(source) === JSON.stringify(seed[field]).replace('Always Another Reason to Play', 'Why We Keep Coming Back');
+    if (legacyFinale || JSON.stringify(source) === JSON.stringify(seed[field])) copy[field] = value;
+  }
+  if (theme.id === 'more' && saved.overview?.length === 1 &&
+      saved.overview[0] === 'The Things That Make Us Different menjelajahi alam, lokasi, lapangan, momen gaya hidup, dan acara yang membentuk karakter Bukit Darmo Golf.') {
+    copy.overview = BDG_CAMPAIGN_ID.more.overview;
+  }
+  return copy;
+}
+
 function campaignCopy(theme, field, language) {
   if (language !== 'id') return theme[field];
-  const custom = theme.translations?.id?.[field];
+  const custom = themeIndonesianCopy(theme)[field];
   if (Array.isArray(custom)) return custom.some(item => String(item ?? '').trim()) ? custom : theme[field];
   if (typeof custom === 'string') return custom.trim() ? custom : theme[field];
   return custom ?? theme[field];
@@ -98,6 +126,232 @@ function hasBriefTranslation(brief, field) {
 }
 
 const BDG_BRIEF_DETAILS = {
+  "Little Wonders of Bukit Darmo Golf": {
+    storyFocus: "Alam di sela permainan",
+    concept: "Mengenal satwa dan pepohonan di lapangan",
+    hook: "Siapa lagi yang betah di Bukit Darmo Golf selain para pegolf?",
+    key: "Di sela permainan, ada kehidupan kecil yang sering luput dari perhatian.",
+    ost: "Keajaiban Kecil di Bukit Darmo Golf",
+    cta: "Saat bermain nanti, coba perhatikan kehidupan di sekitar fairway.",
+    focus: [
+      ["Hijau di Sekitar Kita","Buka dengan hamparan rumput dan tajuk pohon di tepi fairway."],
+      ["Tupai di Pepohonan","Rekam dari jauh saat tupai berpindah dahan."],
+      ["Burung di Lapangan","Ikuti gerak burung yang hinggap atau terbang di atas lapangan."],
+      ["Kehidupan di Air","Jika terlihat, rekam ikan atau satwa air dari tepi kolam."],
+      ["Detail yang Terlewat","Tutup dengan gerak daun atau riak air di antara dua pukulan."],
+    ],
+    visual: [
+      "Amati dengan sabar. Gunakan lensa panjang untuk merekam detail dari jauh.",
+    ],
+    safety: [
+      "Jangan mengusik atau memberi makan satwa. Pastikan nama spesies sebelum mencantumkannya.",
+    ],
+  },
+  "More to Explore Around BDG": {
+    storyFocus: "Dari lapangan ke destinasi sekitar",
+    concept: "Bermain golf di tengah Surabaya Barat",
+    hook: "Setelah main golf, mau lanjut ke mana?",
+    key: "Lokasi BDG memudahkan pemain menyusun agenda sebelum dan sesudah bermain.",
+    ost: "Satu Kawasan, Banyak Pilihan",
+    cta: "Jelajahi kawasan sekitar Bukit Darmo Golf setelah bermain.",
+    focus: [
+      ["Menuju Bukit Darmo Golf","Tunjukkan akses masuk dari jalan utama dengan penanda yang mudah dikenali."],
+      ["Singgah Setelah Bermain","Perlihatkan perjalanan dari klub menuju pusat perbelanjaan terdekat."],
+      ["Pilihan di Sekitar","Tampilkan tempat yang bisa dikunjungi bersama teman setelah bermain."],
+      ["Tenang di Tengah Kota","Akhiri dengan pemandangan fairway berlatar gedung kota."],
+    ],
+    visual: [
+      "Hubungkan suasana kota dan lapangan dengan perpindahan gambar yang memperjelas lokasi.",
+    ],
+    safety: [
+      "Periksa nama tempat, rute, dan klaim waktu tempuh sebelum tayang.",
+    ],
+  },
+  "Discover the Full Course Experience": {
+    storyFocus: "Karakter hole dan pilihan pukulan",
+    concept: "Menjelajahi lapangan dan fasilitas pendukung",
+    hook: "Apa yang membuat dua hole di lapangan yang sama terasa berbeda?",
+    key: "Setiap hole memberi pemain pilihan pukulan yang berbeda.",
+    ost: "18 Hole, Beragam Cara Bermain",
+    cta: "Temukan tantangan di setiap hole Bukit Darmo Golf.",
+    focus: [
+      ["Dari Fairway ke Green","Perlihatkan perbedaan tekstur rumput di fairway dan green."],
+      ["Karakter Setiap Hole","Bandingkan bentuk dan rintangan di dua hole yang berbeda."],
+      ["Fasilitas Pendukung Permainan","Rekam fasilitas yang dipakai pegolf selama satu putaran."],
+      ["Memilih Jalur Pukulan","Ikuti pemain saat menentukan sasaran dan melakukan pukulan."],
+      ["Menuntaskan Satu Putaran","Tutup dengan putt terakhir dan reaksi pemain."],
+    ],
+    visual: [
+      "Padukan gambar lebar lapangan dengan detail permukaan, fasilitas, dan keputusan pemain.",
+    ],
+    safety: [
+      "Pastikan fasilitas yang ditampilkan tersedia dan koordinasikan pengambilan gambar dengan Golf Operations.",
+    ],
+  },
+  "Picture-Perfect Moments": {
+    storyFocus: "Sudut foto dan momen spontan",
+    concept: "Menemukan sudut foto menarik di Bukit Darmo Golf",
+    hook: "Dari mana kamu akan memotret fairway ini?",
+    key: "Sudut yang tepat bisa mengabadikan suasana bermain bersama teman.",
+    ost: "Momen yang Layak Diabadikan",
+    cta: "Bagikan foto favoritmu dari Bukit Darmo Golf.",
+    focus: [
+      ["Bentang Hijau Fairway","Ambil gambar lebar yang memperlihatkan garis fairway dan latar belakangnya."],
+      ["Sudut Khas Lapangan","Tunjukkan penanda lokasi yang membuat foto langsung dikenali."],
+      ["Gaya di Lapangan","Rekam detail pakaian dan gerak alami pemain."],
+      ["Mencari Sudut Terbaik","Perlihatkan posisi kamera, lalu tampilkan hasil fotonya."],
+      ["Momen Bersama Teman","Tutup dengan tawa spontan di sela permainan."],
+    ],
+    visual: [
+      "Selang-selingkan komposisi yang tertata dan momen spontan. Perlihatkan hasil foto dari tiap sudut.",
+    ],
+    safety: [
+      "Pastikan lokasi boleh digunakan dan minta izin tamu yang wajahnya terlihat.",
+    ],
+  },
+  "Your Golf Event Starts Here": {
+    storyFocus: "Dari golf bersama hingga turnamen",
+    concept: "Menggelar acara golf di Bukit Darmo Golf",
+    hook: "Mau mengajak teman main bareng atau mengadakan turnamen kantor?",
+    key: "Setiap kelompok punya cara sendiri untuk menikmati hari di lapangan.",
+    ost: "Golf Bersama, Turnamen, dan Acara Perusahaan",
+    cta: "Rencanakan acara golfmu bersama tim Bukit Darmo Golf.",
+    focus: [
+      ["Berkumpul di Klub","Ikuti kedatangan dan registrasi satu kelompok pemain."],
+      ["Turnamen Pun Dimulai","Rekam pukulan pembuka dan dukungan peserta lain."],
+      ["Ciri Khas Acara","Sorot detail kegiatan yang disiapkan khusus untuk kelompok tersebut."],
+      ["Setelah Pukulan Terakhir","Tampilkan obrolan dan perayaan bersama setelah bermain."],
+      ["Rencanakan Acara Berikutnya","Tutup dengan gambar lokasi dan ajakan menghubungi tim klub."],
+    ],
+    visual: [
+      "Ikuti satu kelompok dari kedatangan hingga acara selesai agar alurnya mudah diikuti.",
+    ],
+    safety: [
+      "Konfirmasikan pilihan acara, ketersediaan tempat, dan rincian layanan kepada klub sebelum tayang.",
+    ],
+  },
+  "A Day at Bukit Darmo Golf": {
+    storyFocus: "Sehari bersama seorang pegolf",
+    concept: "Dari registrasi hingga makan bersama",
+    hook: "Apa pengalaman bermain golf dimulai dan berakhir di lapangan saja?",
+    key: "Ada banyak momen yang dinantikan pemain sebelum pukulan pertama dan setelah hole terakhir.",
+    ost: "Sehari di Bukit Darmo Golf",
+    cta: "Nikmati satu hari penuh di Bukit Darmo Golf.",
+    focus: [
+      ["Tiba di Klub","Ikuti seorang pegolf saat datang, menyapa staf, dan melakukan registrasi."],
+      ["Bersiap Sebelum Bermain","Rekam persiapan peralatan, penggunaan loker jika tersedia, dan pemanasan."],
+      ["Saatnya Turun ke Lapangan","Ikuti persiapan kereta golf, pukulan pertama, permainan di fairway, dan putt bersama rekan bermain."],
+      ["Selepas Hole Terakhir","Hubungkan momen terakhir di green dengan perjalanan kembali ke clubhouse."],
+      ["Bersantai Sambil Bersantap","Tutup dengan suasana restoran, hidangan, dan obrolan setelah bermain."],
+    ],
+    visual: [
+      "Ikuti orang yang sama sepanjang hari agar perjalanan terasa utuh.",
+      "Sambungkan gerak pemain antaradegan. Gunakan gerak lambat seperlunya pada ayunan dan detail hidangan.",
+      "Padukan gambar lebar dan detail dengan suara asli clubhouse, lapangan, dan restoran.",
+    ],
+    safety: [
+      "Konfirmasikan akses ke resepsionis, loker, area pemanasan, lapangan, kereta golf, dan restoran.",
+      "Atur adegan registrasi dan makan bersama staf. Pastikan layanan yang ditampilkan tersedia.",
+      "Jaga kesinambungan adegan, minta izin peserta, dan ikuti arahan Golf Operations.",
+    ],
+  },
+  "Always Another Reason to Play": {
+    storyFocus: "Alasan untuk terus bermain",
+    concept: "Mengapa golf selalu membuat kita ingin kembali",
+    hook: "Kalau selalu ada yang perlu dipelajari, kenapa kita justru ingin main lagi?",
+    key: "Selalu ada pukulan baru untuk dicoba dan kemajuan kecil untuk dirayakan.",
+    ost: "Selalu Ada Alasan untuk Bermain Lagi",
+    cta: "Apa yang membuatmu ingin main lagi?",
+    focus: [
+      ["Pukulan yang Memuaskan","Ikuti persiapan, ayunan, hasil pukulan, dan reaksi pemain. Tambahkan grafis pencapaian."],
+      ["Tantangan Baru Menanti","Perlihatkan posisi bola yang sulit atau putt yang meleset. Munculkan grafis level baru."],
+      ["Kemajuan Kecil Terasa","Bandingkan dua percobaan saat latihan dan tunjukkan kemajuan lewat indikator sederhana."],
+      ["Lebih dari Skor","Biarkan grafis menghilang saat pemain menikmati pemandangan dan kebersamaan."],
+    ],
+    visual: [
+      "Padukan sapaan pembawa acara ke kamera dengan permainan nyata dan grafis piksel yang konsisten.",
+      "Gunakan efek suara singkat dan grafis pencapaian hanya pada momen penting.",
+      "Kurangi grafis menjelang akhir agar suara lapangan dan interaksi pemain lebih terasa.",
+    ],
+    safety: [
+      "Rekam pembawa acara dengan gaya percakapan dan pisahkan rekaman suara bila perlu.",
+      "Siapkan grafis piksel sebelum produksi dan pastikan pemain tetap menjadi fokus.",
+      "Rekam keberhasilan, kegagalan, latihan, dan reaksi dengan izin peserta sesuai arahan Golf Operations.",
+    ],
+  },
+  "It's Never Just a Game": {
+    storyFocus: "Arti golf bagi pemain",
+    concept: "Cerita pribadi di balik permainan golf",
+    hook: "Apa yang kamu ingat dari satu putaran setelah lupa skornya?",
+    key: "Golf memberi kita waktu bersama teman dan kesempatan untuk belajar tentang diri sendiri.",
+    ost: "Lebih dari Sekadar Permainan",
+    cta: "Temukan arti golf bagimu di Bukit Darmo Golf.",
+    focus: [
+      ["Bertemu di Lapangan","Tangkap sapaan, obrolan, dan tawa antarpemain saat mereka tiba."],
+      ["Saat Permainan Menguji","Ikuti respons pemain setelah pukulan meleset atau saat menghadapi pilihan sulit."],
+      ["Belajar dari Pukulan","Perlihatkan pemain mencoba lagi hingga menemukan kemajuan kecil."],
+      ["Kenangan di Luar Skor","Tutup dengan percakapan santai dan pemandangan yang mereka nikmati bersama."],
+    ],
+    visual: [
+      "Gunakan gaya dokumenter yang akrab dengan ekspresi spontan.",
+      "Bangun cerita dari pertemuan, tantangan, dan perkembangan pribadi menuju akhir yang hangat.",
+      "Padukan detail ekspresi dan gambar lebar dengan suara lapangan serta musik lembut.",
+    ],
+    safety: [
+      "Pilih pemain dengan latar berbeda yang nyaman berinteraksi.",
+      "Koordinasikan akses lapangan, area putting, dan area latihan. Hindari mengarahkan reaksi berlebihan.",
+      "Minta persetujuan semua peserta dan ikuti arahan Golf Operations.",
+    ],
+  },
+  "What Brings You Back?": {
+    storyFocus: "Alasan pegolf kembali ke BDG",
+    concept: "Cerita langsung dari pegolf yang rutin datang",
+    hook: "Apa yang membuatmu kembali ke Bukit Darmo Golf?",
+    key: "Setiap pegolf punya alasan sendiri untuk kembali.",
+    ost: "Apa yang Membuatmu Kembali?",
+    cta: "Ceritakan alasanmu kembali ke Bukit Darmo Golf.",
+    focus: [
+      ["Kenali Para Pegolf","Perkenalkan empat atau lima pemain saat mereka tiba dan bersiap."],
+      ["Alasan Mereka Kembali","Minta tiap pemain menyebut satu atau dua alasan khusus, dari kondisi lapangan hingga pertemanan."],
+      ["Cerita dalam Gambar","Pasangkan setiap jawaban dengan lokasi, fasilitas, atau interaksi yang disebut."],
+      ["Beragam Alasan untuk Kembali","Rangkai jawaban yang berbeda dan tutup dengan para pegolf menikmati permainan."],
+    ],
+    visual: [
+      "Pilih latar wawancara yang menarik dan ambil gambar dari dada ke atas.",
+      "Pertahankan jawaban singkat dan spesifik. Sertakan nama pembicara serta gambar pendukung.",
+      "Jaga suara narasumber tetap jelas di atas musik.",
+    ],
+    safety: [
+      "Siapkan empat atau lima pemain rutin dari latar berbeda. Gunakan pertanyaan terbuka tanpa jawaban tertulis.",
+      "Verifikasi pernyataan tentang kondisi lapangan, fasilitas, dan layanan.",
+      "Minta izin narasumber serta atur waktu dan lokasi bersama Golf Operations.",
+    ],
+  },
+  "This Is Bukit Darmo Golf": {
+    storyFocus: "Kisah penutup seluruh kampanye",
+    concept: "Merayakan wajah Bukit Darmo Golf",
+    hook: "Setiap lapangan golf punya cerita. Inilah cerita kami.",
+    key: "Di Bukit Darmo Golf, cerita para pemain dan orang-orang yang merawat lapangan bertemu.",
+    ost: "Inilah Bukit Darmo Golf",
+    cta: "Temukan kembali Bukit Darmo Golf.",
+    focus: [
+      ["Wajah Bukit Darmo Golf","Buka dengan bentang lapangan dan detail alam yang khas."],
+      ["Orang di Baliknya","Tampilkan tim yang merawat lapangan dan menyambut pemain."],
+      ["Permainan di Lapangan","Rangkai pukulan, tantangan, dan reaksi pemain dari berbagai tema."],
+      ["Cerita di Luar Skor","Perlihatkan persahabatan dan momen bersama setelah permainan."],
+      ["Inilah Bukit Darmo Golf","Satukan momen pilihan sebelum menampilkan logo dan slogan penutup."],
+    ],
+    visual: [
+      "Susun cuplikan dari seluruh tema menjadi satu cerita.",
+      "Hubungkan tempat, staf, permainan, dan persahabatan lewat gerakan yang berkesinambungan.",
+      "Beri ruang untuk suara lapangan dan tahan gambar penutup agar slogan terbaca.",
+    ],
+    safety: [
+      "Kumpulkan cuplikan dari semua tema dan pastikan izin penggunaannya. Tambahkan gambar udara atau lapangan bila perlu.",
+      "Hindari pengulangan gambar dan pastikan logo serta slogan terbaca.",
+      "Verifikasi detail dengan tim terkait, minta izin peserta, dan patuhi arahan keselamatan Golf Operations.",
+    ],
+  },
     'Friendly Rivalry, Real Bragging Rights': {
     "storyFocus": "Persaingan seru dan candaan antarteman.",
     "concept": "Saat Teman Jadi Lawan",
