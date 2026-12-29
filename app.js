@@ -902,8 +902,11 @@ function viewHome() {
   const spotlight = themes.slice(0, 5).sort((a, b) => monthOf(a) - monthOf(b));
   return `
     <section class="hero-home">
-      <div>
-        <div class="hero-welcome">WELCOME TO REDISCOVER</div>
+      <div class="home-mobile-intro">
+        <div class="home-head-topline">
+          <div class="hero-welcome">WELCOME TO REDISCOVER</div>
+          <button class="home-mobile-account" id="homeMobileAccountBtn" type="button" aria-label="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}" title="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}">${icon('logout')}</button>
+        </div>
         <h1 class="hero-title">Bukit Darmo Golf</h1>
         <p class="hero-sub">6-Month Campaign Plan · Jan – Jun 2027</p>
       </div>
@@ -966,9 +969,12 @@ function viewHome() {
 
 function viewCampaigns() {
   return `
-    <section class="page-head">
-      <div>
-        <div class="eyebrow page-heading-label">CAMPAIGN BRIEF</div>
+    <section class="page-head campaign-head">
+      <div class="campaign-heading-copy">
+        <div class="campaign-head-topline">
+          <div class="eyebrow page-heading-label">CAMPAIGN BRIEF</div>
+          <button class="campaign-mobile-account" id="campaignMobileAccountBtn" type="button" aria-label="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}" title="${document.body.dataset.access === 'guest' ? 'Sign In' : 'Logout'}">${icon('logout')}</button>
+        </div>
         <h1 class="hero-title page-heading-title">Campaign Themes</h1>
         <p class="hero-sub">Explore monthly themes, content briefs, and creative direction.</p>
       </div>
@@ -2123,6 +2129,14 @@ function wireView() {
   $('#addThemeBtn')?.addEventListener('click', () => openThemeModal(null));
   $('#addThemeTile')?.addEventListener('click', () => openThemeModal(null));
   $('#creativeMobileAccountBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access === 'guest') location.reload();
+    else logout();
+  });
+  $('#homeMobileAccountBtn')?.addEventListener('click', () => {
+    if (document.body.dataset.access === 'guest') location.reload();
+    else logout();
+  });
+  $('#campaignMobileAccountBtn')?.addEventListener('click', () => {
     if (document.body.dataset.access === 'guest') location.reload();
     else logout();
   });

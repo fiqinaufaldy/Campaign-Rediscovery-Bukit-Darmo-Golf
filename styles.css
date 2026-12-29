@@ -3244,7 +3244,7 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 .creative-save-dot { width: 7px; height: 7px; border-radius: 50%; background: #6cda9c; box-shadow: 0 0 9px #6cda9c; }
-.creative-mobile-account { display: none; }
+.home-mobile-account, .campaign-mobile-account, .creative-mobile-account { display: none; }
 .creative-stats { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 23px 0 28px; }
 .creative-stat {
   position: relative; min-height: 140px; padding: 20px 19px; overflow: hidden;
@@ -3288,8 +3288,23 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
   .creative-head-tools { display:block; }
   .creative-save-pill { padding:5px 9px; font-size:9px; }
   .creative-save-dot { width:6px; height:6px; }
-  .creative-mobile-account { display:grid; place-items:center; position:absolute; top:5px; right:0; width:34px; height:34px; padding:0; border:1px solid rgba(234,213,157,.35); border-radius:50%; background:rgba(23,70,56,.86); color:#ead59d; cursor:pointer; }
-  .creative-mobile-account svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .home-head-topline, .campaign-head-topline { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .home-mobile-account, .campaign-mobile-account, .creative-mobile-account {
+    display:grid; place-items:center; flex:0 0 35px; width:35px; height:35px; padding:0;
+    border:1px solid rgba(234,213,157,.4); border-radius:50%;
+    background:rgba(15,65,51,.85); color:#ead59d; cursor:pointer;
+    box-shadow:inset 0 1px rgba(255,255,255,.13);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .home-mobile-account svg, .campaign-mobile-account svg, .creative-mobile-account svg {
+    width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .creative-mobile-account { position:absolute; top:5px; right:0; }
+  .campaign-head { position:relative; align-items:flex-start; margin-bottom:12px; }
+  .campaign-heading-copy { flex:1 1 auto; min-width:0; }
+  .campaign-head .campaign-head-topline .page-heading-label { margin-bottom:0; }
+  .campaign-head > .btn { margin-top:5px; }
   .creative-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:17px 0 20px; }
   .creative-stat { min-height:112px; padding:13px 11px; }
   .creative-stat .val { font-size:27px; }
