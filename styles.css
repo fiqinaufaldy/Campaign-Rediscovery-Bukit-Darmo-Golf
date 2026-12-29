@@ -3015,8 +3015,13 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
     box-shadow: inset 0 1px rgba(255,255,255,.12);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
-  .theme-detailbar .mobile-account { cursor: pointer; }
-  .theme-detailbar .mobile-account svg { width: 17px; height: 17px; }
+  .theme-detailbar .mobile-account {
+    cursor: pointer; border-color: rgba(234,213,157,.4); background: rgba(15,65,51,.85);
+  }
+  .theme-detailbar .mobile-account svg {
+    width: 17px; height: 17px; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
   .theme-detailbar .theme-back-desktop { display: none; }
   .theme-detailbar .theme-back-mobile {
     display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -3120,6 +3125,7 @@ body[data-access="guest"] .schedule-handle { display: none !important; }
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .plan-mobile-actions .plan-mobile-add { background: #ead59d; color: #0a3025; box-shadow: 0 3px 14px rgba(234,213,157,.25); }
+  .plan-mobile-actions .plan-mobile-add { display: none; }
   .plan-mobile-actions svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   body[data-access="guest"] .plan-mobile-actions .plan-mobile-add { display: none; }
   .plan-mobile-actions button:focus-visible { outline: 2px solid #ead59d; outline-offset: 2px; }
