@@ -2866,3 +2866,23 @@ body[data-access="team"] .schedule-handle {
 
 .page-head .page-heading-title { font-size: clamp(32px, 3.5vw, 52px); line-height: 1.1; }
 .page-head .page-heading-label { color: #ead59d; margin-bottom: 8px; }
+
+@media (max-width: 720px) {
+ .layout > .sidebar { width:min(390px,calc(100% - 24px)); bottom:calc(10px + env(safe-area-inset-bottom,0px)); gap:8px; }
+ .layout .sidebar .nav-list { min-height:68px; padding:6px; gap:5px; background:linear-gradient(155deg,rgba(22,70,58,.97),rgba(5,34,29,.98)); border:1px solid rgba(234,213,157,.48); box-shadow:0 10px 30px rgba(0,15,12,.42),inset 0 1px 0 rgba(255,255,255,.14); backdrop-filter:blur(18px) saturate(145%); -webkit-backdrop-filter:blur(18px) saturate(145%); }
+ .layout .sidebar .nav-link,.layout .sidebar .sidebar-foot .nav-link { min-height:54px; height:54px; padding:5px 2px; flex-direction:column; gap:4px; border:1px solid transparent; border-radius:13px; color:#d5e5dc; font-size:9px; font-weight:700; line-height:1.1; }
+ .layout .sidebar .nav-link svg { width:20px; height:20px; flex:0 0 20px; }
+ .layout .sidebar .nav-link span { position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip-path:none; white-space:nowrap; }
+ .layout .sidebar .nav-list .nav-link.active,.layout .sidebar .nav-link[aria-current="page"] { color:#142f27; background:linear-gradient(145deg,#f8e6b0,#d1a64f); border-color:#ffe8a7; box-shadow:0 3px 12px rgba(215,176,91,.28),inset 0 1px 0 rgba(255,255,255,.55); }
+ .layout .sidebar .nav-link:focus-visible { outline:2px solid #f6df9e; outline-offset:2px; }
+ .layout .sidebar .sidebar-foot,.layout .sidebar > #logoutBtn { flex:0 0 56px; width:56px; height:68px; border:1px solid rgba(234,213,157,.38); border-radius:18px; background:linear-gradient(155deg,rgba(22,70,58,.97),rgba(5,34,29,.98)); box-shadow:0 10px 30px rgba(0,15,12,.38); }
+ .layout .sidebar .sidebar-foot .nav-link,.layout .sidebar > #logoutBtn { width:100%; }
+ #syncNotice { top:calc(8px + env(safe-area-inset-top,0px)); right:10px; max-width:calc(100vw - 20px); padding:9px 12px; border-radius:12px; font-size:12px; }
+}
+@media (max-width: 380px) {
+ .layout > .sidebar { width:calc(100% - 16px); }
+ .layout .sidebar .nav-link,.layout .sidebar .sidebar-foot .nav-link,.layout .sidebar > #logoutBtn { min-height:50px; height:50px; }
+ .layout .sidebar .nav-link { font-size:8px; }
+ .layout .sidebar .nav-link svg { width:18px; height:18px; flex-basis:18px; }
+ .layout .sidebar .sidebar-foot,.layout .sidebar > #logoutBtn { flex-basis:50px; width:50px; }
+}

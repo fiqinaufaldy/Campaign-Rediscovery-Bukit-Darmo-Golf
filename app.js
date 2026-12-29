@@ -531,12 +531,12 @@ function bridgeRequest(action, payload) {
     const frameName = `bdg-bridge-${nonce}`;
     iframe.name = frameName;
     iframe.title = 'Secure campaign data request';
-    iframe.hidden = true;
+    iframe.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = endpoint;
     form.target = frameName;
-    form.hidden = true;
+    form.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
     const fields = { action, nonce, payload: JSON.stringify(payload) };
     Object.entries(fields).forEach(([name, value]) => {
       const input = document.createElement('input');
